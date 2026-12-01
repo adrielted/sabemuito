@@ -3,421 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Adivinhe o Preço: o jogo diário do supermercado</title>
-<meta name="description" content="Todo dia, 5 produtos de supermercado. Você tem 3 chutes para acertar o preço de cada um.">
-<meta property="og:title" content="Adivinhe o Preço 🛒">
-<meta property="og:description" content="Todo dia, 5 produtos de supermercado. Você sabe quanto custa?">
+<title>Sabe Muito: jogos diários pra quem acha que sabe muito</title>
+<meta name="description" content="Jogos diários brasileiros: adivinhe o preço do mercado e descubra de onde é cada prato típico. Desafio novo todo dia.">
+<meta property="og:title" content="Sabe Muito? 🧠">
+<meta property="og:description" content="Jogos diários pra quem acha que sabe muito. Desafio novo todo dia.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:url" content="https://adrielted.github.io/adivinhe-o-preco/">
-<meta property="og:image" content="https://adrielted.github.io/adivinhe-o-preco/img/previa.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A Sacolinha acenando ao lado do logo Adivinhe o Preço">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FFE135">
-<link rel="icon" type="image/png" href="img/mascote/acenando.png">
+<meta property="og:url" content="https://adrielted.github.io/sabemuito/">
+<meta name="theme-color" content="#5B2A4E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🧠%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,600..900,100&family=Outfit:wght@800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <style>
-/* V2 (30/11/2026): neo-brutalismo inspirado no simplyraffle.com.
-   Identidade mantida: etiqueta amarela de gôndola + cupom fiscal. Mascote: a Sacolinha.
-   Fundo creme, contorno preto grosso, sombra dura sem desfoque, entradas com "quique". */
-:root{color-scheme:light;
- --bg:#F4F0EA;--ink:#111;--card:#fff;--muted:#5b5648;
- --yel:#FFE135;--red:#E3262F;--sky:#CFE8FF;
- --g:#22C55E;--y:#FACC15;--o:#FF8A3D;--r:#EF4444;
- --bd:3px solid var(--ink);--sh:4px 4px 0 var(--ink);--sh-lg:6px 6px 0 var(--ink);--rad:14px;
- --pop:cubic-bezier(.2,.9,.3,1.3)}
+/* Sabe Muito (01/12/2026): página inicial da linha de jogos diários.
+   Cada cartão usa a identidade do seu jogo: amarelo neo-brutalista (Preço) e "Temperos" (De Onde É?). */
+:root{color-scheme:light;--ink:#111;--bg:#F4F0EA;--roxo:#5B2A4E;--pop:cubic-bezier(.2,.9,.3,1.3)}
 *{box-sizing:border-box;min-width:0}
-html{background:var(--bg)}
-body{margin:0;color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip;position:relative;min-height:100vh}
-/* fundo: etiquetas, carrinhos e R$ bem claros, andando devagar */
-body::before{content:"";position:fixed;inset:-200px;z-index:-1;pointer-events:none;
- background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200' fill='none' stroke='%23111' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'%3E%3Cg transform='translate(22 30) rotate(-14)'%3E%3Cpath d='M0 10 10 0h46v32H10z'/%3E%3Ccircle cx='11' cy='16' r='3.5'/%3E%3Cpath d='M22 16h24'/%3E%3C/g%3E%3Cg transform='translate(112 118)'%3E%3Cpath d='M0 4h11l9 32h34l7-24H15'/%3E%3Ccircle cx='25' cy='46' r='4.5'/%3E%3Ccircle cx='49' cy='46' r='4.5'/%3E%3C/g%3E%3Ctext x='128' y='58' font-family='Arial' font-weight='900' font-size='26' fill='%23111' stroke='none'%3ER$%3C/text%3E%3Cg transform='translate(30 128) rotate(10)'%3E%3Cpath d='M6 14h34l-4 40H10z'/%3E%3Cpath d='M15 14c0-9 4-13 8-13s8 4 8 13'/%3E%3C/g%3E%3C/svg%3E") 0 0/200px 200px;
- opacity:.06;animation:drift 60s linear infinite}
-@keyframes drift{to{transform:translate(200px,200px)}}
-
-header{background:var(--yel);border-bottom:var(--bd);padding:12px max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:8px}
-.brand .m img{height:46px;width:auto;display:block}
-header h1{margin:0;font:900 clamp(24px,6vw,32px)/1 Outfit,sans-serif;letter-spacing:-.02em}
-/* "Preço" numa nota verde minimalista: filete interno claro, "R$" em dois cantos e um selo redondo discreto */
-header h1 span{--nota:#23904F;position:relative;display:inline-block;margin-left:4px;padding:4px .78em 6px;color:#fff;background:radial-gradient(circle at 84% 50%,rgba(255,255,255,.16) 0 .5em,transparent .53em) var(--nota);border:var(--bd);border-radius:8px;box-shadow:3px 3px 0 var(--ink),inset 0 0 0 4px var(--nota),inset 0 0 0 5.5px rgba(255,255,255,.6);transform:rotate(-2deg)}
-header h1 span::before,header h1 span::after{content:"R$";content:"R$"/"";position:absolute;font:900 .3em/1 Outfit,sans-serif;letter-spacing:0;color:rgba(255,255,255,.9)}
-header h1 span::before{left:9px;top:8px}
-header h1 span::after{right:9px;bottom:9px}
-.mode{display:flex;background:#fff;border:var(--bd);border-radius:999px;box-shadow:3px 3px 0 var(--ink);overflow:hidden}
-.mode button{font:700 14px Outfit,sans-serif;border:0;background:transparent;color:var(--ink);padding:8px 14px;min-height:40px;cursor:pointer}
-.mode button+button{border-left:var(--bd)}
-.mode button[aria-pressed=true]{background:var(--ink);color:var(--yel)}
-.tools{display:flex;align-items:center;gap:10px}
-.help{width:44px;height:44px;flex:none;border-radius:50%;background:#fff;border:var(--bd);box-shadow:3px 3px 0 var(--ink);font:900 22px Outfit,sans-serif;color:var(--ink);cursor:pointer;transition:transform .08s,box-shadow .08s}
-.help:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-.help:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-
-main{max-width:560px;margin:0 auto;padding:20px 16px 48px}
-.meta{display:flex;justify-content:space-between;align-items:center;font:700 14px Outfit,sans-serif;margin-bottom:12px;gap:10px}
-.dots{display:flex;gap:6px}
-.dots i{width:16px;height:16px;border:2px solid var(--ink);border-radius:4px;background:#fff;display:block}
-.dots i.on{background:var(--yel)}.dots i.g{background:var(--g)}.dots i.y{background:var(--y)}.dots i.r{background:var(--r)}
-
-.card{background:var(--card);border:var(--bd);border-radius:var(--rad);box-shadow:var(--sh-lg)}
-.pop-in{animation:popin .5s var(--pop) both}
-@keyframes popin{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
-
-/* etiqueta de gôndola */
-.tag{overflow:hidden;position:relative}
-.tag .pic{background:#fff;display:grid;place-items:center;padding:14px;border-bottom:var(--bd);min-height:200px;position:relative}
-.tag .pic img{width:180px;height:180px;object-fit:contain;display:block}
-.tag .pic svg{width:110px;height:130px}
-.tag .label{background:var(--yel);padding:14px 16px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:end}
-.tag .cat{font:700 12px Outfit,sans-serif;text-transform:uppercase;letter-spacing:.08em}
-.tag h2{margin:2px 0 4px;font:900 clamp(22px,6vw,30px)/1.05 Outfit,sans-serif;letter-spacing:-.01em;text-wrap:balance}
-.tag .unit{font-weight:600}
-.tag .ask{grid-column:2;grid-row:1/span 3;background:var(--red);color:#fff;font:900 24px Outfit,sans-serif;padding:6px 12px;border:var(--bd);border-radius:10px;box-shadow:3px 3px 0 var(--ink);transform:rotate(-4deg)}
-.stamp{position:absolute;right:12px;top:12px;background:#fff;color:var(--red);border:3px solid var(--red);border-radius:8px;font:900 15px Outfit,sans-serif;letter-spacing:.06em;padding:3px 10px;transform:rotate(7deg)}
-.pop-in .stamp{animation:stamp .4s .35s var(--pop) both}
-@keyframes stamp{from{opacity:0;transform:scale(2.4) rotate(-10deg)}to{opacity:1;transform:rotate(7deg)}}
-
-/* a Sacolinha */
-.buddy{display:flex;align-items:center;gap:8px;margin:16px 0 6px}
-.buddy .m{flex:none;animation:bob 3s ease-in-out infinite}
-.buddy .m img{height:96px;width:auto;display:block}
-.buddy.big .m img{height:170px}
-@keyframes bob{50%{transform:translateY(-5px) rotate(-1.5deg)}}
-.bubble{position:relative;flex:1;margin:0 0 0 10px;background:#fff;border:var(--bd);border-radius:16px;padding:10px 14px;font-weight:700;box-shadow:var(--sh);animation:popin .35s var(--pop) both}
-.bubble::before{content:"";position:absolute;left:-10px;top:50%;width:16px;height:16px;background:#fff;border-left:var(--bd);border-bottom:var(--bd);transform:translateY(-50%) rotate(45deg)}
-
-form{display:flex;gap:10px;margin:14px 0 8px}
-.money{flex:1;display:flex;align-items:center;background:#fff;border:var(--bd);border-radius:12px;box-shadow:var(--sh);padding:0 14px}
-.money b{font:900 22px Outfit,sans-serif;margin-right:6px}
-.money input{flex:1;border:0;background:transparent;color:var(--ink);font:800 28px Outfit,sans-serif;padding:10px 0;outline:none;width:100%}
-.money:focus-within{outline:3px solid var(--red);outline-offset:3px}
-.shake .money{animation:shake .4s ease}
-@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
-
-.btn{font:900 18px Outfit,sans-serif;text-transform:uppercase;letter-spacing:.03em;background:var(--red);color:#fff;border:var(--bd);border-radius:12px;box-shadow:var(--sh);padding:0 22px;min-height:56px;cursor:pointer;transition:transform .08s,box-shadow .08s}
-.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
-.btn.yel{background:var(--yel);color:var(--ink)}
-.btn.alt{background:#fff;color:var(--ink)}
-.btn.big{font-size:22px;min-height:64px;width:100%}
-.btn:focus-visible,.mode button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.hint{color:var(--muted);font-size:14px;margin:0 0 14px}
-
-.tries{display:grid;gap:10px;margin:0;padding:0;list-style:none}
-.tag+.tries,.buddy+.tries{margin-top:4px}
-.tries li{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border:var(--bd);border-radius:10px;box-shadow:3px 3px 0 var(--ink);font:800 18px Outfit,sans-serif;white-space:nowrap}
-.tries li small{font:700 14px "DM Sans",sans-serif}
-.tries .g{background:var(--g)}.tries .y{background:var(--y)}.tries .o{background:var(--o)}.tries .r{background:var(--r)}
-.tries li.new{animation:slidein .45s var(--pop) both}
-@keyframes slidein{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
-
-.reveal{margin:16px 0;padding:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.reveal .lbl{font-size:14px;font-weight:700;color:var(--muted)}
-.reveal strong{font:900 32px Outfit,sans-serif;white-space:nowrap}
-.was{color:var(--muted);font-size:15px;text-decoration:line-through;margin-right:8px;font-weight:600}
-
-/* tela de entrada */
-.splash{padding:20px 18px 22px;text-align:left}
-.splash h2{font:900 34px/1 Outfit,sans-serif;margin:18px 0 10px}
-.rules{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:8px}
-.rules li{background:var(--bg);border:2px solid var(--ink);border-radius:10px;padding:8px 12px;font-weight:600}
-.rules b{font:900 18px Outfit,sans-serif}
-
-/* cupom fiscal saindo da impressora */
-.printer{max-width:420px;margin:14px auto 0}
-.slot{height:16px;background:var(--ink);border-radius:10px;margin:0 -10px;position:relative;z-index:1}
-.receipt{background:#fffefa;color:#222;font-family:"Courier Prime",monospace;padding:26px 22px 34px;margin:-6px 6px 0;box-shadow:4px 6px 0 rgba(17,17,17,.12);
- -webkit-mask:radial-gradient(circle 7px at 50% 100%,transparent 98%,#000) 0 100%/18px 100% repeat-x;mask:radial-gradient(circle 7px at 50% 100%,transparent 98%,#000) 0 100%/18px 100% repeat-x}
-.print{animation:print 1.8s cubic-bezier(.3,.7,.3,1) both}
-@keyframes print{from{clip-path:inset(0 0 100% 0);transform:translateY(-40px)}to{clip-path:inset(0 0 0 0);transform:none}}
-.receipt h3{text-align:center;margin:0;font-size:20px}
-.receipt .c{text-align:center;font-size:14px;margin:2px 0}
-.receipt hr{border:0;border-top:2px dashed #999;margin:12px 0}
-.receipt .row{display:flex;justify-content:space-between;gap:10px;font-size:15px}
-.receipt .row span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.receipt .row span:last-child{white-space:nowrap}
-.receipt .sq{font-size:14px;margin:0 0 8px;color:#555}
-.receipt .tot{font-weight:700;font-size:20px}
-.end{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
-.small{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
-#copied{min-height:20px;text-align:center;font-weight:700;margin-top:10px}
-textarea{width:100%;font:14px "Courier Prime",monospace;margin-top:8px;display:none;border:var(--bd);border-radius:10px;padding:10px}
-
-.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
-.confetti i{position:absolute;top:-16px;width:10px;height:15px;border:1.5px solid var(--ink);border-radius:2px;animation:fall linear forwards}
-@keyframes fall{to{transform:translate(var(--x),105vh) rotate(var(--r))}}
-/* errou: a tela pisca vermelha, mais forte nas bordas, como "levar dano" em videogame.
-   A força acompanha o erro: y = quase (até 25%), o = longe (até 50%), r = absurdo (acima de 50%, e a tela treme) */
-.dano{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:0;background:radial-gradient(ellipse at center,rgba(227,38,47,.10) 30%,rgba(227,38,47,.55) 100%)}
-.dano.y{animation:danoY .35s ease-out forwards}
-.dano.o{animation:danoO .45s ease-out forwards}
-.dano.r{animation:danoR .6s ease-out forwards;background:radial-gradient(ellipse at center,rgba(227,38,47,.22) 25%,rgba(227,38,47,.75) 100%)}
-@keyframes danoY{12%{opacity:.35}100%{opacity:0}}
-@keyframes danoO{12%{opacity:.75}100%{opacity:0}}
-@keyframes danoR{10%{opacity:1}100%{opacity:0}}
-
-@media(max-width:520px){
- .tag .pic{min-height:170px}.tag .pic img{width:150px;height:150px}
- form{flex-direction:column}.btn{width:100%}
- .buddy .m img{height:84px}.buddy.big .m img{height:140px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+header{background:var(--roxo);color:#fff;text-align:center;padding:34px 18px 46px;clip-path:polygon(0 0,100% 0,100% 82%,0 100%)}
+h1{margin:0;font:900 clamp(44px,13vw,72px)/1 Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;letter-spacing:-.02em}
+h1 span{display:inline-block;background:#FFE135;color:var(--ink);padding:0 14px 4px;border-radius:14px;rotate:-3deg;box-shadow:4px 4px 0 #D9541E;animation:balanca 3.6s ease-in-out infinite}
+@keyframes balanca{50%{rotate:-1deg;scale:1.04}}
+header p{margin:14px auto 0;max-width:30ch;font-weight:600;font-size:17px;opacity:.92}
+main{width:min(100% - 32px,760px);margin:-14px auto 0;display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.jogo{position:relative;display:flex;flex-direction:column;gap:10px;padding:22px 20px 20px;border-radius:20px;text-decoration:none;color:var(--ink);transition:transform .12s;animation:entra .55s var(--pop) both}
+.jogo:nth-child(2){animation-delay:.1s}
+.jogo:hover{transform:translateY(-3px) rotate(-.5deg)}
+.jogo:active{transform:translateY(2px)}
+@keyframes entra{from{opacity:0;transform:translateY(18px) scale(.97)}}
+.jogo h2{margin:0;line-height:1.05}
+.jogo p{margin:0;font-weight:600}
+.jogo .arte{height:120px;display:grid;place-items:center}
+.jogo .btn{margin-top:auto;align-self:stretch;text-align:center;font:800 19px/1 Outfit,sans-serif;padding:16px;border-radius:999px}
+/* Adivinhe o Preço */
+.preco{background:#FFE135;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.preco h2{font:900 30px Outfit,sans-serif}
+.preco .arte img{height:120px;width:auto}
+.preco .btn{background:#E3262F;color:#fff;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+/* De Onde É? */
+.onde{background:#FFFBF3;box-shadow:0 8px 24px rgba(43,29,20,.16);border-top:8px solid #E8A317}
+.onde h2{font:900 30px Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100}
+.onde h2 span{display:inline-block;background:#D9541E;color:#fff;padding:0 12px 3px;border-radius:999px;rotate:-3deg}
+.onde .arte{font-size:64px;line-height:1}
+.onde .arte i{font-style:normal;display:inline-block;animation:pula 2.4s ease-in-out infinite}
+@keyframes pula{50%{transform:translateY(-8px)}}
+.onde .btn{background:#D9541E;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.dia{position:absolute;top:-12px;right:16px;background:var(--ink);color:#fff;font:700 12px "DM Sans";letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+footer{text-align:center;color:#6b5a4b;font-size:14px;padding:34px 16px 40px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand"><picture class="m"><source srcset="img/mascote/acenando.avif" type="image/avif"><img src="img/mascote/acenando.png" alt=""></picture>
-  <h1>Adivinhe o <span>Preço</span></h1></div>
-  <div class="tools">
-    <div class="mode" role="group" aria-label="Modo de jogo">
-      <button id="mDaily" aria-pressed="true">Desafio do dia</button>
-      <button id="mFree" aria-pressed="false">Treino livre</button>
-    </div>
-    <button class="help" id="help" aria-label="Como jogar">?</button>
-  </div>
+  <h1>Sabe <span>Muito?</span></h1>
+  <p>Jogos diários pra quem acha que sabe muito. Desafio novo todo dia.</p>
 </header>
-<main id="app"></main>
-<script>
-{
-// PRODUTOS:INICIO (gerado por 04 - Sistema/precos/atualizar.py, não editar à mão)
-const FONTE={loja:"Carrefour",local:"São Paulo, SP",data:"30/11/2026"};
-// [id, nome, embalagem, seção, desenho, preço do dia, preço cheio (se em promoção)]
-const P=[
-[1,"Arroz Tio João tipo 1","pacote 2 kg","Mercearia","bag",11.99,14.09],
-[2,"Feijão carioca Camil","pacote 1 kg","Mercearia","bag",7.99,9.39],
-[3,"Café Pilão tradicional","pacote a vácuo 500 g","Mercearia","bag",31.69,37.29],
-[4,"Azeite extravirgem Gallo","garrafa 500 ml","Mercearia","bottle",31.69,39.59],
-[5,"Leite integral Italac","caixinha 1 L","Laticínios","box",4.87,null],
-[6,"Ovos brancos Carrefour","bandeja com 12","Mercearia","tray",8.99,11.19],
-[7,"Picanha bovina fatiada","peça a vácuo, aprox. 1,5 kg","Açougue","tray",75.13,88.48],
-[8,"Nutella","pote 350 g","Doces","jar",31.99,39.99],
-[9,"Coca-Cola","garrafa 2 L","Bebidas","bottle",10.59,12.49],
-[10,"Papel higiênico Neve folha dupla","leve 12, pague 11 rolos","Limpeza","bag",33.99,null],
-[11,"Sabão em pó Omo Lavanda","1,4 kg","Limpeza","box",24.09,null],
-[12,"Filé de peito de frango Sadia","congelado, 1 kg","Açougue","bag",21.99,25.89],
-[13,"Manteiga Aviação com sal","200 g","Laticínios","can",12.89,15.19],
-[14,"Chocolate ao leite Lacta","barra 145 g","Doces","box",15.69,19.59],
-[15,"Leite em pó Ninho integral","lata 380 g","Laticínios","can",23.99,28.19],
-[16,"Cerveja Brahma Chopp","lata 350 ml","Bebidas","can",4.19,null],
-[17,"Pringles Creme e Cebola","tubo 109 g","Salgadinhos","can",12.49,15.59],
-[18,"Açúcar refinado União","pacote 1 kg","Mercearia","bag",3.59,4.19],
-[19,"Óleo de soja Soya","garrafa 900 ml","Mercearia","bottle",6.99,8.19],
-[20,"Espaguete Renata com ovos","pacote 500 g","Mercearia","bag",3.59,4.39],
-[21,"Farinha de trigo Dona Benta","pacote 1 kg","Mercearia","bag",5.39,null],
-[22,"Pão de forma Pullman","pacote 480 g","Padaria","bag",8.98,null],
-[23,"Biscoito Trakinas Meio a Meio","pacote 126 g","Doces","bag",3.89,null],
-[24,"Achocolatado Nescau","550 g","Mercearia","jar",19.09,null],
-[25,"Requeijão cremoso Vigor","copo 200 g","Laticínios","jar",8.29,10.39],
-[26,"Água mineral sem gás Minalba","garrafa 1,5 L","Bebidas","bottle",3.29,4.09],
-[27,"Suco Del Valle 100% laranja","caixinha 1 L","Bebidas","box",17.69,null],
-[28,"Detergente Ypê Clear","6 frascos de 500 ml","Limpeza","bottle",19.68,null],
-[29,"Amaciante concentrado Comfort","frasco 1 L","Limpeza","bottle",20.99,26.19],
-[30,"Creme dental Colgate Máxima Proteção Anticáries","tubo 90 g","Higiene","box",5.69,null],
-[31,"Kit Pantene Hidratação","shampoo 350 ml + condicionador 175 ml","Higiene","bottle",19.9,null],
-[32,"Desodorante aerossol Rexona","lata 150 ml","Higiene","can",22.89,null],
-[33,"Fralda Pampers Confort Sec M","pacote com 70","Bebê","bag",69.9,null],
-[34,"Linguiça toscana Sadia","pacote 700 g","Açougue","tray",29.29,null],
-[35,"Pizza de muçarela Sadia","caixa 440 g","Congelados","box",24.59,null],
-[36,"Sorvete napolitano Kibon","pote 1,5 L","Congelados","jar",32.49,null],
-[37,"Whisky Johnnie Walker Black Label","garrafa 1 L","Bebidas","bottle",237.49,null],
-[38,"Vinho Casillero del Diablo Cabernet Sauvignon","garrafa 750 ml","Bebidas","bottle",67.49,null],
-[39,"Ração Pedigree para cães adultos","saco 2,7 kg","Pet","bag",49.99,null],
-[40,"Carga Gillette Mach3","com 4 cargas","Higiene","box",57.48,null],
-[41,"Fórmula infantil NAN Supreme Pro","lata 800 g","Bebê","can",179.99,null],
-[42,"Leite condensado Moça","lata 395 g","Doces","can",7.98,null],
-[43,"Atum sólido Gomes da Costa","lata 170 g","Mercearia","can",15.49,19.39],
-[44,"Sardinha em óleo 88","lata 125 g","Mercearia","can",7.19,null],
-[45,"Hambúrguer bovino Seara","pacote 150 g","Congelados","box",7.29,null],
-[46,"Muçarela fatiada Tirolez","pacote 300 g","Frios","tray",28.09,null],
-[47,"Batata pré-frita McCain","pacote 1,5 kg","Congelados","bag",25.09,31.39],
-[48,"Extrato de tomate Elefante","pote 300 g","Mercearia","jar",8.39,10.49],
-[49,"Maionese Hellmann's","pote 500 g","Mercearia","jar",12.66,14.89],
-[50,"Ketchup Heinz","frasco 397 g","Mercearia","bottle",14.09,16.59],
-[51,"Miojo Nissin Galinha Caipira","pacote 85 g","Mercearia","bag",2.49,3.49],
-[52,"Margarina Qualy com sal","pote 500 g","Laticínios","jar",9.19,10.79],
-[53,"Bacalhau Gadus morhua Bom Porto","postas congeladas, 800 g","Peixaria","tray",114.99,null],
-[54,"Carne moída Friboi","congelada, 500 g","Açougue","tray",17.79,20.99]];
-// PRODUTOS:FIM
-const BYID=Object.fromEntries(P.map(p=>[p[0],p]));
-
-const app=document.getElementById("app");
-const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
-const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-
-// desenho simples da embalagem: só aparece se a foto do produto faltar
-const COLORS={bag:"#e3262f",bottle:"#1f7ae0",box:"#1f9d55",tray:"#f07b1d",jar:"#8a4fd1",can:"#c2185b"};
-const pic=(t)=>{const c=COLORS[t]||"#555";const sh='fill="rgba(0,0,0,.18)"',hi='fill="rgba(255,255,255,.35)"';
- const s={
- bag:`<path d="M22 22h66l6 96H16z" fill="${c}"/><path d="M22 22h66l-4 10H26z" ${sh}/><rect x="30" y="52" width="50" height="34" rx="6" fill="#fff"/><path d="M26 30h8l-6 84h-8z" ${hi}/>`,
- bottle:`<rect x="45" y="6" width="20" height="14" rx="3" fill="#333"/><path d="M45 20h20l8 18v80a6 6 0 0 1-6 6H43a6 6 0 0 1-6-6V38z" fill="${c}"/><rect x="38" y="60" width="34" height="30" fill="#fff"/><path d="M42 40h6v76h-6z" ${hi}/>`,
- box:`<path d="M24 20h62v100H24z" fill="${c}"/><path d="M86 20l10 8v96l-10-4z" ${sh}/><path d="M24 20l10-8h62l-10 8z" fill="${c}" opacity=".8"/><rect x="32" y="54" width="46" height="30" rx="4" fill="#fff"/>`,
- tray:`<ellipse cx="55" cy="76" rx="40" ry="24" fill="${c}"/><ellipse cx="55" cy="70" rx="34" ry="18" fill="#fff" opacity=".6"/><path d="M15 76c0 18 18 30 40 30s40-12 40-30v10c0 18-18 28-40 28s-40-10-40-28z" ${sh}/><ellipse cx="44" cy="64" rx="10" ry="5" ${hi}/>`,
- jar:`<rect x="26" y="26" width="58" height="14" rx="4" fill="#333"/><rect x="22" y="40" width="66" height="78" rx="10" fill="${c}"/><rect x="30" y="62" width="50" height="30" rx="4" fill="#fff"/><path d="M28 44h7v70h-7z" ${hi}/>`,
- can:`<rect x="32" y="16" width="46" height="104" rx="8" fill="${c}"/><rect x="32" y="16" width="46" height="10" rx="5" fill="#bbb"/><rect x="32" y="110" width="46" height="10" rx="5" fill="#999"/><rect x="36" y="54" width="38" height="30" fill="#fff"/><path d="M38 28h6v80h-6z" ${hi}/>`};
- return `<svg viewBox="0 0 110 130" aria-hidden="true">${s[t]||s.box}</svg>`};
-// foto do produto (img/<id>.jpg, baixada pelo atualizar.py); se faltar, volta para o desenho
-const photo=(id,name,shape)=>`<img class="ph" src="img/${id}.jpg" alt="${esc(name)}" data-shape="${shape}">`;
-const photoFallback=()=>app.querySelectorAll("img.ph").forEach(im=>{const sw=()=>{im.outerHTML=pic(im.dataset.shape)};
-  if(im.complete&&!im.naturalWidth)sw();else im.addEventListener("error",sw,{once:true})});
-// a Sacolinha: acenando, pensando, comemorando, chocado, fiscal (AVIF leve + PNG de reserva)
-const sacolinha=pose=>`<picture class="m"><source srcset="img/mascote/${pose}.avif" type="image/avif"><img src="img/mascote/${pose}.png" alt=""></picture>`;
-
-const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-const shuffle=(seed)=>{const r=rng(seed),ids=P.map(p=>p[0]).sort((a,b)=>a-b);for(let i=ids.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}return ids};
-// Desafio do dia: embaralha a lista uma vez por ciclo e anda 5 produtos por dia, sem repetir dentro do ciclo
-const daily=(n)=>{const per=Math.floor(P.length/5),c=Math.floor((n-1)/per),k=(n-1)%per;return shuffle((c+1)*7919).slice(k*5,k*5+5)};
-const random5=()=>shuffle(Math.floor(Math.random()*1e9)).slice(0,5);
-const START=Date.UTC(2026,11,1);
-const today=()=>{const d=new Date();return Math.max(1,Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-START)/864e5)+1)};  // antes da estreia, mostra o desafio nº 1
-const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-
-const fonte=()=>`<p class="small">Preços do ${esc(FONTE.loja)} (${esc(FONTE.local)}), consultados no site em ${esc(FONTE.data)}. Vale o preço do dia, com a promoção quando houver.</p>`;
-const TRIES=3;
-const grade=(g,p)=>{const e=Math.abs(g-p)/p;return e<=.10?"g":e<=.25?"y":e<=.5?"o":"r"};
-const SQ={g:"🟩",y:"🟨",o:"🟧",r:"🟥"};
-const HEAT={y:"Tá quente! 🔥",o:"Morno...",r:"Gelado! 🧊"};
-const line=(arr,seed)=>arr[Math.abs(seed)%arr.length];
-
-let mode="daily",S,fx=null,golpe=null,help=false; // fx: efeito do último chute ("hit" ou "miss"); golpe: nota do erro ("y", "o" ou "r"); help: tela "como jogar" aberta
-
-function newGame(){
-  if(mode==="daily"){const n=today();const saved=store.get("adp2-"+n);
-    const ok=saved&&saved.items&&saved.items.every(id=>BYID[id]);
-    S=ok?saved:{n,items:daily(n),guesses:[[],[],[],[],[]],cur:0,done:false,started:false};S.n=n}
-  else S={n:0,items:random5(),guesses:[[],[],[],[],[]],cur:0,done:false,started:true};
-  fx=null;render();
-}
-const save=()=>{if(mode==="daily")store.set("adp2-"+S.n,S)};
-const hit=gs=>gs.some(x=>x.k==="g");
-const finished=i=>{const gs=S.guesses[i];return hit(gs)||gs.length>=TRIES};
-const points=i=>{const gs=S.guesses[i];const k=gs.findIndex(x=>x.k==="g");return k<0?0:TRIES-k};
-const total=()=>S.items.reduce((a,_,i)=>a+points(i),0);
-
-function dots(){return `<div class="dots" aria-label="Progresso">${S.items.map((_,i)=>{
-  if(!finished(i))return `<i class="${i===S.cur?"on":""}"></i>`;
-  const p=points(i);return `<i class="${p===3?"g":p>0?"y":"r"}"></i>`}).join("")}</div>`}
-
-// o que a Sacolinha diz (pose, fala)
-function buddy(i){
-  const id=S.items[i],price=BYID[id][5],gs=S.guesses[i],last=gs[gs.length-1];
-  if(!gs.length)return["pensando",line(["Hmm... quanto será que custa?","Chuta aí!","Essa eu quero ver!","Pensa no último mercado que você foi..."],id)];
-  if(last.k==="g")return["comemorando",line(["Na mosca! 🎯","Acertou em cheio!","Fiscal nato!"],id)];
-  if(gs.length>=TRIES)return["chocado",last.k==="y"?"Putz, foi quase!":line(["Preço salgado, né?","Ih... passou longe!","Tá vendo por que a feira tá cara?"],id)];
-  return["pensando",`${last.v<price?"Mais caro! ⬆":"Mais barato! ⬇"} ${HEAT[last.k]}`];
-}
-
-function dano(k){ // k = nota do chute: "y", "o" ou "r"
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  const d=document.createElement("div");d.className="dano "+k;d.setAttribute("aria-hidden","true");
-  d.addEventListener("animationend",()=>d.remove());document.body.appendChild(d);
-  if(k==="r")document.getElementById("app").animate([{transform:"none"},{transform:"translate(-10px,4px)"},{transform:"translate(9px,-4px)"},{transform:"translate(-7px,3px)"},{transform:"translate(5px,-2px)"},{transform:"translate(-2px,1px)"},{transform:"none"}],{duration:420,easing:"ease-out"})}
-function confetti(){
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  const box=document.createElement("div");box.className="confetti";box.setAttribute("aria-hidden","true");
-  const cols=["#FFE135","#E3262F","#22C55E","#2563EB","#FF8A3D","#CFE8FF"];
-  for(let k=0;k<60;k++){const p=document.createElement("i");
-    p.style.cssText=`left:${Math.random()*100}%;background:${cols[k%cols.length]};animation-delay:${Math.random()*.3}s;animation-duration:${1.4+Math.random()}s;--x:${Math.round((Math.random()-.5)*160)}px;--r:${Math.round(Math.random()*720-360)}deg`;
-    box.appendChild(p)}
-  document.body.appendChild(box);setTimeout(()=>box.remove(),3000);
-}
-
-function renderSplash(){
-  app.innerHTML=`
-  <section class="splash card pop-in">
-    <div class="buddy big">${sacolinha("acenando")}<p class="bubble">Oi! Bora ver se você sabe quanto custam as coisas no mercado?</p></div>
-    <h2>${mode==="daily"?"Desafio #"+S.n:"Treino livre"}</h2>
-    <ul class="rules"><li><b>5</b> produtos de supermercado</li><li><b>3</b> chutes para cada um</li><li>Acerta se ficar a até <b>10%</b> do preço</li></ul>
-    <button class="btn big yel" id="play">${S.done?"Ver meu cupom":S.started?"Voltar ao jogo":"Jogar"}</button>
-  </section>
-  ${fonte()}`;
-  const b=document.getElementById("play");b.focus();
-  b.addEventListener("click",()=>{help=false;S.started=true;save();render()});
-}
-
-function render(){
-  if(help||(!S.done&&!S.started&&S.guesses.every(g=>!g.length)))return renderSplash();
-  if(S.done)return renderReceipt();
-  const i=S.cur,[id,name,unit,cat,shape,price,full]=BYID[S.items[i]],gs=S.guesses[i],over=finished(i),left=TRIES-gs.length;
-  const [pose,fala]=buddy(i),fresh=!gs.length&&!fx;
-  app.innerHTML=`
-  <div class="meta"><span>${mode==="daily"?"Desafio #"+S.n:"Treino livre"} · produto ${i+1} de 5</span>${dots()}</div>
-  <section class="card tag ${fresh?"pop-in":""}">
-    <div class="pic">${photo(id,name,shape)}${full?`<div class="stamp">PROMOÇÃO</div>`:""}</div>
-    <div class="label"><div class="cat">${esc(cat)}</div><h2>${esc(name)}</h2><div class="unit">${esc(unit)}</div><div class="ask">R$ ?</div></div>
-  </section>
-  <div class="buddy">${sacolinha(pose)}<p class="bubble" aria-live="polite">${fala}</p></div>
-  ${over?`<div class="reveal card pop-in"><div><div class="lbl">${hit(gs)?"Acertou! Preço real":"Preço real"}</div>${full?`<span class="was">de ${brl(full)}</span>`:""}<strong>${brl(price)}</strong></div>
-    <button class="btn" id="next">${i<4?"Próximo →":"Ver meu cupom 🧾"}</button></div>`
-  :`<form id="f" class="${fx==="miss"?"shake":""}" autocomplete="off">
-    <label class="money"><b>R$</b><input id="g" inputmode="decimal" placeholder="0,00" aria-label="Seu chute em reais" required></label>
-    <button class="btn" type="submit">Chutar</button></form>
-    <p class="hint">${left} ${left===1?"chance":"chances"}. Acerta se ficar a até 10% do preço${full?" (o preço com a promoção)":""}.</p>`}
-  <ol class="tries">${gs.map((x,k)=>`<li class="${x.k}${fx&&k===gs.length-1?" new":""}"><span>${brl(x.v)}</span><small>${x.k==="g"?"Na mosca!":x.v<price?"Mais caro ⬆":"Mais barato ⬇"}</small></li>`).join("")}</ol>
-  ${fonte()}`;
-  photoFallback();
-  if(fx==="hit")confetti();
-  if(fx==="miss")dano(golpe);
-  fx=null;
-  const f=document.getElementById("f");
-  if(f){const inp=document.getElementById("g");inp.focus({preventScroll:true});f.addEventListener("submit",e=>{e.preventDefault();
-    const v=parseFloat(inp.value.replace(/[^\d,.]/g,"").replace(/\.(?=\d{3}(\D|$))/g,"").replace(",","."));
-    if(!isFinite(v)||v<=0){inp.value="";inp.placeholder="digite um valor";return}
-    const k=grade(v,price);gs.push({v:Math.round(v*100)/100,k});fx=k==="g"?"hit":"miss";golpe=k;save();render()})}
-  const nx=document.getElementById("next");
-  if(nx){nx.focus({preventScroll:true});nx.addEventListener("click",()=>{if(S.cur<4)S.cur++;else S.done=true;save();render();scrollTo({top:0,behavior:"smooth"})})}
-}
-
-function shareText(){
-  const rows=S.items.map((_,i)=>S.guesses[i].map(x=>SQ[x.k]).join("")+(hit(S.guesses[i])?"":" ❌")).join("\n");
-  return `Adivinhe o Preço ${mode==="daily"?"#"+S.n:"(treino)"} 🛒 ${total()}/15\n${rows}`;
-}
-
-function renderReceipt(){
-  const tot=total();
-  const [pose,msg]=tot>=13?["fiscal","Fiscal do Procon!"]:tot>=9?["comemorando","Faz a feira toda semana."]:tot>=5?["pensando","Já foi ao mercado uma vez."]:["chocado","Quem faz as compras é a sua mãe, né?"];
-  const d=new Date();
-  app.innerHTML=`
-  <div class="meta"><span>${mode==="daily"?"Desafio #"+S.n:"Treino livre"} · fim de jogo</span>${dots()}</div>
-  <div class="buddy">${sacolinha(pose)}<p class="bubble">${msg} <b>${tot}/15</b></p></div>
-  <div class="printer"><div class="slot"></div>
-  <div class="receipt print">
-    <h3>MERCADO DO CHUTE LTDA</h3>
-    <p class="c">CUPOM NÃO FISCAL · ${d.toLocaleDateString("pt-BR")}</p>
-    <hr>
-    ${S.items.map((id,i)=>{const [,n,u,,,p,full]=BYID[id];return `<div class="row"><span>${esc(n)}</span><span>${brl(p)}</span></div>
-      <div class="sq">${esc(u)}${full?" · promoção":""} · ${S.guesses[i].map(x=>SQ[x.k]).join("")} · ${points(i)} pt</div>`}).join("")}
-    <hr>
-    <div class="row tot"><span>PONTOS</span><span>${tot}/15</span></div>
-    <p class="c" style="margin-top:10px">${msg}</p>
-    <p class="c">Volte amanhã: produtos novos!</p>
-  </div></div>
-  <div class="end">
-    <button class="btn" id="share">Copiar resultado</button>
-    <button class="btn alt" id="again">${mode==="daily"?"Jogar treino livre":"Jogar de novo"}</button>
-  </div>
-  <div id="copied" aria-live="polite"></div>
-  <textarea id="ta" rows="7" readonly></textarea>
-  ${mode==="daily"?`<p class="small">Próximo desafio em <span id="cd"></span></p>`:""}
-  ${fonte()}`;
-  if(tot>=9)confetti();
-  document.getElementById("share").addEventListener("click",async()=>{const t=shareText();
-    try{await navigator.clipboard.writeText(t);document.getElementById("copied").textContent="Copiado! Cola no grupo da família."}
-    catch(e){const ta=document.getElementById("ta");ta.style.display="block";ta.value=t;ta.select();document.getElementById("copied").textContent="Copie o texto abaixo:"}});
-  document.getElementById("again").addEventListener("click",()=>{setMode("free");scrollTo({top:0})});
-  const cd=document.getElementById("cd");
-  if(cd){const tick=()=>{const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const s=Math.max(0,Math.floor((m-n)/1000));
-    cd.textContent=`${String(Math.floor(s/3600)).padStart(2,"0")}h${String(Math.floor(s/60)%60).padStart(2,"0")}m`};tick();clearInterval(window._cd);window._cd=setInterval(tick,30000)}
-}
-
-const bD=document.getElementById("mDaily"),bF=document.getElementById("mFree");
-function setMode(m){mode=m;help=false;bD.setAttribute("aria-pressed",m==="daily");bF.setAttribute("aria-pressed",m==="free");newGame()}
-bD.addEventListener("click",()=>setMode("daily"));
-bF.addEventListener("click",()=>setMode("free"));
-document.getElementById("help").addEventListener("click",()=>{help=!help;render();scrollTo({top:0})});
-newGame();
-}
-</script>
+<main>
+  <a class="jogo preco" href="preco/">
+    <span class="dia">Desafio do dia</span>
+    <div class="arte"><picture><source srcset="preco/img/mascote/acenando.avif" type="image/avif"><img src="preco/img/mascote/acenando.png" alt=""></picture></div>
+    <h2>🛒 Adivinhe o Preço</h2>
+    <p>5 produtos do mercado, 3 chutes cada. Você sabe quanto custa?</p>
+    <span class="btn">Jogar</span>
+  </a>
+  <a class="jogo onde" href="onde/">
+    <span class="dia">Desafio do dia</span>
+    <div class="arte" aria-hidden="true"><span>🍲<i>📍</i>🧀</span></div>
+    <h2>De <span>Onde</span> É?</h2>
+    <p>5 pratos típicos do Brasil. Toque no mapa: de que estado é cada um?</p>
+    <span class="btn">Jogar</span>
+  </a>
+</main>
+<footer>Mais jogos em breve 👀</footer>
 </body>
 </html>
