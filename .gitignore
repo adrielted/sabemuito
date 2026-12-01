@@ -1,0 +1,6 @@
+# Só o jogo vai para o site. Notas, prints e versões antigas ficam só no cofre.
+*.md
+versoes/
+prints/
+img/logo/
+.DS_Store
