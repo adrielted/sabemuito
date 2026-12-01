@@ -167,6 +167,7 @@ textarea{width:100%;font:14px "Courier Prime",monospace;margin-top:8px;display:n
 .outros{text-align:center;margin:22px 0 8px;font:800 17px Outfit,sans-serif}
 .outros a{color:var(--ink);background:var(--yel);border:var(--bd);border-radius:999px;padding:4px 14px;box-shadow:3px 3px 0 var(--ink);text-decoration:none;display:inline-block;margin-top:6px}
 .outros a.casa{background:var(--card);font-size:14px;margin-top:12px}
+@media(max-width:520px){.tools{width:100%}.mode{flex:1}.mode button{flex:1;padding:8px 6px}}
 </style>
 </head>
 <body>
@@ -178,6 +179,7 @@ textarea{width:100%;font:14px "Courier Prime",monospace;margin-top:8px;display:n
       <button id="mDaily" aria-pressed="true">Desafio do dia</button>
       <button id="mFree" aria-pressed="false">Treino livre</button>
     </div>
+    <button class="help" id="som" aria-label="Desligar o som">🔊</button>
     <button class="help" id="help" aria-label="Como jogar">?</button>
   </div>
 </header>
@@ -317,6 +319,7 @@ function dano(k){ // k = nota do chute: "y", "o" ou "r"
   const d=document.createElement("div");d.className="dano "+k;d.setAttribute("aria-hidden","true");
   d.addEventListener("animationend",()=>d.remove());document.body.appendChild(d);
   if(k==="r")document.getElementById("app").animate([{transform:"none"},{transform:"translate(-10px,4px)"},{transform:"translate(9px,-4px)"},{transform:"translate(-7px,3px)"},{transform:"translate(5px,-2px)"},{transform:"translate(-2px,1px)"},{transform:"none"}],{duration:420,easing:"ease-out"})}
+let somFim=false; // toca a fanfarra só ao chegar na comanda, não ao reabrir a página
 function confetti(){
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   const box=document.createElement("div");box.className="confetti";box.setAttribute("aria-hidden","true");
@@ -337,7 +340,7 @@ function renderSplash(){
   </section>
   ${fonte()}
   ${outros}`;
-  const b=document.getElementById("play");b.focus();
+  const b=document.getElementById("play");b.focus({preventScroll:true});
   b.addEventListener("click",()=>{help=false;S.started=true;save();render()});
 }
 
@@ -363,8 +366,8 @@ function render(){
   ${fonte()}
   ${outros}`;
   photoFallback();
-  if(fx==="hit")confetti();
-  if(fx==="miss")dano(golpe);
+  if(fx==="hit"){confetti();Som.acerto()}
+  if(fx==="miss"){dano(golpe);golpe==="y"?Som.quase():Som.erro()}
   fx=null;
   const f=document.getElementById("f");
   if(f){const inp=document.getElementById("g");inp.focus({preventScroll:true});f.addEventListener("submit",e=>{e.preventDefault();
@@ -372,7 +375,7 @@ function render(){
     if(!isFinite(v)||v<=0){inp.value="";inp.placeholder="digite um valor";return}
     const k=grade(v,price);gs.push({v:Math.round(v*100)/100,k});fx=k==="g"?"hit":"miss";golpe=k;save();render()})}
   const nx=document.getElementById("next");
-  if(nx){nx.focus({preventScroll:true});nx.addEventListener("click",()=>{if(S.cur<4)S.cur++;else S.done=true;save();render();scrollTo({top:0,behavior:"smooth"})})}
+  if(nx){nx.focus({preventScroll:true});nx.addEventListener("click",()=>{if(S.cur<4)S.cur++;else{S.done=true;somFim=true}save();render();scrollTo({top:0,behavior:"smooth"})})}
 }
 
 function shareText(){
@@ -409,6 +412,7 @@ function renderReceipt(){
   ${fonte()}
   ${outros}`;
   if(tot>=9)confetti();
+  if(somFim){Som.fim(tot>=9);somFim=false}
   document.getElementById("share").addEventListener("click",async()=>{const t=shareText();
     try{await navigator.clipboard.writeText(t);document.getElementById("copied").textContent="Copiado! Cola no grupo da família."}
     catch(e){const ta=document.getElementById("ta");ta.style.display="block";ta.value=t;ta.select();document.getElementById("copied").textContent="Copie o texto abaixo:"}});
@@ -426,5 +430,6 @@ document.getElementById("help").addEventListener("click",()=>{help=!help;render(
 newGame();
 }
 </script>
+<script src="../som.js"></script>
 </body>
 </html>

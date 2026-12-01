@@ -198,6 +198,7 @@ textarea{width:100%;font:14px var(--mono);margin-top:8px;display:none;border:1px
  form{flex-direction:column}.btn{width:100%}
  .buddy .m img{height:84px}.buddy.big .m img{height:140px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:520px){.tools{width:100%}.mode{flex:1}.mode button{flex:1;padding:8px 6px}}
 </style>
 </head>
 <body>
@@ -208,6 +209,7 @@ textarea{width:100%;font:14px var(--mono);margin-top:8px;display:none;border:1px
       <button id="mDaily" aria-pressed="true">Desafio do dia</button>
       <button id="mFree" aria-pressed="false">Treino livre</button>
     </div>
+    <button class="help" id="som" aria-label="Desligar o som">🔊</button>
     <button class="help" id="help" aria-label="Como jogar">?</button>
   </div>
 </header>
@@ -305,7 +307,7 @@ const PRATOS=[
 ];
 // PRATOS:FIM
 // fotos que exigem crédito (Wikimedia Commons); as demais são domínio público, CC0 ou Pexels
-const CRED={4:["edsonaoki","CC BY-SA 3.0"],6:["Cataleirxs","CC BY-SA 4.0"],13:["Turismo Aqui","CC BY 3.0"],14:["Ciriice","CC BY-SA 4.0"],15:["ConceicaoSotero","CC BY-SA 4.0"],16:["Guilherme Jófili","CC BY 2.0"],24:["Senado Federal","CC BY 2.0"],31:["Cesar Vieira","CC BY-SA 4.0"]};
+const CRED={4:["edsonaoki","CC BY-SA 3.0"],6:["Cataleirxs","CC BY-SA 4.0"],13:["Turismo Aqui","CC BY 3.0"],14:["Ciriice","CC BY-SA 4.0"],15:["ConceicaoSotero","CC BY-SA 4.0"],16:["Guilherme Jófili","CC BY 2.0"],31:["Cesar Vieira","CC BY-SA 4.0"]};
 const credito=()=>{const l=S.items.filter(id=>CRED[id]).map(id=>`<li>${esc(limpo(BYID[id][1]))}: ${esc(CRED[id][0])}, ${CRED[id][1]}</li>`).join("");return l?`<details class="cred"><summary>Créditos das fotos</summary><ul>${l}</ul><p>Fotos via Wikimedia Commons.</p></details>`:""};
 const BYID=Object.fromEntries(PRATOS.map(p=>[p[0],p]));
 const REGIOES={N:"Norte",NE:"Nordeste",CO:"Centro-Oeste",SE:"Sudeste",S:"Sul"};
@@ -374,6 +376,7 @@ function dano(forte){
   const d=document.createElement("div");d.className="dano "+(forte?"r":"y");d.setAttribute("aria-hidden","true");
   d.addEventListener("animationend",()=>d.remove());document.body.appendChild(d);
   if(forte)app.animate([{transform:"none"},{transform:"translate(-10px,4px)"},{transform:"translate(9px,-4px)"},{transform:"translate(-7px,3px)"},{transform:"translate(5px,-2px)"},{transform:"translate(-2px,1px)"},{transform:"none"}],{duration:420,easing:"ease-out"})}
+let somFim=false; // toca a fanfarra só ao chegar na comanda, não ao reabrir a página
 function confetti(){
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   const box=document.createElement("div");box.className="confetti";box.setAttribute("aria-hidden","true");
@@ -406,7 +409,7 @@ function renderSplash(){
     <button class="btn big" id="play">${S.done?"Ver minha comanda":S.started?"Voltar ao jogo":"Jogar"}</button>
   </section>
   ${outros}`;
-  const b=document.getElementById("play");b.focus();
+  const b=document.getElementById("play");b.focus({preventScroll:true});
   b.addEventListener("click",()=>{help=false;S.started=true;save();render()});
 }
 
@@ -443,11 +446,11 @@ function render(){
     <button class="btn" id="chutar"${sel?"":" disabled"}>Chutar</button></div>`}
   ${outros}`;
   fotoReserva();pintar(i);
-  if(fx===3)confetti();else if(fx!==null)dano(fx===0);
+  if(fx===3){confetti();Som.acerto()}else if(fx!==null){dano(fx===0);fx?Som.quase():Som.erro()}
   fx=null;
   if(!p){
     const bf=document.getElementById("bf"),bandeira=u=>{if(u){bf.src=`img/bandeiras/${u}.png`;bf.alt=`Bandeira de ${UF[u].nome}`;bf.hidden=false}else bf.hidden=true};
-    const escolher=u=>{sel=u;pintar(i);bandeira(u);document.getElementById("lista").value=u;document.getElementById("chutar").disabled=false};
+    const escolher=u=>{sel=u;pintar(i);Som.toque();bandeira(u);document.getElementById("lista").value=u;document.getElementById("chutar").disabled=false};
     const mapa=app.querySelector("#mapa");
     mapa.addEventListener("click",e=>{const t=e.target.closest(".uf");if(t)escolher(t.dataset.uf)});
     if(matchMedia("(hover:hover)").matches){mapa.addEventListener("mouseover",e=>{const t=e.target.closest(".uf");if(t)bandeira(t.dataset.uf)});mapa.addEventListener("mouseleave",()=>bandeira(sel))}
@@ -456,7 +459,7 @@ function render(){
       const pts=pontos(sel,ac);S.picks[i]={uf:sel,pts};fx=pts;sel=null;save();render()});
   }
   const nx=document.getElementById("next");
-  if(nx){nx.focus({preventScroll:true});nx.addEventListener("click",()=>{if(S.cur<4)S.cur++;else S.done=true;save();render();scrollTo({top:0,behavior:"smooth"})})}
+  if(nx){nx.focus({preventScroll:true});nx.addEventListener("click",()=>{if(S.cur<4)S.cur++;else{S.done=true;somFim=true}save();render();scrollTo({top:0,behavior:"smooth"})})}
 }
 
 function shareText(){
@@ -492,6 +495,7 @@ function renderComanda(){
   ${credito()}
   ${outros}`;
   if(tot>=9)confetti();
+  if(somFim){Som.fim(tot>=9);somFim=false}
   document.getElementById("share").addEventListener("click",async()=>{const t=shareText();
     try{await navigator.clipboard.writeText(t);document.getElementById("copied").textContent="Copiado! Cola no grupo da família."}
     catch(e){const ta=document.getElementById("ta");ta.style.display="block";ta.value=t;ta.select();document.getElementById("copied").textContent="Copie o texto abaixo:"}});
@@ -509,5 +513,6 @@ document.getElementById("help").addEventListener("click",()=>{help=!help;render(
 newGame();
 }
 </script>
+<script src="../som.js"></script>
 </body>
 </html>

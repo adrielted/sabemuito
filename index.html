@@ -10,71 +10,101 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://adrielted.github.io/sabemuito/">
-<meta name="theme-color" content="#5B2A4E">
+<meta name="theme-color" content="#1F6BFF">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🧠%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,600..900,100&family=Outfit:wght@800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,600..900,100&family=Outfit:wght@700;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <style>
-/* Sabe Muito (01/12/2026): página inicial da linha de jogos diários.
-   Cada cartão usa a identidade do seu jogo: amarelo neo-brutalista (Preço) e "Temperos" (De Onde É?). */
-:root{color-scheme:light;--ink:#111;--bg:#F4F0EA;--roxo:#5B2A4E;--pop:cubic-bezier(.2,.9,.3,1.3)}
+/* Sabe Muito (01/12/2026), v2 "fliperama azul": azul vibrante com doodles dos jogos e rastro do mouse, cartões grossos com sombra dura,
+   botão verde 3D. Cada cartão mantém a cor do seu jogo na faixa de cima. Versão roxa em versoes/inicio-index-2026-12-01-roxo.html. */
+:root{color-scheme:light;--azul:#1F6BFF;--azul2:#3FA2FF;--fundo:#0B2E8A;--ink:#0B1F4D;--sol:#FFD43B;--rosa:#FF4F9A;--verde:#3DD15E;--verde2:#22A045;--pop:cubic-bezier(.2,.9,.3,1.3)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;min-height:100vh;overflow-x:clip}
-header{background:var(--roxo);color:#fff;text-align:center;padding:34px 18px 46px;clip-path:polygon(0 0,100% 0,100% 82%,0 100%)}
-h1{margin:0;font:900 clamp(44px,13vw,72px)/1 Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;letter-spacing:-.02em}
-h1 span{display:inline-block;background:#FFE135;color:var(--ink);padding:0 14px 4px;border-radius:14px;rotate:-3deg;box-shadow:4px 4px 0 #D9541E;animation:balanca 3.6s ease-in-out infinite}
+body{margin:0;color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;min-height:100vh;overflow-x:clip;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round' opacity='.16'%3E%3Cpath d='M18 34h13l10 34h36l9-25H37'/%3E%3Ccircle cx='48' cy='79' r='4.5'/%3E%3Ccircle cx='73' cy='79' r='4.5'/%3E%3Cg transform='rotate%2818 190 50%29'%3E%3Cpath d='M160 36h40l18 18-36 36-22-22z'/%3E%3Ccircle cx='172' cy='48' r='4'/%3E%3C/g%3E%3Cpath d='M118 168s-19-21-19-34a19 19 0 0138 0c0 13-19 34-19 34z'/%3E%3Ccircle cx='118' cy='134' r='6.5'/%3E%3Cpath d='M168 196h62a31 31 0 01-62 0z'/%3E%3Cpath d='M186 184c-5-7 5-11 0-18M204 184c-5-7 5-11 0-18'/%3E%3Cpath d='M28 150a13 13 0 1126 0c0 11-13 11-13 22'/%3E%3Cpath d='M41 188v1'/%3E%3Ccircle cx='222' cy='122' r='13'/%3E%3Cpath d='M222 115v14'/%3E%3Cpath d='M70 222l4 9 9 4-9 4-4 9-4-9-9-4 9-4z'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(ellipse at 50% -10%,var(--azul2),var(--azul) 55%,#1550D8);background-attachment:fixed}
+#rastro{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+header,main,footer{position:relative;z-index:1}
+header{text-align:center;padding:38px 18px 30px;color:#fff}
+h1{margin:0;font:900 clamp(48px,14vw,80px)/1 Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;letter-spacing:-.02em;text-shadow:0 5px 0 var(--fundo)}
+h1 .pilula{display:inline-block;background:var(--sol);color:var(--ink);padding:0 14px 4px;border-radius:16px;rotate:-3deg;border:4px solid var(--fundo);box-shadow:5px 5px 0 var(--rosa);text-shadow:none;animation:balanca 3.6s ease-in-out infinite}
 @keyframes balanca{50%{rotate:-1deg;scale:1.04}}
-header p{margin:14px auto 0;max-width:30ch;font-weight:600;font-size:17px;opacity:.92}
-main{width:min(100% - 32px,760px);margin:-14px auto 0;display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-.jogo{position:relative;display:flex;flex-direction:column;gap:10px;padding:22px 20px 20px;border-radius:20px;text-decoration:none;color:var(--ink);transition:transform .12s;animation:entra .55s var(--pop) both}
-.jogo:nth-child(2){animation-delay:.1s}
-.jogo:hover{transform:translateY(-3px) rotate(-.5deg)}
-.jogo:active{transform:translateY(2px)}
-@keyframes entra{from{opacity:0;transform:translateY(18px) scale(.97)}}
-.jogo h2{margin:0;line-height:1.05}
-.jogo p{margin:0;font-weight:600}
-.jogo .arte{height:120px;display:grid;place-items:center}
-.jogo .btn{margin-top:auto;align-self:stretch;text-align:center;font:800 19px/1 Outfit,sans-serif;padding:16px;border-radius:999px}
-/* Adivinhe o Preço */
-.preco{background:#FFE135;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
-.preco h2{font:900 30px Outfit,sans-serif}
-.preco .arte img{height:120px;width:auto}
-.preco .btn{background:#E3262F;color:#fff;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
-/* De Onde É? */
-.onde{background:#FFFBF3;box-shadow:0 8px 24px rgba(43,29,20,.16);border-top:8px solid #E8A317}
-.onde h2{font:900 30px Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100}
+.brilho{position:relative;display:inline-block}
+.brilho::before,.pilula::after{content:"✦";position:absolute;color:var(--sol);font-size:28px;line-height:1;text-shadow:0 3px 0 var(--fundo);animation:pisca 2.4s ease-in-out infinite}
+.brilho::before{left:-30px;top:-6px}
+.pilula{position:relative}
+.pilula::after{right:-24px;bottom:-16px;font-size:22px;animation-delay:1.2s}
+@keyframes pisca{50%{opacity:.25;scale:.7}}
+header p{margin:18px auto 0;max-width:30ch;font:700 18px/1.35 Outfit,sans-serif;background:rgba(11,46,138,.35);padding:8px 16px;border-radius:999px;display:inline-block}
+main{width:min(100% - 32px,780px);margin:6px auto 0;display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+.jogo{position:relative;display:flex;flex-direction:column;background:#fff;border:4px solid var(--ink);border-radius:24px;box-shadow:0 8px 0 var(--fundo);text-decoration:none;color:var(--ink);overflow:hidden;transition:transform .12s,box-shadow .12s;animation:entra .55s var(--pop) both}
+.jogo:nth-child(2){animation-delay:.12s}
+.jogo:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 12px 0 var(--fundo)}
+.jogo:active{transform:translateY(4px);box-shadow:0 3px 0 var(--fundo)}
+.jogo:focus-visible{outline:4px solid var(--sol);outline-offset:4px}
+@keyframes entra{from{opacity:0;transform:translateY(24px) scale(.96)}}
+.arte{height:150px;display:grid;place-items:center;border-bottom:4px solid var(--ink);position:relative}
+.preco .arte{background:repeating-linear-gradient(-45deg,transparent 0 18px,rgba(255,255,255,.35) 18px 30px),#FFE135}
+.preco .arte img{height:128px;width:auto;filter:drop-shadow(3px 4px 0 rgba(11,31,77,.25));animation:flutua 3s ease-in-out infinite}
+.onde .arte{background:radial-gradient(circle at 20% 30%,#E8A317 0 22px,transparent 23px),radial-gradient(circle at 85% 75%,#3F7D4E 0 16px,transparent 17px),#F6EEDC}
+.mini{position:relative;height:128px;aspect-ratio:1012/1043;animation:flutua 3s ease-in-out infinite;filter:drop-shadow(3px 4px 0 rgba(11,31,77,.25))}
+.mini img{width:100%;height:100%;display:block}
+.mini .e{position:absolute;translate:-50% -50%;font-size:21px;line-height:1;filter:drop-shadow(0 2px 1px rgba(11,31,77,.35))}
+.mini .pin{position:absolute;left:52%;top:56%;width:22px;height:30px;translate:-50% -100%;animation:pino 2.4s ease-in-out infinite}
+@keyframes pino{50%{transform:translateY(-5px)}}
+@keyframes flutua{50%{transform:translateY(-8px)}}
+.corpo{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.corpo h2{margin:0;font:900 29px/1.05 Outfit,sans-serif;letter-spacing:-.01em}
+.onde h2{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100}
 .onde h2 span{display:inline-block;background:#D9541E;color:#fff;padding:0 12px 3px;border-radius:999px;rotate:-3deg}
-.onde .arte{font-size:64px;line-height:1}
-.onde .arte i{font-style:normal;display:inline-block;animation:pula 2.4s ease-in-out infinite}
-@keyframes pula{50%{transform:translateY(-8px)}}
-.onde .btn{background:#D9541E;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.25)}
-.dia{position:absolute;top:-12px;right:16px;background:var(--ink);color:#fff;font:700 12px "DM Sans";letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
-footer{text-align:center;color:#6b5a4b;font-size:14px;padding:34px 16px 40px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.corpo p{margin:0 0 6px;font-weight:600;color:#3B4A6B}
+.btn{margin-top:auto;text-align:center;font:900 21px/1 Outfit,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:16px;border-radius:16px;background:var(--verde);color:#fff;border:3px solid var(--ink);box-shadow:0 5px 0 var(--verde2),0 5px 0 3px var(--ink);text-shadow:0 2px 0 var(--verde2)}
+.jogo:hover .btn{filter:brightness(1.06)}
+.dia{position:absolute;top:12px;left:12px;z-index:1;background:var(--rosa);color:#fff;font:800 12px Outfit,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:999px;border:2.5px solid var(--ink);rotate:-4deg}
+footer{text-align:center;color:#fff;font:800 17px Outfit,sans-serif;padding:36px 16px 44px}
+footer span{display:inline-block;background:var(--fundo);padding:8px 18px;border-radius:999px;border:3px dashed rgba(255,255,255,.5)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header>
-  <h1>Sabe <span>Muito?</span></h1>
-  <p>Jogos diários pra quem acha que sabe muito. Desafio novo todo dia.</p>
+  <h1><span class="brilho">Sabe</span> <span class="pilula">Muito?</span></h1>
+  <p>Jogos diários pra quem acha que sabe muito 😏</p>
 </header>
 <main>
   <a class="jogo preco" href="preco/">
-    <span class="dia">Desafio do dia</span>
-    <div class="arte"><picture><source srcset="preco/img/mascote/acenando.avif" type="image/avif"><img src="preco/img/mascote/acenando.png" alt=""></picture></div>
-    <h2>🛒 Adivinhe o Preço</h2>
-    <p>5 produtos do mercado, 3 chutes cada. Você sabe quanto custa?</p>
-    <span class="btn">Jogar</span>
+    <div class="arte"><span class="dia">Desafio do dia</span><picture><source srcset="preco/img/mascote/acenando.avif" type="image/avif"><img src="preco/img/mascote/acenando.png" alt=""></picture></div>
+    <div class="corpo">
+      <h2>🛒 Adivinhe o Preço</h2>
+      <p>5 produtos do mercado, 3 chutes cada. Você sabe quanto custa?</p>
+      <span class="btn">Jogar ▶</span>
+    </div>
   </a>
   <a class="jogo onde" href="onde/">
-    <span class="dia">Desafio do dia</span>
-    <div class="arte" aria-hidden="true"><span>🍲<i>📍</i>🧀</span></div>
-    <h2>De <span>Onde</span> É?</h2>
-    <p>5 pratos típicos do Brasil. Toque no mapa: de que estado é cada um?</p>
-    <span class="btn">Jogar</span>
+    <div class="arte" aria-hidden="true"><span class="dia">Desafio do dia</span><div class="mini"><img src="img/mapa-inicio.svg" alt=""><span class="e" style="left:39%;top:25%">🍲</span><span class="e" style="left:83%;top:33%">🍤</span><span class="e" style="left:76%;top:63%">🧀</span><span class="e" style="left:55%;top:83%">🍖</span><svg class="pin" viewBox="0 0 34 46"><path d="M17 45C17 45 2 27 2 16a15 15 0 0130 0c0 11-15 29-15 29z" fill="#C4381F" stroke="#0B1F4D" stroke-width="3" stroke-linejoin="round"/><circle cx="17" cy="16" r="6" fill="#fff" stroke="#0B1F4D" stroke-width="2.5"/></svg></div></div>
+    <div class="corpo">
+      <h2>De <span>Onde</span> É?</h2>
+      <p>5 pratos típicos do Brasil. Toque no mapa: de que estado é cada um?</p>
+      <span class="btn">Jogar ▶</span>
+    </div>
   </a>
 </main>
-<footer>Mais jogos em breve 👀</footer>
+<footer><span>Mais jogos em breve 👀</span></footer>
+<canvas id="rastro" aria-hidden="true"></canvas>
+<script>
+// rastro do mouse no fundo, que vai sumindo (só em PC e sem "reduzir movimento")
+if(matchMedia("(hover:hover) and (pointer:fine)").matches&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const c=document.getElementById("rastro"),x=c.getContext("2d"),pts=[],VIDA=450;let rodando=false;
+  const tam=()=>{const d=devicePixelRatio||1;c.width=innerWidth*d;c.height=innerHeight*d;x.setTransform(d,0,0,d,0,0)};
+  tam();addEventListener("resize",tam);
+  addEventListener("pointermove",e=>{pts.push({x:e.clientX,y:e.clientY,t:performance.now()});if(!rodando){rodando=true;requestAnimationFrame(desenha)}});
+  function desenha(){
+    const agora=performance.now();while(pts.length&&agora-pts[0].t>VIDA)pts.shift();
+    x.clearRect(0,0,innerWidth,innerHeight);
+    if(pts.length>1){x.lineCap=x.lineJoin="round";x.lineWidth=5;x.strokeStyle="rgba(11,46,138,.45)";x.beginPath();x.moveTo(pts[0].x,pts[0].y);
+      for(let i=1;i<pts.length-1;i++){const mx=(pts[i].x+pts[i+1].x)/2,my=(pts[i].y+pts[i+1].y)/2;x.quadraticCurveTo(pts[i].x,pts[i].y,mx,my)}
+      const u=pts[pts.length-1];x.lineTo(u.x,u.y);x.stroke()}
+    if(pts.length)requestAnimationFrame(desenha);else rodando=false}
+}
+</script>
 </body>
 </html>

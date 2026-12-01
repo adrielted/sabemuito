@@ -1,0 +1,47 @@
+// Sabe Muito: efeitos sonoros dos jogos (01/12/2026).
+// Tudo sintetizado na hora com Web Audio: nenhum arquivo de áudio para baixar.
+// Uso: Som.acerto(), Som.quase(), Som.erro(), Som.fim(bom), Som.toque(); botão: <button id="som">.
+(() => {
+  const CHAVE = "sabemuito-som";
+  let ligado = localStorage.getItem(CHAVE) !== "0";
+  let ctx = null;
+  const audio = () => {
+    if (!ctx) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; ctx = new A(); }
+    if (ctx.state === "suspended") ctx.resume();
+    return ctx;
+  };
+  // uma nota: frequência, início (s a partir de agora), duração, timbre, volume, deslize até outra frequência
+  const nota = (f, t0, dur, tipo = "triangle", vol = 0.18, ate = null) => {
+    const c = audio(); if (!c) return;
+    const t = c.currentTime + t0, o = c.createOscillator(), g = c.createGain();
+    o.type = tipo; o.frequency.setValueAtTime(f, t);
+    if (ate) o.frequency.exponentialRampToValueAtTime(ate, t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + 0.05);
+  };
+  const toca = fn => { if (ligado) try { fn(); } catch (e) {} };
+  window.Som = {
+    // acertou: arpejo alegre subindo (dó-mi-sol-dó)
+    acerto: () => toca(() => [523, 659, 784, 1047].forEach((f, i) => nota(f, i * 0.07, i === 3 ? 0.35 : 0.14, "triangle", 0.2))),
+    // passou perto: dois "plins" neutros
+    quase: () => toca(() => { nota(587, 0, 0.12, "sine", 0.2); nota(740, 0.11, 0.2, "sine", 0.2); }),
+    // errou: "uó-uó" descendo
+    erro: () => toca(() => { nota(330, 0, 0.18, "square", 0.07, 260); nota(247, 0.2, 0.38, "square", 0.07, 160); }),
+    // fim da rodada: fanfarra (bom) ou acorde murcho
+    fim: bom => toca(() => bom
+      ? [523, 659, 784, 1047, 784, 1047].forEach((f, i) => nota(f, i * 0.09, i === 5 ? 0.5 : 0.12, "triangle", 0.18))
+      : [392, 370, 349].forEach((f, i) => nota(f, i * 0.16, i === 2 ? 0.45 : 0.15, "triangle", 0.15))),
+    // toque leve ao escolher algo
+    toque: () => toca(() => nota(880, 0, 0.05, "sine", 0.08)),
+  };
+  // botão de ligar/desligar (qualquer <button id="som"> da página)
+  const pinta = b => { b.textContent = ligado ? "🔊" : "🔇"; b.setAttribute("aria-label", ligado ? "Desligar o som" : "Ligar o som"); b.setAttribute("aria-pressed", String(!ligado)); };
+  const liga = () => {
+    const b = document.getElementById("som"); if (!b) return;
+    pinta(b);
+    b.addEventListener("click", () => { ligado = !ligado; localStorage.setItem(CHAVE, ligado ? "1" : "0"); pinta(b); if (ligado) Som.toque(); });
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", liga); else liga();
+})();
