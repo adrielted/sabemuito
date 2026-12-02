@@ -84,7 +84,8 @@
       (Corretor.norm(digitado) !== Corretor.norm(r.resposta.nome.replace(/\(.*?\)/g, ""))
         ? ` <small>(você escreveu "${digitado.replace(/</g, "&lt;")}")</small>` : "");
     $("pontos").textContent = `+${n.pts} pontos`;
-    $("dica").innerHTML = pepita ? "Você achou a resposta mais rara da categoria!" : dica(c, r);
+    // nunca revelar a Pepita nem outras respostas: a curiosidade faz parte do jogo
+    $("dica").textContent = pepita ? "Você achou a resposta mais rara da categoria!" : "";
     $("resultado").hidden = false;
     $("proxima").textContent = i === cats.length - 1 ? "Ver resultado ▶" : "Próxima ▶";
     $("campo").blur();
@@ -92,13 +93,6 @@
     if (pepita) festa();
     else if (r) Som.acerto();
     else Som.erro();
-  }
-
-  // mostra o que dava para ter cavado
-  function dica(c, r) {
-    const ouros = c.respostas.filter(x => x.nivel === 5 && x.nome !== c.pepita && (!r || x !== r.resposta));
-    const ex = ouros.sort(() => Math.random() - 0.5).slice(0, 2).map(x => x.nome);
-    return `A Pepita era <b>${c.pepita}</b>.` + (ex.length ? `<br>Ouro: ${ex.join(", ")}.` : "");
   }
 
   function festa() {
