@@ -582,7 +582,14 @@
     // confirma na hora (04/12): o Apps Script leva ~2 s; só volta atrás se o envio falhar
     const dados = { dia: DIA, tipo: $("fb-tipo").value, pergunta: $("fb-pergunta").value, texto, pontos: total(), site: $("fb-site").value };
     contaEnvios(true);
-    msg.textContent = "Anotado! Pode aparecer numa escavação futura. ⛏️";
+    // uma resposta por tipo (04/12): "escavação futura" só faz sentido para ideia de categoria
+    const RESPOSTAS = {
+      "Uma resposta válida não foi aceita": "Anotado! Vou conferir e, se valer, ela entra no banco. ⛏️",
+      "Ideia de categoria": "Anotado! Pode aparecer numa escavação futura. ⛏️",
+      "Raridade ou pontuação estranha": "Anotado! Vou dar uma olhada nessa raridade. 💎",
+      "Algo quebrou": "Valeu por avisar! Vou tentar consertar. 🔧",
+    };
+    msg.textContent = RESPOSTAS[dados.tipo] || "Recebido, valeu! Vou ler com carinho. 🙌";
     $("fb-texto").value = ""; $("fb-conta").textContent = "0";
     Som.toque();
     try {
