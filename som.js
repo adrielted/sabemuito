@@ -34,7 +34,12 @@
       ? [523, 659, 784, 1047, 784, 1047].forEach((f, i) => nota(f, i * 0.09, i === 5 ? 0.5 : 0.12, "triangle", 0.18))
       : [392, 370, 349].forEach((f, i) => nota(f, i * 0.16, i === 2 ? 0.45 : 0.15, "triangle", 0.15))),
     // toque leve ao escolher algo
+    // Pepita: começar o jogo (motor subindo + acorde) e pergunta na tela (alerta de dois toques)
+    comeca: () => toca(() => { nota(196, 0, 0.32, "sawtooth", 0.05, 392); [392, 494, 587, 784].forEach((f, i) => nota(f, 0.22 + i * 0.06, i === 3 ? 0.3 : 0.1, "triangle", 0.17)); }),
+    pergunta: () => toca(() => { nota(988, 0, 0.09, "sine", 0.16); nota(1319, 0.1, 0.2, "sine", 0.16); }),
     toque: () => toca(() => nota(880, 0, 0.05, "sine", 0.08)),
+    // Pepita: "tic" bem baixinho ao passar por cada linha de nível na descida (sobe um tom por nível)
+    linha: k => toca(() => nota(520 * Math.pow(2, (k - 1) * 3 / 12), 0, 0.09, "sine", 0.05)),
   };
   // botão de ligar/desligar (qualquer <button id="som"> da página)
   const pinta = b => { b.textContent = ligado ? "🔊" : "🔇"; b.setAttribute("aria-label", ligado ? "Desligar o som" : "Ligar o som"); b.setAttribute("aria-pressed", String(!ligado)); };

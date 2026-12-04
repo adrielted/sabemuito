@@ -4,3 +4,8 @@ versoes/
 prints/
 preco/img/logo/
 .DS_Store
+
+# Pepita: no site só vão os WebP; PNGs originais, versões do fundo e página de teste ficam no cofre
+pepita/img/**/*.png
+pepita/teste-rig.html
+pepita/lab-maquina.html

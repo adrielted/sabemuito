@@ -2,76 +2,183 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="robots" content="noindex">
 <title>Pepita ⛏️ protótipo</title>
-<link rel="stylesheet" href="style.css">
+<!-- fontes (03/12): Tanker (destaque) + Excon (texto), do Fontshare, licença ITF FFL.
+     Carregadas pela API do Fontshare: a licença proíbe pôr os arquivos num repositório público. -->
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<!-- um link por fonte: pedindo as duas juntas, a API do Fontshare devolve a Satoshi no lugar da Excon (bug deles, 03/12) -->
+<link href="https://api.fontshare.com/v2/css?f[]=tanker@400&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=excon@400,500,700,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=linha1">
 </head>
-<body>
-<header class="topo">
-  <a href="../" class="voltar" aria-label="Sabe Muito">←</a>
-  <h1>Pepita <span>⛏️</span></h1>
+<body class="no-inicio">
+
+<!-- gradientes usados pelas gemas e pelo mascote -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="cone"><path d="M24 56 H76 L50 98 Z"/></clipPath>
+  </defs>
+</svg>
+
+<!-- o mundo: corte geológico que sobe enquanto o tatu desce -->
+<div class="cena" aria-hidden="true">
+  <div id="mundo" class="mundo">
+    <div id="camadas"></div>
+    <div id="escuro" class="escuro"></div>
+    <div id="farol" class="farol"></div>
+    <div id="tunel" class="tunel"></div>
+    <div id="linhas" class="linhas"></div>
+    <div id="regua" class="regua"></div>
+    <div id="tatu-fora" class="tatu-fora"></div>
+  </div>
+  <div id="maquina" class="maquina vazia"></div>
+  <div id="poco" class="poco"></div>
+  <span class="voce">VOCÊ ▸</span>
+</div>
+
+<!-- painel fixo -->
+<header class="hud">
+  <a href="../" class="icone" aria-label="Sabe Muito">←</a>
+  <div class="caixa"><span>PROFUNDIDADE</span><b id="prof">0 m</b></div>
+  <div class="prog" id="prog" aria-label="Progresso"></div>
+  <div class="caixa pt"><span>PONTOS</span><b id="pts">0</b></div>
+  <button class="icone" id="ajuda" aria-label="Como jogar">?</button>
   <button class="icone" id="som" aria-label="Desligar o som">🔊</button>
 </header>
 
+<!-- Como jogar + FAQ (04/12): abre sozinha na 1ª visita; depois só pelo botão ? (some durante uma categoria) -->
+<dialog id="janela-ajuda" class="ajuda" aria-labelledby="ajuda-titulo"><div class="corpo">
+  <button class="fechar" id="ajuda-x" aria-label="Fechar">✕</button>
+  <h2 id="ajuda-titulo">Como jogar</h2>
+  <ul class="passos">
+    <li><b>7 categorias, 25 segundos cada.</b> Digite qualquer resposta que se encaixe.</li>
+    <li><b>Errou? Tente de novo.</b> Resposta que não vale é “só terra” e não tira nada. Acertou, a categoria fecha.</li>
+    <li><b>Resposta rara cava mais fundo.</b> Todo mundo pensa em “cachorro”. Pouca gente pensa em “ornitorrinco”.</li>
+  </ul>
+  <ul class="niveis" id="ajuda-niveis"></ul>
+  <p class="destaque"><b>A Pepita.</b> Cada categoria esconde uma única resposta especial, a mais inesperada de todas. Quase ninguém chega lá, mas sonhar é de graça.</p>
+  <p><b>O mesmo jogo para todo mundo.</b> Todos cavam as mesmas categorias no mesmo dia. Compare o resultado com os amigos.</p>
+  <p class="obra">🚧 <b>Em obras.</b> Ainda vai mudar muita coisa, e vão faltar algumas respostas, afinal eu vibecodei tudo sozinho 😅</p>
+  <p class="obra">Sentiu falta de alguma resposta? Me conta no fim do jogo.</p>
+  <button class="botao" id="ajuda-ok">ENTENDI</button>
+
+  <h3>Perguntas frequentes</h3>
+  <details><summary>Por que minha resposta não valeu?</summary>
+    <p>Ou ela ainda não está no meu banco, ou o erro de digitação ficou longe demais. Se você acha que valia, me conta em “Sugestões e feedback”, no fim do jogo: eu confiro e acrescento.</p></details>
+  <details><summary>Preciso escrever certinho?</summary>
+    <p>Não necessariamente. Acento e maiúscula não importam (“sao paulo” vale “São Paulo”), e apelidos também valem (“Sampa”, “BH”). Se você errar uma letra, o jogo tenta corrigir no campo: aperte Enter de novo para confirmar, ou edite. O corretor ainda está em construção, então às vezes ele falha.</p></details>
+  <details><summary>O que é “perto de mais de uma resposta”?</summary>
+    <p>O erro de digitação ficou no meio de duas respostas parecidas (tipo violino e violão), e o jogo não sabe qual você quis. Escreva certinho.</p></details>
+  <details><summary>Como você sabe o que é raro?</summary>
+    <p>A raridade é uma estimativa de quantas pessoas pensariam naquela resposta. As respostas vêm do Wikidata e da Wikipédia, e os níveis são calculados por ferramentas automáticas, com uma camada de revisão manual por cima (são milhares de filmes, bichos e lugares: não dá para conferir um por um). A ideia é que, com gente jogando, as respostas reais dos jogadores ajustem os níveis.</p></details>
+  <details><summary>Quantas respostas posso dar?</summary>
+    <p>Uma que valha por categoria. Errar não custa nada: você tenta quantas vezes quiser até o tempo acabar.</p></details>
+  <details><summary>Quando sai um desafio novo?</summary>
+    <p>A ideia é um desafio novo por dia, igual para todo mundo. Nesta versão de teste só existe o desafio #1, e dá para jogar de novo.</p></details>
+</div></dialog>
+
 <main>
-  <!-- tela de entrada -->
+  <!-- tela inicial -->
   <section id="inicio" class="tela ativa">
-    <div class="pepita-grande" aria-hidden="true"></div>
-    <p class="chamada">Pense na resposta <b>mais rara</b> que você conhece.</p>
-    <ul class="regras">
-      <li><b>7 categorias</b>, <b>25 segundos</b> cada.</li>
-      <li>Uma resposta só por categoria. Errou? Tenta de novo, o relógio não para.</li>
-      <li>Quanto mais rara, mais fundo você cava.</li>
-    </ul>
-    <ol class="niveis" id="legenda"></ol>
-    <button class="botao" id="jogar">Cavar ⛏️</button>
+    <!-- letreiro próprio (rodada 7, aprovado em 03/12): fonte em versoes/pepita-esbocos/logo-7.html -->
+    <h1 aria-label="Pepita"><svg class="logo" viewBox="-12 4 539 186" aria-hidden="true"><defs>
+      <linearGradient id="lg-ouro" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="170"><stop offset="0" stop-color="#ffe066"/><stop offset=".55" stop-color="#f5c13a"/><stop offset="1" stop-color="#e39a22"/></linearGradient>
+      <filter id="lg-sombra" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="6"/><feComponentTransfer><feFuncA type="linear" slope=".35"/></feComponentTransfer></filter>
+      <filter id="lg-macio" x="-10%" y="-10%" width="130%" height="130%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -12"/></filter>
+      <path id="lg-P" d="M0,160 L3,20 H52 Q86,20 86,58 Q86,96 52,96 H41 L43,160 Z M39,44 H50 Q61,44 61,58 Q61,72 50,72 H39 Z" fill-rule="evenodd"/><path id="lg-E" d="M3,20 H81 L79,46 H43 V76 H71 V100 H43 V134 H82 L84,160 H0 Z" fill-rule="evenodd"/><path id="lg-A" d="M27,20 H59 L86,160 H53 L49,136 H37 L33,160 H0 Z M43,54 L50,112 H36 Z" fill-rule="evenodd"/><path id="lg-I" d="M4,20 H40 L44,160 H0 Z" fill-rule="evenodd"/><path id="lg-T" d="M0,20 H88 L86,47 H62 L66,160 H22 L26,47 H2 Z" fill-rule="evenodd"/></defs><g class="lg-l" style="--i:0"><g transform="translate(0 0)"><g filter="url(#lg-sombra)"><use href="#lg-P" transform="translate(5 13)" fill="#3a2414"/></g><use href="#lg-P" transform="translate(1 1.8)" fill="#9c5a14" filter="url(#lg-macio)"/><use href="#lg-P" transform="translate(2 3.6)" fill="#9c5a14" filter="url(#lg-macio)"/><use href="#lg-P" transform="translate(3 5.4)" fill="#9c5a14" filter="url(#lg-macio)"/><use href="#lg-P" transform="translate(4 7.2)" fill="#9c5a14" filter="url(#lg-macio)"/><use href="#lg-P" transform="translate(5 9)" fill="#9c5a14" filter="url(#lg-macio)"/><use href="#lg-P" fill="url(#lg-ouro)" filter="url(#lg-macio)"/></g></g><g class="lg-l" style="--i:1"><g transform="translate(93 0)"><g filter="url(#lg-sombra)"><use href="#lg-E" transform="translate(5 13)" fill="#3a2414"/></g><use href="#lg-E" transform="translate(1 1.8)" fill="#9c5a14" filter="url(#lg-macio)"/><use href="#lg-E" transform="translate(2 3.6)" fill="#9c5a14" filter="url(#lg-macio)"/><use href="#lg-E" transform="translate(3 5.4)" fill="#9c5a14" filter="url(#lg-macio)"/><use href="#lg-E" transform="translate(4 7.2)" fill="#9c5a14" filter="url(#lg-macio)"/><use href="#lg-E" transform="translate(5 9)" fill="#9c5a14" filter="url(#lg-macio)"/><use href="#lg-E" fill="url(#lg-ouro)" filter="url(#lg-macio)"/></g></g><g class="lg-l" style="--i:2"><g transform="translate(184 0)"><g filter="url(#lg-sombra)"><use href="#lg-P" transform="translate(5 13)" fill="#3a2414"/></g><use href="#lg-P" transform="translate(1 1.8)" fill="#9c5a14" filter="url(#lg-macio)"/><use href="#lg-P" transform="translate(2 3.6)" fill="#9c5a14" filter="url(#lg-macio)"/><use href="#lg-P" transform="translate(3 5.4)" fill="#9c5a14" filter="url(#lg-macio)"/><use href="#lg-P" transform="translate(4 7.2)" fill="#9c5a14" filter="url(#lg-macio)"/><use href="#lg-P" transform="translate(5 9)" fill="#9c5a14" filter="url(#lg-macio)"/><use href="#lg-P" fill="url(#lg-ouro)" filter="url(#lg-macio)"/></g></g><g class="lg-l" style="--i:3"><g transform="translate(277 0)"><g filter="url(#lg-sombra)"><use href="#lg-I" transform="translate(5 13)" fill="#3a2414"/></g><use href="#lg-I" transform="translate(1 1.8)" fill="#9c5a14" filter="url(#lg-macio)"/><use href="#lg-I" transform="translate(2 3.6)" fill="#9c5a14" filter="url(#lg-macio)"/><use href="#lg-I" transform="translate(3 5.4)" fill="#9c5a14" filter="url(#lg-macio)"/><use href="#lg-I" transform="translate(4 7.2)" fill="#9c5a14" filter="url(#lg-macio)"/><use href="#lg-I" transform="translate(5 9)" fill="#9c5a14" filter="url(#lg-macio)"/><use href="#lg-I" fill="url(#lg-ouro)" filter="url(#lg-macio)"/></g></g><g class="lg-l" style="--i:4"><g transform="translate(328 0)"><g filter="url(#lg-sombra)"><use href="#lg-T" transform="translate(5 13)" fill="#3a2414"/></g><use href="#lg-T" transform="translate(1 1.8)" fill="#9c5a14" filter="url(#lg-macio)"/><use href="#lg-T" transform="translate(2 3.6)" fill="#9c5a14" filter="url(#lg-macio)"/><use href="#lg-T" transform="translate(3 5.4)" fill="#9c5a14" filter="url(#lg-macio)"/><use href="#lg-T" transform="translate(4 7.2)" fill="#9c5a14" filter="url(#lg-macio)"/><use href="#lg-T" transform="translate(5 9)" fill="#9c5a14" filter="url(#lg-macio)"/><use href="#lg-T" fill="url(#lg-ouro)" filter="url(#lg-macio)"/></g></g><g class="lg-l" style="--i:5"><g transform="translate(423 0)"><g filter="url(#lg-sombra)"><use href="#lg-A" transform="translate(5 13)" fill="#3a2414"/></g><use href="#lg-A" transform="translate(1 1.8)" fill="#9c5a14" filter="url(#lg-macio)"/><use href="#lg-A" transform="translate(2 3.6)" fill="#9c5a14" filter="url(#lg-macio)"/><use href="#lg-A" transform="translate(3 5.4)" fill="#9c5a14" filter="url(#lg-macio)"/><use href="#lg-A" transform="translate(4 7.2)" fill="#9c5a14" filter="url(#lg-macio)"/><use href="#lg-A" transform="translate(5 9)" fill="#9c5a14" filter="url(#lg-macio)"/><use href="#lg-A" fill="url(#lg-ouro)" filter="url(#lg-macio)"/></g></g></svg></h1>
+    <p class="linha">7 categorias · 25 segundos · resposta rara cava mais fundo</p>
+    <button class="botao" id="jogar">COMEÇAR A CAVAR ▼</button>
     <p class="aviso">Protótipo: só para teste.</p>
   </section>
 
   <!-- uma categoria -->
   <section id="jogo" class="tela">
-    <div class="progresso" id="progresso"></div>
+    <p class="num" id="num"></p>
     <h2 id="categoria"></h2>
-    <div class="relogio"><div id="barra"></div><span id="segundos">25</span></div>
-
+    <p class="dica" id="dica" hidden>▼ respostas mais raras cavam mais fundo ▼</p>
     <form id="form" autocomplete="off">
-      <input id="campo" type="text" enterkeyhint="go" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Sua resposta">
-      <button class="botao" type="submit">Cavar</button>
+      <p class="sugestao" id="sugestao" aria-live="polite" hidden></p>
+      <div class="relogio" id="relogio">
+        <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21"/><circle id="arco" cx="24" cy="24" r="21"/></svg>
+        <span id="segundos">25</span>
+      </div>
+      <input id="campo" type="text" enterkeyhint="go" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="digite uma resposta…">
+      <button class="botao" type="submit">ENVIAR</button>
+      <div class="barra" aria-hidden="true"><i id="barra"></i></div>
     </form>
     <p class="msg" id="msg" aria-live="polite"></p>
-
-    <div id="resultado" class="resultado" hidden>
-      <div class="selo" id="selo"></div>
-      <p class="resposta" id="resposta"></p>
-      <p class="pontos" id="pontos"></p>
-      <p class="dica" id="dica"></p>
-      <button class="botao" id="proxima">Próxima ▶</button>
-    </div>
+    <p class="descendo" id="descendo" hidden></p>
   </section>
+</main>
 
-  <!-- fim -->
-  <section id="fim" class="tela">
+<!-- revelação da resposta -->
+<div id="revela" class="revela" hidden aria-live="polite">
+  <div class="gema-revela" id="rgema"></div>
+  <div class="nome" id="rnome"></div>
+  <div class="pal" id="rpal"></div>
+  <div class="rpts" id="rpts"></div>
+  <div class="frase" id="rfrase"></div>
+  <button class="botao" id="proxima" hidden>CAVAR ▼</button>
+</div>
+<div id="queda" class="queda" hidden></div>
+
+<!-- fim -->
+<section id="fim" class="fim" hidden>
+  <div class="cartao">
+    <img class="tatu-fim" id="tatufim" src="img/mascote/tatu-festa.webp" alt="">
     <h2>Fim da escavação</h2>
     <p class="total"><span id="total">0</span> pontos</p>
     <p class="fundo" id="fundo"></p>
     <ul class="placar" id="placar"></ul>
-    <button class="botao" id="compartilhar">Compartilhar 📲</button>
+    <button class="botao" id="compartilhar">COMPARTILHAR 📲</button>
     <p class="msg" id="msgfim"></p>
     <button class="botao secundario" id="denovo">Jogar de novo (teste)</button>
-  </section>
-</main>
+  </div>
 
-<!-- animação da Pepita -->
+  <!-- sugestões e feedback (04/12): grava numa planilha do Google via Apps Script (04 - Sistema/pepita/feedback) -->
+  <form class="sugestoes" id="sugestoes" autocomplete="off">
+    <h3>Sugestões e feedback</h3>
+    <p class="intro">Faltou uma resposta, algo quebrou ou tem uma ideia de categoria? Me conta.</p>
+    <div class="fb-linha">
+      <label>O que é?
+        <select id="fb-tipo">
+          <option>Uma resposta válida não foi aceita</option>
+          <option>Ideia de categoria</option>
+          <option>Raridade ou pontuação estranha</option>
+          <option>Algo quebrou</option>
+          <option>Outra coisa</option>
+        </select>
+      </label>
+      <label>Qual pergunta?
+        <select id="fb-pergunta"><option>Nenhuma específica</option></select>
+      </label>
+    </div>
+    <textarea id="fb-texto" maxlength="500" rows="4" placeholder="Qual resposta deveria ter valido?"></textarea>
+    <input class="pote" name="site" id="fb-site" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="fb-rodape">
+      <span><span id="fb-conta">0</span> / 500 · Enviado anonimamente. Não coloque dados pessoais.</span>
+      <button class="botao" type="submit" id="fb-enviar">ENVIAR</button>
+    </div>
+    <p class="msg" id="fb-msg" aria-live="polite"></p>
+  </form>
+</section>
+
+<!-- festa da Pepita -->
 <div id="festa" class="festa" hidden>
   <div class="raios"></div>
-  <div class="pepita-grande"></div>
-  <p>PEPITA!</p>
+  <div class="pepita-grande" id="festagema"></div>
+  <p class="c6">PEPITA!</p>
 </div>
 
-<script src="dados.js"></script>
-<script src="corretor.js"></script>
-<script src="../som.js"></script>
-<script src="jogo.js"></script>
+<script src="dados.js?v=coleta1"></script>
+<script src="corretor.js?v=perto1"></script>
+<script src="../som.js?v=som1"></script>
+<script src="tatu-rig.js?v=linhas1"></script>
+<script src="rig.js?v=linhas1"></script>
+<script src="maquina.js?v=maquina1"></script>
+<script src="jogo.js?v=eu1"></script>
 </body>
 </html>

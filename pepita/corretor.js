@@ -1,7 +1,7 @@
 // Pepita: o corretor. Decide se o que o jogador digitou é uma resposta da categoria.
 // Regras (spec, 02/12): ignora acento, maiúscula e letras especiais; aceita apelidos;
 // tolera erro de digitação só em palavras maiores; se o erro fica perto de mais de
-// uma resposta, só vale o acerto exato.
+// uma resposta, a mais perto ganha; empate = só vale o acerto exato (04/12).
 (() => {
   const ESPECIAIS = { "ß": "ss", "ø": "o", "æ": "ae", "œ": "oe", "ł": "l", "đ": "d", "ı": "i", "þ": "th", "ð": "d" };
   const ARTIGOS = /^(o|a|os|as|the|el|la|le|los|las|um|uma)\s+/;
@@ -14,14 +14,15 @@
   const junta = s => s.replace(/ /g, "");
 
   // todas as formas aceitas de uma resposta, já normalizadas e sem espaço
+  // cada chave guarda a forma escrita de onde veio (para sugerir "bradesc" -> "Bradesco")
   const chaves = r => {
-    const formas = [r.nome, r.nome.replace(/\(.*?\)/g, ""), ...r.apelidos];
-    const out = new Set();
+    const formas = [r.nome.replace(/\s*\(.*?\)/g, "").trim(), r.nome, ...r.apelidos];
+    const out = new Map();
     for (const f of formas) {
       const n = norm(f); if (!n) continue;
-      out.add(junta(n)); out.add(junta(n.replace(ARTIGOS, "")));
+      for (const k of [junta(n), junta(n.replace(ARTIGOS, ""))]) if (!out.has(k)) out.set(k, f);
     }
-    return [...out];
+    return out;
   };
 
   // quantos erros de digitação cada tamanho de palavra aguenta (rígido nas curtas)
@@ -42,25 +43,33 @@
   const cacheChaves = new WeakMap();
   const chavesDe = r => { if (!cacheChaves.has(r)) cacheChaves.set(r, chaves(r)); return cacheChaves.get(r); };
 
-  // devolve { resposta, corrigido } | { ambiguo: true } | null
+  // devolve { resposta, corrigido, forma } | { ambiguo: true } | null
+  // forma = como a resposta se escreve (a que ficou mais perto do que foi digitado)
   const verificar = (texto, categoria) => {
     const n = norm(texto); if (!n) return null;
     const t = junta(n), t2 = junta(n.replace(ARTIGOS, ""));
     // 1) acerto exato sempre ganha
     for (const r of categoria.respostas) {
       const k = chavesDe(r);
-      if (k.includes(t) || k.includes(t2)) return { resposta: r, corrigido: false };
+      const f = k.get(t) ?? k.get(t2);
+      if (f !== undefined) return { resposta: r, corrigido: false, forma: f };
     }
     // 2) erro de digitação: mesma primeira letra e dentro da tolerância
-    const perto = new Set();
-    for (const r of categoria.respostas) for (const k of chavesDe(r)) {
+    const perto = new Map();   // resposta -> { forma, d } mais perto
+    for (const r of categoria.respostas) for (const [k, f] of chavesDe(r)) {
       const tol = tolerancia(k.length);
       if (!tol || k[0] !== t[0] || Math.abs(k.length - t.length) > tol) continue;
-      if (distancia(t, k) <= tol) { perto.add(r); break; }
+      const d = distancia(t, k);
+      if (d <= tol && (!perto.has(r) || d < perto.get(r).d)) perto.set(r, { forma: f, d });
     }
-    if (perto.size === 1) return { resposta: [...perto][0], corrigido: true };
-    if (perto.size > 1) return { ambiguo: true };
-    return null;
+    // a mais perto ganha (04/12: com o banco grande, "a era do glo" ficava perto de
+    // "A Era do Gelo" e de "A Era do Gelo 2"); só o empate fica ambíguo
+    if (!perto.size) return null;
+    const min = Math.min(...[...perto.values()].map(p => p.d));
+    const melhores = [...perto].filter(([, p]) => p.d === min);
+    if (melhores.length > 1) return { ambiguo: true };
+    const [[r, p]] = melhores;
+    return { resposta: r, corrigido: true, forma: p.forma };
   };
 
   const api = { norm, verificar, distancia };

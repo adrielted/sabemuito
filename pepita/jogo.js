@@ -1,43 +1,360 @@
-// Pepita: protótipo jogável (bloco 2, 02/12/2026). Sem backend.
+// Pepita: protótipo jogável. Bloco 2 (jogabilidade) + bloco 3 (visual estilo C), 02/12/2026. Sem backend.
 (() => {
   const TEMPO = 25;
-  // nível 1..5 do !N; a Pepita é um nível à parte (6)
-  const NIVEIS = [
-    null,
-    { nome: "Cascalho", pts: 10,  emoji: "🪨" },
-    { nome: "Carvão",   pts: 25,  emoji: "⚫" },
-    { nome: "Cobre",    pts: 50,  emoji: "🟠" },
-    { nome: "Prata",    pts: 100, emoji: "⚪" },
-    { nome: "Ouro",     pts: 200, emoji: "🟡" },
-    { nome: "Pepita",   pts: 300, emoji: "✨" },
-  ];
-  const VAZIO = { nome: "Tempo esgotado", pts: 0, emoji: "❌" };
+  const K = 1;            // pixels por metro (03/12, noite: 1 m = 1 px; os metros deixaram de ser pontos × 10 para a máquina cavar mais)
+  const CEU = 900;        // altura do céu no mundo, em px
+  const FUNDO = 26000;    // profundidade desenhada, em metros (cabe 7 pepitas: 7 × 3.500 + ENTRADA)
+  const ENTRADA = 40;     // o quanto a máquina entra na terra antes da 1ª categoria (não conta na profundidade mostrada)
 
+  // nível 1..5 do !N; a Pepita é um nível à parte (6). Pontos e metros são provisórios.
+  // Metros (03/12, noite): a maioria acerta de cascalho a cobre, então esses cavam mais; o cascalho enterra a máquina inteira.
+  const NIVEIS = [
+    { nome: "Tempo esgotado", pts: 0, m: 0, emoji: "❌",
+      frases: ["O relógio ganhou essa.", "Ficou na superfície.", "A broca nem girou."] },
+    { nome: "Cascalho", pts: 10, m: 250, emoji: "🪨",
+      frases: ["Todo mundo pensou nessa.", "Muito básico.", "Pegou da superfície."] },
+    { nome: "Carvão", pts: 25, m: 400, emoji: "⚫",
+      frases: ["Já tá sujando a mão.", "Cavou um pouquinho.", "Dá pra melhorar."] },
+    { nome: "Cobre", pts: 50, m: 800, emoji: "🟠",
+      frases: ["Opa, brilhou!", "Mandou bem.", "Aí sim, garimpeiro."] },
+    { nome: "Prata", pts: 100, m: 1400, emoji: "⚪",
+      frases: ["Tu é inteligente, hein?", "Isso é que é garimpo.", "Que resposta fina."] },
+    { nome: "Ouro", pts: 200, m: 2400, emoji: "🟡",
+      frases: ["Achou ouro!", "Quase ninguém chega aqui.", "Você é genial."] },
+    { nome: "Pepita", pts: 300, m: 3500, emoji: "✨",
+      frases: ["A resposta mais rara da categoria!"] },
+  ];
+
+  // subsolo (03/12): peças do ChatGPT preparadas por 04 - Sistema/imagens/subsolo.py (img/fundo/subsolo).
+  // [arquivo, de, até] em px abaixo do chão; "r" no nome = peça que repete. Cada peça (menos a 1ª) começa
+  // FUNDE px antes e aparece aos poucos por cima da anterior. 1.024 px ≈ 1.140 m.
+  const FUNDE = 140;
+  const SUBSOLO = [["1", 0, 1024], ["2", 1024, 2048], ["3", 2048, 3072], ["3r", 3072, 5120], ["4", 5120, 6144],
+    ["5r", 6144, 10240], ["6", 10240, 11264], ["7r", 11264, FUNDO * K]];
+  const FRASES = [[860, "— aqui acaba a areia"], [1710, "— lençol freático"], [3330, "— nem minhoca chega aqui"],
+    [5670, "— brilho no escuro"], [10710, "— tá esquentando…"]];
+  // detalhes escondidos na terra (03/12): folhas do ChatGPT recortadas por 04 - Sistema/imagens/grade.swift (img/fundo/detalhes).
+  // [arquivo, px abaixo do chão, x em % da largura, largura em px, giro em graus, -1 = virado para a esquerda]
+  // Poucos e longe do túnel (x ≈ 30% no PC). Cada um na camada que faz sentido: bichos e lixo na terra, fósseis na rocha.
+  const DETALHES = [
+    ["escorpiao", 300, 64, 92, 0, 1], ["chinelo", 930, 80, 78, -14, 1],
+    ["celular", 1260, 88, 36, 22, 1], ["lacraia", 1330, 50, 96, -4, -1], ["minhoca", 1520, 7, 70, 6, 1],
+    ["amonite", 2560, 72, 66, 18, 1], ["osso", 2980, 11, 100, -16, 1], ["minhoca-capacete", 3345, 17, 74, 0, 1],
+    ["peixe", 4120, 80, 100, -8, 1], ["trilobita", 4720, 14, 64, 12, 1],
+    ["cranio", 6050, 66, 130, -6, 1], ["amonite", 7250, 9, 56, -30, 1], ["osso", 9650, 47, 90, 24, -1],
+    ["cranio", 13400, 12, 110, 8, -1],
+  ];
+  // escuro que vai fechando com a profundidade (metros, opacidade); na lava ele recua um pouco.
+  // A máquina tem um farol: um buraco no escuro que acompanha a descida (ver .escuro no CSS).
+  const ESCURO = [[0, 0], [1000, 0], [2070, .12], [3150, .32], [5130, .48], [6300, .62], [9450, .7], [10350, .5], [11520, .36], [FUNDO, .4]];
+
+  // ---------- desenhos ----------
+  // gemas: imagens do ChatGPT (02/12) recortadas por 04 - Sistema/imagens/grade.swift; 0 = tempo esgotado
+  const FAISCAS = `<span class="faisca" style="left:-14%;top:4%">✦</span><span class="faisca" style="right:-16%;top:30%;animation-delay:.5s">✦</span><span class="faisca" style="left:8%;bottom:-6%;animation-delay:.9s">✦</span>`;
+  const gema = (n, faiscas) => !n
+    ? `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="none" stroke="#8a7f72" stroke-width="2.5" stroke-dasharray="4 4"/></svg>`
+    : `<span class="gm"><img src="img/gemas/${n}.webp" alt="">${n === 6 && faiscas ? FAISCAS : ""}</span>`;
+  for (let n = 1; n <= 6; n++) new Image().src = `img/gemas/${n}.webp`;   // carrega antes da 1ª revelação
+
+  // mascote: cabine e rosto em imagem (ChatGPT, recortados por 04 - Sistema/imagens); broca em código (maquina.js, 03/12)
+  const M = "img/mascote/";
+  const MAQUINA = `<div class="maq-s"><div class="maq-g">
+    ${Maquina.broca()}
+    <img class="cabine" src="${M}cabine.webp" alt="">
+    <div class="janela"><img class="piloto" id="rosto" src="${M}rosto-sorri.webp" alt=""></div>
+  </div></div>`;
+  const TATU = `<img class="bob" src="${M}tatu-acena.webp" alt="">`;
+  // rosto na janela conforme o nível (0 = tempo esgotado)
+  const ROSTO = ["triste", "hum", "sem-graca", "sorri", "satisfeito", "estrelas", "uau"];
+  const calmo = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // tatu animado (respira, pisca, acena) pelo desenhador próprio (rig.js), com os dados
+  // exportados do projeto Rive (tatu-rig.js). Sem WebGL2, ou com "reduzir movimento", fica o PNG.
+  // O canvas é maior que a caixa do tatu (folga em cima e dos lados, ver .tatu-anim no CSS) para ele esticar no pulo.
+  let rig = null;                                   // só fica pronto depois de carregar a imagem
+  function ligarRig() {
+    if (calmo() || !window.Rig || !window.RIGS || !RIGS.tatu) return;
+    const img = tatuFora.querySelector("img"), cv = document.createElement("canvas");
+    cv.className = "tatu-anim";
+    tatuFora.appendChild(cv);
+    const r = Rig.criar(cv, RIGS.tatu, {
+      visivel: () => getComputedStyle(tatuFora).opacity !== "0",
+      aoPronto: () => { img.style.visibility = "hidden"; rig = r; },
+      folga: { cima: .3, lados: .3 },
+    });
+    if (!r) cv.remove();
+  }
+  // troca o rosto com um pulinho (só anima se mudou)
+  function poeRosto(nome) {
+    const r = $("rosto"), src = M + "rosto-" + nome + ".webp";
+    if (!r || r.getAttribute("src") === src) return;
+    r.src = src;
+    if (!calmo()) r.animate([{ transform: "translateY(8%) scale(.9)" }, { transform: "translateY(-4%) scale(1.06)", offset: .55 }, { transform: "none" }],
+      { duration: 320, easing: "cubic-bezier(.3,0,.3,1)" });
+  }
+  // a máquina amassa e volta como mola (pousar, parar a descida)
+  function quica(forca = 1) {
+    if (calmo()) return;
+    const f = v => 1 + (v - 1) * forca;
+    maquina.querySelector(".maq-s").animate([
+      { transform: "none" },
+      { transform: `scale(${f(1.07)}, ${f(.9)})`, offset: .25 },
+      { transform: `scale(${f(.97)}, ${f(1.04)})`, offset: .55 },
+      { transform: `scale(${f(1.01)}, ${f(.99)})`, offset: .8 },
+      { transform: "none" }], { duration: 420, easing: "ease-out" });
+  }
+  // o tatu agacha, pula em arco até a janela e entra; chama "depois" quando some.
+  // Com o rig, o corpo (agachar, esticar, orelhas, cauda, braço) é a animação "Pular" do projeto Rive
+  // e aqui fica só o voo, que começa no quadro 19 dela (o impulso). Sem o rig (PNG), o CSS também espreme e estica.
+  function pulaNaMaquina(depois) {
+    if (calmo()) { tatuFora.style.opacity = 0; return depois(); }
+    const a = tatuFora.getBoundingClientRect(), j = maquina.querySelector(".janela").getBoundingClientRect();
+    const dx = j.left + j.width / 2 - (a.left + a.width / 2), dy = j.top + j.height / 2 - (a.top + a.height * .45);
+    const alto = Math.max(70, -dy + 60), q = [];
+    const pulo = rig && rig.tocar ? rig.tocar("Pular") : 0;                                             // ms (0 = sem o rig)
+    const dur = pulo || 820, sai = pulo ? (19 / 60) * 1000 / pulo : .2;
+    q.push({ transform: "none", offset: 0, easing: "ease-out" });
+    q.push({ transform: pulo ? "none" : "translate(0, 4px) scale(1.12, .84)", offset: sai, easing: "ease-in" });   // agacha
+    for (let k = 1; k <= 12; k++) {                                                          // voo em parábola
+      const t = k / 12, x = dx * t, y = dy * t - alto * 4 * t * (1 - t);
+      const estica = !pulo && t < .25, sx = estica ? .9 : 1, sy = estica ? 1.12 : 1, esc = t > .7 ? 1 - (t - .7) * 1.6 : 1;
+      q.push({ transform: `translate(${x}px, ${y}px) rotate(${10 * Math.sin(t * Math.PI)}deg) scale(${sx * esc}, ${sy * esc})`,
+        opacity: t > .9 ? 0 : 1, offset: sai + t * (1 - sai), easing: "linear" });
+    }
+    const an = tatuFora.animate(q, { duration: dur, fill: "forwards" });
+    an.onfinish = depois;
+  }
+  ["sorri", ...ROSTO, "festa", "ombros"].forEach(n => new Image().src = M + (n === "festa" || n === "ombros" ? "tatu-" : "rosto-") + n + ".webp");
+
+  // ---------- estado ----------
   const $ = id => document.getElementById(id);
   const cats = window.PEPITA_DIAS[0];
-  let i = 0, fim = 0, timer = null, aberta = false, jogadas = [];
+  const mundo = $("mundo"), maquina = $("maquina"), tunel = $("tunel"), tatuFora = $("tatu-fora"), escuro = $("escuro"), farol = $("farol");
+  let i = 0, fim = 0, timer = null, aberta = false, jogadas = [], recusadas = [];   // recusadas[k]: o que deu "só terra" na categoria k
+  let prof = 0, fase = "inicio", H = 0, yt = 0, motor = null, larguraTunel = 0;
+  const ROCHA = 5120;   // a partir daqui (camada 4) a broca está na rocha: mais faíscas, pedrinhas e poeira cinza
 
-  const mostra = id => document.querySelectorAll(".tela").forEach(t => t.classList.toggle("ativa", t.id === id));
+  const sorteia = a => a[Math.floor(Math.random() * a.length)];
+  const fmt = m => Math.round(m).toLocaleString("pt-BR") + " m";
+  const mostrado = m => Math.max(0, m - ENTRADA);   // profundidade mostrada: sem a entrada
+  const meiaMaq = () => maquina.offsetHeight / 2;
+  const noPC = () => matchMedia("(min-width: 900px)").matches;   // layout em duas colunas
+  const total = () => jogadas.reduce((s, j) => s + j.pts, 0);
 
-  // legenda dos níveis na entrada
-  $("legenda").innerHTML = NIVEIS.slice(1).map((n, k) =>
-    `<li class="n${k + 1}"><span>${n.emoji}</span>${n.nome}</li>`).join("");
+  function setFase(f) {
+    fase = f;
+    document.body.className = "fase-" + f;
+  }
+  function mostra(id) {
+    document.querySelectorAll(".tela").forEach(t => t.classList.toggle("ativa", t.id === id));
+  }
+
+  // ---------- o mundo ----------
+  function construirMundo() {
+    const y = m => CEU + m * K;
+
+    // céu acima da imagem (telas estreitas); embaixo, cor de reserva enquanto as peças carregam
+    mundo.style.height = y(FUNDO) + "px";
+    mundo.style.background = `linear-gradient(to bottom, #86c4e6 ${CEU}px, #b8503a ${CEU}px, #4a3a36 ${y(3500)}px, #16222c ${y(7000)}px, #1a1110 ${y(13000)}px)`;
+
+    // superfície: imagem do ChatGPT (03/12); a linha do chão da imagem fica em CEU
+    // nuvens: recortadas da imagem por 04 - Sistema/imagens/nuvens.py e reposicionadas onde a tela do PC mostra
+    // [arquivo, x, y, largura] em px da imagem (1536×1024); a tela mostra mais ou menos de y=290 para baixo
+    const NUVENS = [[1, 20, 320, 434], [5, 600, 330, 322], [3, 1090, 300, 437], [4, 520, 470, 236], [2, 180, 570, 132], [6, 1350, 560, 138]];
+    const nuvens = NUVENS.map(([n, x, t, w], i) =>
+      `<img class="nuvem" src="img/fundo/nuvens/nuvem${n}.webp" alt="" style="left:${x / 15.36}%;top:${t / 10.24}%;width:${w / 15.36}%;animation-delay:${-i * 13}s">`).join("");
+    // subsolo antes da superfície, para a borda de terra da imagem da superfície ficar por cima
+    let html = SUBSOLO.map(([n, de, ate], i) => {
+      const f = i ? FUNDE : 0;
+      return `<div class="peca${n.endsWith("r") ? " repete" : ""}${i ? " funde" : ""}" style="top:${CEU + de - f}px;height:${ate - de + f}px;background-image:url(img/fundo/subsolo/${n}.webp)"></div>`;
+    }).join("");
+    html += DETALHES.map(([n, py, x, w, giro, lado]) =>
+      `<span class="detalhe" style="top:${CEU + py}px;left:${x}%;width:${w}px;transform:translate(-50%,-50%) rotate(${giro}deg) scaleX(${lado})"><img src="img/fundo/detalhes/${n}.webp" alt="" loading="lazy"></span>`).join("");
+    html += `<div class="superficie" style="top:${CEU}px"><div class="quadro"><img src="img/fundo/superficie.webp" alt="">${nuvens}</div></div>`;
+    html += FRASES.map(([m, t]) => `<span class="marca" style="top:${y(m)}px">${t}</span>`).join("");
+    $("camadas").innerHTML = html;
+
+    // escuro por profundidade, com o buraco do farol
+    Object.assign(escuro.style, { top: CEU + "px", height: FUNDO * K + "px",
+      background: `linear-gradient(to bottom, ${ESCURO.map(([m, a]) => `rgba(8,5,10,${a}) ${m * K}px`).join(", ")})` });
+
+    // régua: risco a cada 50 m, número a cada 1.000 m; começa onde a máquina entra (ENTRADA), que é o 0 mostrado
+    const r = $("regua");
+    Object.assign(r.style, {
+      top: CEU + ENTRADA * K + "px", height: (FUNDO - ENTRADA) * K + "px",
+      background: `repeating-linear-gradient(to bottom, rgba(243,233,220,.35) 0 1px, transparent 1px ${50 * K}px) right / 8px 100% no-repeat`,
+    });
+    let marcas = "";
+    for (let m = 1000; m < FUNDO; m += 1000) marcas += `<span style="top:${m * K}px">${fmt(m)}</span>`;
+    r.innerHTML = marcas;
+
+    tunel.style.top = CEU + "px";
+    maquina.innerHTML = MAQUINA;
+    motor = Maquina.motor(maquina, document.querySelector(".cena"));
+    tatuFora.innerHTML = TATU;
+    ligarRig();
+  }
+
+  function medir() {
+    H = window.innerHeight;
+    yt = Math.round(Math.max(H * 0.44, 250));
+    document.documentElement.style.setProperty("--yt", yt + "px");
+    // buraco (03/12, "B + C" do laboratório): quase da largura da cabine; refeito quando a máquina muda de tamanho
+    const L = Math.round(maquina.offsetWidth * .59);
+    if (L !== larguraTunel) {
+      larguraTunel = L;
+      const t = Maquina.tunel(L);
+      Object.assign(tunel.style, { width: t.W + "px", marginLeft: -t.W / 2 + "px", backgroundImage: t.url });
+    }
+    tatuFora.style.top = CEU - tatuFora.offsetHeight * 0.98 - innerWidth * 0.012 + "px";   // pés acima da faixa de areia da borda (ela cresce com a largura)
+  }
+
+  // põe a máquina em maqY (tela) com a ponta da broca a d metros de profundidade
+  // opacidade do escuro a d metros (interpola a tabela ESCURO)
+  function escuroEm(d) {
+    for (let i = 1; i < ESCURO.length; i++) {
+      const [m0, a0] = ESCURO[i - 1], [m1, a1] = ESCURO[i];
+      if (d <= m1) return a0 + (a1 - a0) * Math.max(0, (d - m0) / (m1 - m0));
+    }
+    return ESCURO[ESCURO.length - 1][1];
+  }
+  function posicionar(d, maqY, dur) {
+    const ponta = maqY + meiaMaq() * 0.96;
+    [mundo, maquina, tunel, escuro, farol].forEach(e => e.style.transitionDuration = dur + "ms");
+    mundo.style.transform = `translateY(${ponta - (CEU + d * K)}px)`;
+    escuro.style.setProperty("--luz-y", d * K - meiaMaq() * 0.96 + "px");   // farol no centro da máquina
+    farol.style.top = CEU + d * K - meiaMaq() * 0.96 + "px";
+    farol.style.opacity = Math.min(1, escuroEm(d) / .45);                   // de dia não tem farol; acende conforme escurece
+    maquina.style.setProperty("--maqy", maqY + "px");
+    tunel.style.height = Math.max(0, d * K) + "px";   // vai até a ponta da broca (o fim do buraco tem o formato dela)
+  }
+  const maqInicio = () => H * 0.78 - meiaMaq() * 0.96;
+  const PARADA = () => -meiaMaq() * 2 * 0.06 / K;   // na tela inicial a máquina fica pendurada no pórtico, com a ponta um pouco acima do chão
+
+  // a tela treme durante a descida; quanto mais rara a resposta, mais forte
+  const TREMOR = [0, 1, 2, 3.5, 5, 7, 10];
+  function tremer(px, dur) {
+    if (!px || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const quadros = [], n = Math.max(6, Math.round(dur / 45));
+    for (let k = 0; k <= n; k++) {
+      const a = k === n ? 0 : px * Math.sin(Math.PI * Math.min(1, k / n * 1.4));   // cresce rápido e some no fim
+      quadros.push({ transform: `translate(${(Math.random() * 2 - 1) * a}px, ${(Math.random() * 2 - 1) * a}px)` });
+    }
+    document.querySelector(".cena").animate(quadros, { duration: dur, easing: "linear" });
+  }
+
+  // contagem antes de abrir a categoria, no lugar da pergunta (03/12): "Começando em 3, 2, 1"
+  function contagem(depois) {
+    const d = $("categoria"); let n = 3;
+    d.textContent = `Começando em ${n}`;
+    const t = setInterval(() => {
+      if (--n) { d.textContent = `Começando em ${n}`; return; }
+      clearInterval(t); depois();
+    }, 450);
+  }
+
+  // linhas de cada nível no caminho da descida (03/12): de Cascalho até o nível da resposta, a partir de "de" metros
+  function tracaLinhas(de, nivel) {
+    const box = $("linhas");
+    box.innerHTML = "";
+    return NIVEIS.slice(1, nivel + 1).map((n, k) => {
+      const el = document.createElement("div");
+      el.className = "l" + (k + 1);
+      el.style.top = CEU + (de + n.m) * K + "px";
+      el.innerHTML = `<span>${n.nome}</span>`;
+      box.appendChild(el);
+      return { el, k: k + 1 };
+    });
+  }
+  function apagaLinhas() {
+    const box = $("linhas");
+    [...box.children].forEach(l => l.classList.add("sai"));
+    setTimeout(() => box.querySelectorAll(".sai").forEach(l => l.remove()), 400);
+  }
+
+  // desce até "alvo" metros e chama "depois" quando a máquina para;
+  // cada linha de "marcos" acende e faz um "tic" quando a ponta da broca passa por ela
+  function descer(alvo, depois, tremor = 0, marcos = []) {
+    const de = prof, dur = Math.min(3200, 1200 + (alvo - de) * K * 0.6);
+    prof = alvo;
+    posicionar(alvo, yt, dur);
+    maquina.classList.add("cavando");
+    // calor da broca: quanto mais fundo nesta descida, mais quente (Pepita = incandescente)
+    if (alvo > de) motor.liga(Math.pow(Math.min(1, (alvo - de) / 3500), .75), dur);
+
+    tremer(tremor, dur);
+    const t0 = performance.now(), el = $("prof");
+    const passo = agora => {
+      const x = Math.min(1, (agora - t0) / dur);
+      const e = x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+      el.textContent = fmt(mostrado(de + (alvo - de) * e));
+      motor.rocha = de + (alvo - de) * e > ROCHA;
+      const ponta = yt + meiaMaq() * 0.96;
+      marcos.forEach(m => {
+        if (m.foi || (x < 1 && m.el.getBoundingClientRect().top > ponta + 1)) return;
+        m.foi = true; m.el.classList.add("passou"); Som.linha(m.k);
+      });
+      if (x < 1) requestAnimationFrame(passo);
+      else {
+        motor.desliga(); maquina.classList.remove("cavando");
+        if (alvo > de) quica(Math.min(1.6, .6 + tremor / 8));
+        depois();
+      }
+    };
+    requestAnimationFrame(passo);
+  }
+
+  // ---------- painel ----------
+  function pintaProgresso() {
+    $("prog").innerHTML = cats.map((_, k) =>
+      k < jogadas.length ? `<i class="f" title="${NIVEIS[jogadas[k].nivel].nome}">${gema(jogadas[k].nivel)}</i>`
+        : `<i class="${k === i && fase === "jogo" ? "agora" : ""}"></i>`).join("");
+  }
+  function pintaPontos() {
+    const b = $("pts");
+    b.textContent = total();
+    b.classList.remove("sobe"); void b.offsetWidth; b.classList.add("sobe");
+  }
+
+  // ---------- partida ----------
+  function preparaCampo() {
+    // o campo aparece e recebe o foco no mesmo toque, para o teclado do celular abrir
+    $("form").hidden = false; $("proxima").hidden = true;
+    $("msg").textContent = ""; $("msg").className = "msg"; $("sugestao").hidden = true;
+    $("categoria").textContent = "";
+    $("num").textContent = `Categoria ${i + 1} de ${cats.length}`;
+    const c = $("campo");
+    c.value = ""; c.placeholder = "aguarde…"; c.focus({ preventScroll: true });
+    $("segundos").textContent = TEMPO; $("arco").style.strokeDashoffset = 0;
+    $("relogio").classList.remove("urgente");
+    $("barra").style.transform = ""; $("barra").parentNode.classList.remove("urgente");
+  }
 
   function comecar() {
-    i = 0; jogadas = [];
-    mostra("jogo"); abrir();
+    Som.comeca();
+    i = 0; jogadas = []; recusadas = []; prof = 0;
+    setFase("jogo"); mostra("jogo"); pintaProgresso();
+    $("pts").textContent = "0"; $("prof").textContent = fmt(0);
+    preparaCampo();
+    pulaNaMaquina(() => {
+      maquina.classList.remove("vazia"); quica(1.2);
+      const r = $("rosto");
+      if (!calmo()) r.animate([{ transform: "translateY(70%)" }, { transform: "translateY(-6%)", offset: .7 }, { transform: "none" }],
+        { duration: 380, easing: "cubic-bezier(.2,.8,.3,1)" });
+      setTimeout(() => { descer(ENTRADA, () => {}); contagem(abrir); }, 420);
+    });
   }
 
   function abrir() {
     const c = cats[i];
-    $("progresso").innerHTML = cats.map((_, k) =>
-      `<span class="${k < i ? "feito n" + (jogadas[k].nivel || 0) : k === i ? "agora" : ""}"></span>`).join("");
+    poeRosto("sorri");
+    pintaProgresso();
     $("categoria").textContent = c.titulo;
-    $("resultado").hidden = true;
-    $("form").hidden = false;
-    $("msg").textContent = ""; $("msg").className = "msg";
+    Som.pergunta();
+    $("dica").hidden = false;
+    $("campo").placeholder = "digite uma resposta…";
     $("campo").value = "";
-    $("campo").focus();              // no mesmo toque, para o teclado do celular abrir
+    $("campo").focus({ preventScroll: true });
     aberta = true;
     fim = Date.now() + TEMPO * 1000;
     clearInterval(timer); timer = setInterval(tique, 100); tique();
@@ -45,9 +362,12 @@
 
   function tique() {
     const resta = Math.max(0, fim - Date.now());
-    $("barra").style.width = (resta / (TEMPO * 10)) + "%";
+    $("arco").style.strokeDashoffset = 131.95 * (1 - resta / (TEMPO * 1000));
     $("segundos").textContent = Math.ceil(resta / 1000);
-    document.querySelector(".relogio").classList.toggle("urgente", resta < 5000);
+    $("relogio").classList.toggle("urgente", resta < 5000);
+    // barra do tempo (04/12, como no Krillion): por enquanto junto com o relógio
+    $("barra").style.transform = `scaleX(${resta / (TEMPO * 1000)})`;
+    $("barra").parentNode.classList.toggle("urgente", resta < 5000);
     if (resta === 0) fechar(null);
   }
 
@@ -57,11 +377,24 @@
     const texto = $("campo").value;
     if (!texto.trim()) return;
     const r = Corretor.verificar(texto, cats[i]);
+    // erro de digitação (04/12, como no Krillion): corrige no campo e espera outro Enter para confirmar
+    if (r && r.corrigido) {
+      const esc = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      $("sugestao").innerHTML = `<span class="de">“${esc(texto.trim())}”</span> → <b>“${esc(r.forma)}”</b>`
+        + `<small>Enter de novo para confirmar · ou edite</small>`;
+      $("sugestao").hidden = false;
+      $("msg").textContent = ""; $("msg").className = "msg";
+      const f = $("campo"); f.value = r.forma; f.setSelectionRange(r.forma.length, r.forma.length);
+      Som.toque();
+      return;
+    }
     if (!r || r.ambiguo) {
-      $("msg").textContent = r ? "Perto de mais de uma resposta. Escreva certinho." : `"${texto.trim()}" não vale.`;
+      if (!r) (recusadas[i] = recusadas[i] || []).push(texto.trim());
+      $("msg").innerHTML = r ? "Perto de mais de uma resposta. Escreva certinho."
+        : `Só terra: <b>${texto.trim().replace(/</g, "&lt;")}</b>`;
       $("msg").className = "msg ruim";
       const f = $("campo"); f.classList.remove("treme"); void f.offsetWidth; f.classList.add("treme");
-      f.select(); Som.toque();
+      f.select(); Som.toque();   // som abafado de terra: fica para a etapa dos sons
       return;
     }
     fechar(r, texto.trim());
@@ -72,65 +405,129 @@
     const c = cats[i];
     const pepita = r && r.resposta.nome === c.pepita;
     const nivel = !r ? 0 : pepita ? 6 : r.resposta.nivel;
-    const n = NIVEIS[nivel] || VAZIO;
-    jogadas.push({ nivel, pts: n.pts, nome: r ? r.resposta.nome : null });
+    const n = NIVEIS[nivel];
+    jogadas.push({ nivel, pts: n.pts, m: n.m, nome: r ? r.resposta.nome : null });
 
-    $("form").hidden = true; $("msg").textContent = "";
-    $("selo").className = "selo n" + nivel;
-    $("selo").innerHTML = `<span>${n.emoji}</span>${n.nome}`;
-    $("resposta").innerHTML = !r ? "Não deu tempo." :
-      `<b>${r.resposta.nome}</b>` +
-      // avisa quando corrigiu ou quando valeu por apelido (bergamota -> Tangerina)
-      (Corretor.norm(digitado) !== Corretor.norm(r.resposta.nome.replace(/\(.*?\)/g, ""))
-        ? ` <small>(você escreveu "${digitado.replace(/</g, "&lt;")}")</small>` : "");
-    $("pontos").textContent = `+${n.pts} pontos`;
-    // nunca revelar a Pepita nem outras respostas: a curiosidade faz parte do jogo
-    $("dica").textContent = pepita ? "Você achou a resposta mais rara da categoria!" : "";
-    $("resultado").hidden = false;
-    $("proxima").textContent = i === cats.length - 1 ? "Ver resultado ▶" : "Próxima ▶";
+    const origem = $("campo").getBoundingClientRect();
+    $("form").hidden = true; $("dica").hidden = true; $("msg").textContent = ""; $("sugestao").hidden = true;
     $("campo").blur();
 
-    if (pepita) festa();
-    else if (r) Som.acerto();
-    else Som.erro();
+    // avisa quando corrigiu ou valeu por apelido (bergamota -> Tangerina)
+    const corrigido = r && Corretor.norm(digitado) !== Corretor.norm(r.resposta.nome.replace(/\(.*?\)/g, ""));
+    // a palavra cai, aparece o nível, os pontos sobem e o tatu desce na hora
+    const depois = () => {
+      revelar(nivel, r ? r.resposta.nome : null, corrigido ? digitado : null);
+      $("jogo").classList.add("some");   // a caixa da pergunta some: fica só o resultado e o botão
+      poeRosto(ROSTO[nivel]);
+      pintaProgresso(); pintaPontos();
+      if (nivel >= 3) Som.acerto();
+      else if (nivel) Som.quase();
+      else Som.erro();
+      const pronto = () => { if (pepita) festa(); mostraBotao(); };
+      if (n.m) descer(prof + n.m, pronto, TREMOR[nivel], tracaLinhas(prof, nivel)); else pronto();
+    };
+    if (r) cair(r.resposta.nome, nivel, origem, depois); else depois();
+  }
+
+  // a palavra cai do campo até a linha do nível dela
+  function cair(palavra, nivel, origem, depois) {
+    const poco = $("poco"), q = $("queda");
+    const topo = noPC() ? origem.bottom + 44 : yt + meiaMaq() + 34, base = H - 36, passo = (base - topo) / 5;
+    poco.innerHTML = NIVEIS.slice(1).map((n, k) =>
+      `<div class="l${k + 1}" style="top:${topo + passo * k}px"><span>${n.nome}</span></div>`).join("");
+    poco.classList.add("on");
+    const alvo = topo + passo * (nivel - 1) - 30;
+    q.textContent = palavra; q.hidden = false;
+    const anim = q.animate([
+      { top: origem.top + "px", easing: "cubic-bezier(.55,0,1,.45)" },   // gravidade
+      { top: alvo + "px", offset: .82, easing: "ease-out" },              // quique
+      { top: alvo - 8 + "px", offset: .91, easing: "ease-in" },
+      { top: alvo + "px" },
+    ], { duration: 520 + nivel * 90, fill: "forwards" });
+    anim.onfinish = () => {
+      poco.children[nivel - 1].classList.add("aqui");
+      setTimeout(() => {
+        poco.classList.remove("on"); q.hidden = true; anim.cancel();
+        depois();
+      }, 450);
+    };
+  }
+
+  function revelar(nivel, nome, digitado) {
+    const n = NIVEIS[nivel], el = $("revela");
+    // no PC fica no lugar da caixa da categoria, que some (03/12)
+    el.style.setProperty("--revy", (noPC() ? $("jogo").getBoundingClientRect().top : yt + meiaMaq() + 18) + "px");
+    $("rgema").innerHTML = gema(nivel, true);
+    $("rnome").className = "nome c" + nivel;
+    $("rnome").textContent = n.nome + (nivel === 6 ? "!" : "");
+    $("rpal").className = "pal c" + nivel;
+    $("rpal").innerHTML = !nome ? "não deu tempo" :
+      `"${nome}"` + (digitado ? `<small>você escreveu "${digitado.replace(/</g, "&lt;")}"</small>` : "");
+    $("rpts").textContent = `+${n.pts} pts · ▼ ${fmt(n.m)}`;
+    // nunca revelar a Pepita nem outras respostas: a curiosidade faz parte do jogo
+    $("rfrase").textContent = sorteia(n.frases);
+    el.hidden = false;
+    el.style.animation = "none"; void el.offsetWidth; el.style.animation = "";
+    $("categoria").textContent = cats[i].titulo;
+  }
+
+  function mostraBotao() {
+    const b = $("proxima");
+    b.textContent = i === cats.length - 1 ? "VER RESULTADO ▼" : "CAVAR ▼";
+    b.hidden = false;
+    setTimeout(() => b.focus({ preventScroll: true }), 50);
+  }
+
+  function proxima() {
+    Som.toque();
+    $("revela").hidden = true; $("proxima").hidden = true;
+    $("jogo").classList.remove("some");
+    apagaLinhas();
+    if (++i < cats.length) {
+      preparaCampo();
+      contagem(abrir);
+    } else {
+      $("proxima").hidden = true; $("categoria").textContent = ""; $("num").textContent = "";
+      terminar();
+    }
   }
 
   function festa() {
     Som.fim(true);
     const f = $("festa"); f.hidden = false;
-    for (let k = 0; k < 28; k++) {
+    $("festagema").innerHTML = gema(6, true);
+    for (let k = 0; k < 32; k++) {
       const p = document.createElement("i");
-      const ang = Math.random() * Math.PI * 2, dist = 120 + Math.random() * 160;
+      const ang = Math.random() * Math.PI * 2, dist = 120 + Math.random() * 180;
       p.style.setProperty("--x", Math.cos(ang) * dist + "px");
       p.style.setProperty("--y", Math.sin(ang) * dist + "px");
       p.style.animationDelay = Math.random() * 0.2 + "s";
       f.appendChild(p);
     }
-    setTimeout(() => { f.hidden = true; f.querySelectorAll("i").forEach(p => p.remove()); }, 2200);
+    setTimeout(fechaFesta, 2400);
   }
-  $("festa").addEventListener("click", () => { $("festa").hidden = true; });
-
-  function proxima() {
-    Som.toque();
-    if (++i < cats.length) abrir(); else terminar();
+  function fechaFesta() {
+    const f = $("festa"); f.hidden = true; f.querySelectorAll("i").forEach(p => p.remove());
   }
+  $("festa").addEventListener("click", fechaFesta);
 
   function terminar() {
-    mostra("fim");
-    const total = jogadas.reduce((s, j) => s + j.pts, 0);
+    setFase("fim"); mostra(null); pintaProgresso();
     const max = Math.max(...jogadas.map(j => j.nivel));
-    $("total").textContent = total;
-    $("fundo").textContent = max ? `Mais fundo: ${NIVEIS[max].nome} ${NIVEIS[max].emoji}` : "Não cavou nada hoje.";
-    $("placar").innerHTML = jogadas.map((j, k) => {
-      const n = NIVEIS[j.nivel] || VAZIO;
-      return `<li class="n${j.nivel}"><span>${n.emoji}</span><div><small>${cats[k].titulo}</small>${j.nome || "—"}</div><b>${j.pts}</b></li>`;
-    }).join("");
-    Som.fim(total >= 600);
+    $("total").textContent = total();
+    $("fundo").textContent = `▼ ${fmt(mostrado(prof))}` + (max ? ` · mais fundo: ${NIVEIS[max].nome}` : " · não cavou nada hoje");
+    $("placar").innerHTML = jogadas.map((j, k) =>
+      `<li>${gema(j.nivel)}<div><small>${cats[k].titulo}</small><span class="r c${j.nivel}">${j.nome || "—"}</span>`
+      + (j.nivel ? "" : `<button class="achou" data-k="${k}">achou que valia?</button>`)
+      + `</div><b>+${j.pts}</b></li>`).join("");
+    $("fb-pergunta").innerHTML = "<option>Nenhuma específica</option>" + cats.map(c => `<option>${c.titulo}</option>`).join("");
+    $("tatufim").src = M + (total() >= 600 ? "tatu-festa.webp" : "tatu-ombros.webp");
+    $("fim").hidden = false;
+    Som.fim(total() >= 600);
   }
 
   function texto() {
-    const total = jogadas.reduce((s, j) => s + j.pts, 0);
-    return `Pepita ⛏️ #1\n${jogadas.map(j => (NIVEIS[j.nivel] || VAZIO).emoji).join("")}\n${total} pontos\n${location.href.split("#")[0]}`;
+    return `Pepita ⛏️ #1\n${jogadas.map(j => NIVEIS[j.nivel].emoji).join("")}\n${total()} pontos · ${fmt(mostrado(prof))}\n${location.href.split("#")[0]}`;
   }
 
   async function compartilhar() {
@@ -141,9 +538,129 @@
     } catch (e) { /* cancelou */ }
   }
 
+  // ---------- sugestões e feedback (04/12) ----------
+  // endereço do App da Web do Apps Script (planilha do Adriel). Vazio = ainda não ligado.
+  const FEEDBACK_URL = "https://script.google.com/macros/s/AKfycbxZWEa19qAY0OAY2O31fN2Lb9b-ff_urnE2cmnpEqGX-RptNQrfNyDfR7OYRfdBkOjC3A/exec";
+  const DIA = 1;   // dia do jogo (por enquanto só existe o #1)
+  const PLACEHOLDER = {
+    "Uma resposta válida não foi aceita": "Qual resposta deveria ter valido?",
+    "Ideia de categoria": "Ex.: um tipo de queijo, uma novela da Globo…",
+    "Raridade ou pontuação estranha": "Qual resposta estava no nível errado?",
+    "Algo quebrou": "O que aconteceu? Celular ou computador?",
+    "Outra coisa": "O que você mudaria ou acrescentaria?",
+  };
+  const LIMITE_DIA = 5;   // envios por navegador por dia
+
+  function contaEnvios(soma) {
+    const hoje = new Date().toISOString().slice(0, 10);
+    let c = {};
+    try { c = JSON.parse(localStorage.getItem("pepita-fb") || "{}"); } catch (e) {}
+    if (c.dia !== hoje) c = { dia: hoje, n: 0 };
+    if (soma) { c.n++; localStorage.setItem("pepita-fb", JSON.stringify(c)); }
+    return c.n;
+  }
+
+  // "achou que valia?" no placar: desce até a seção com tudo preenchido
+  function achouQueValia(k) {
+    $("fb-tipo").value = "Uma resposta válida não foi aceita";
+    $("fb-pergunta").value = cats[k].titulo;
+    const tentou = recusadas[k] || [];
+    $("fb-texto").value = tentou.length ? `Tentei: ${tentou.join(", ")}` : "";
+    $("fb-texto").placeholder = PLACEHOLDER[$("fb-tipo").value];
+    $("fb-conta").textContent = $("fb-texto").value.length;
+    $("sugestoes").scrollIntoView({ behavior: calmo() ? "auto" : "smooth", block: "start" });
+    setTimeout(() => { const t = $("fb-texto"); t.focus({ preventScroll: true }); t.setSelectionRange(t.value.length, t.value.length); }, 450);
+  }
+
+  async function enviarFeedback(e) {
+    e.preventDefault();
+    const msg = $("fb-msg"), texto = $("fb-texto").value.trim();
+    msg.className = "msg";
+    if (!texto) { msg.textContent = "Escreva alguma coisa antes de enviar."; msg.className = "msg ruim"; return; }
+    if (contaEnvios() >= LIMITE_DIA) { msg.textContent = "Já anotei bastante coisa sua hoje. Volte amanhã!"; return; }
+    if (!FEEDBACK_URL) { msg.textContent = "O envio ainda não está ligado (versão de teste)."; msg.className = "msg ruim"; return; }
+    // confirma na hora (04/12): o Apps Script leva ~2 s; só volta atrás se o envio falhar
+    const dados = { dia: DIA, tipo: $("fb-tipo").value, pergunta: $("fb-pergunta").value, texto, pontos: total(), site: $("fb-site").value };
+    contaEnvios(true);
+    msg.textContent = "Anotado! Pode aparecer numa escavação futura. ⛏️";
+    $("fb-texto").value = ""; $("fb-conta").textContent = "0";
+    Som.toque();
+    try {
+      // text/plain evita a checagem extra do navegador (CORS) que o Apps Script não responde
+      const r = await fetch(FEEDBACK_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(dados) });
+      if (!r.ok) throw new Error(r.status);
+    } catch (err) {
+      $("fb-texto").value = texto; $("fb-conta").textContent = texto.length;
+      msg.textContent = "Ops, não deu para enviar. Tente de novo daqui a pouco."; msg.className = "msg ruim";
+    }
+  }
+
+  $("placar").addEventListener("click", e => { const b = e.target.closest(".achou"); if (b) achouQueValia(+b.dataset.k); });
+  $("fb-tipo").addEventListener("change", () => { $("fb-texto").placeholder = PLACEHOLDER[$("fb-tipo").value]; });
+  $("fb-texto").addEventListener("input", () => { $("fb-conta").textContent = $("fb-texto").value.length; });
+  $("sugestoes").addEventListener("submit", enviarFeedback);
+
+  // volta para a superfície (só enquanto for teste)
+  function deNovo() {
+    Som.toque();
+    $("fim").hidden = true; $("msgfim").textContent = ""; $("fb-msg").textContent = ""; $("fim").scrollTop = 0;
+    prof = 0; setFase("inicio"); mostra("inicio"); $("linhas").innerHTML = "";
+    posicionar(PARADA(), maqInicio(), 1600);
+    maquina.classList.add("vazia");
+    tatuFora.getAnimations().forEach(a => a.cancel());
+    tatuFora.animate([{ transform: "translateY(-60px)", opacity: 0 }, { transform: "none", opacity: 1, offset: .7 }, { transform: "scale(1.08,.92)" }, { transform: "none" }],
+      { duration: 700, delay: 1300, easing: "ease-out", fill: "backwards" });
+  }
+
+  // ---------- início ----------
+  construirMundo();
+  setFase("inicio");
+  medir();
+  posicionar(PARADA(), maqInicio(), 0);
+  // pórtico de aço (03/12): 2 pilares + viga, a máquina presa pelo meio por uma garra; no início ela se solta e cai
+  {
+    maquina.classList.add("portico");
+    const pilar = x => `<rect x="${x - 2}" y="136.5" width="16" height="3.5" rx="1" fill="#4b525c"/>
+      <rect x="${x}" y="14" width="12" height="123" fill="#7d8692"/><rect x="${x + 8.5}" y="14" width="3.5" height="123" fill="#5f6772"/>
+      <rect x="${x}" y="14" width="1.4" height="123" fill="#a7b0bb"/>
+      ${[30, 60, 90, 120].map(y => `<circle cx="${x + 4.5}" cy="${y}" r="1" fill="#5f6772"/>`).join("")}`;
+    mundo.insertAdjacentHTML("beforeend", `<svg class="portico-svg" style="top:calc(${CEU}px - var(--maq) * 1.4 - .6vw)" viewBox="0 0 150 140">
+      ${pilar(17)}${pilar(121)}
+      <rect x="13" y="6" width="124" height="11" rx="1.5" fill="#7d8692"/><rect x="13" y="13.5" width="124" height="3.5" fill="#5f6772"/>
+      <rect x="13" y="6" width="124" height="1.4" fill="#a7b0bb"/>
+      ${[22, 40, 58, 92, 110, 128].map(x => `<circle cx="${x}" cy="10.5" r="1" fill="#5f6772"/>`).join("")}
+      <path d="M29 17 L37 17 L29 25 Z M121 17 L113 17 L121 25 Z" fill="#6a727d"/>
+      <rect x="72" y="17" width="6" height="22" fill="#5f6772"/><rect x="72" y="17" width="1.3" height="22" fill="#8f98a3"/>
+      <rect x="64" y="34" width="22" height="5" rx="1.5" fill="#4b525c"/></svg>`);
+  }
+
+  window.addEventListener("resize", () => {
+    // com o teclado do celular aberto a altura muda: não mexe na cena
+    if (document.activeElement === $("campo")) return;
+    medir();
+    posicionar(fase === "inicio" ? PARADA() : prof, fase === "inicio" ? maqInicio() : yt, 0);
+  });
+
   $("jogar").addEventListener("click", comecar);
   $("form").addEventListener("submit", chutar);
+  $("campo").addEventListener("input", () => { $("sugestao").hidden = true; });
   $("proxima").addEventListener("click", proxima);
   $("compartilhar").addEventListener("click", compartilhar);
-  $("denovo").addEventListener("click", comecar);
+  $("denovo").addEventListener("click", deNovo);
+
+  // ---------- Como jogar + FAQ (04/12) ----------
+  // os níveis saem de NIVEIS, então pontos novos aparecem aqui sozinhos
+  const ajuda = $("janela-ajuda");
+  $("ajuda-niveis").innerHTML = NIVEIS.slice(1).map((n, k) =>
+    `<li>${gema(k + 1)}<span class="c${k + 1}">${n.nome}</span><small>${n.pts} pts</small></li>`).join("");
+  function abrirAjuda() { if (!ajuda.open) { ajuda.showModal(); ajuda.scrollTop = 0; } }
+  function fecharAjuda() { if (ajuda.open) ajuda.close(); }
+  ajuda.addEventListener("close", () => { try { localStorage.setItem("pepita-ajuda", "1"); } catch (e) {} });
+  ajuda.addEventListener("click", e => { if (e.target === ajuda) fecharAjuda(); });   // clique fora da janela
+  $("ajuda").addEventListener("click", () => { Som.toque(); abrirAjuda(); });
+  $("ajuda-ok").addEventListener("click", fecharAjuda);
+  $("ajuda-x").addEventListener("click", fecharAjuda);
+  let vista = false;
+  try { vista = localStorage.getItem("pepita-ajuda") === "1"; } catch (e) {}
+  if (!vista) setTimeout(abrirAjuda, 600);   // 1ª visita: deixa a tela inicial aparecer antes
 })();

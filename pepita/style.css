@@ -1,129 +1,382 @@
-/* Pepita: visual provisório do protótipo. O visual de mineração é o bloco 3. */
+/* Pepita: visual do bloco 3 (estilo C, 02/12/2026).
+   Cenário: corte geológico com gradiente suave, brilho e nenhum contorno.
+   Mascote: imagens do ChatGPT, estilo smooth sem contorno (img/mascote). */
 :root {
-  --terra: #2a1f17; --terra2: #3a2b20; --areia: #f3e9dc; --texto: #f3e9dc; --apagado: #b8a691;
-  --c1: #9b948a; --c2: #3b3b3b; --c3: #c46a2e; --c4: #c9ced6; --c5: #f2c230;
-  --ruim: #ff7a6b; --raio: 14px;
+  --fundo: #1c1410; --terra: #3a2a1f; --areia: #f3e9dc; --apagado: #b8a691; --tinta: #1c1410;
+  --ouro: #f2c230; --turquesa: #4fd1b5; --ruim: #ff7a6b;
+  --t1: #a39a8e; --t2: #7f8ea6; --t3: #e07a3f; --t4: #d6e6f2; --t5: #f5c542; --t6: #ffb627;
+  --mono: Excon, system-ui, sans-serif;   /* números e campo: mesma fonte do texto, com algarismos de largura fixa */
+  --serif: Tanker, Impact, "Arial Narrow", sans-serif;   /* destaque (só maiúsculas, um peso) */
+  --maq: 150px;
+  --xm: 50%;   /* centro da máquina e do túnel (no PC vai para a esquerda) */
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; min-height: 100%; }
+html, body { margin: 0; height: 100%; }
 body {
-  background: radial-gradient(circle at 50% 0, #4a3626, var(--terra) 60%);
-  color: var(--texto); font: 17px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
-  min-height: 100dvh; padding-bottom: env(safe-area-inset-bottom);
+  background: var(--fundo); color: var(--areia);
+  font: 500 17px/1.4 Excon, system-ui, -apple-system, "Segoe UI", sans-serif;
+  overflow: hidden; overscroll-behavior: none;
+  font-variant-numeric: tabular-nums; font-synthesis: none;
 }
 button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
 
-.topo { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; }
-.topo h1 { margin: 0; font-size: 24px; letter-spacing: .5px; }
-.voltar, .icone { color: var(--texto); text-decoration: none; font-size: 22px; background: none; border: 0; width: 40px; }
+/* ---------- cena ---------- */
+.cena { position: fixed; inset: 0; overflow: hidden; }
+.mundo { position: absolute; left: 0; right: 0; top: 0; will-change: transform; transition-property: transform; transition-timing-function: cubic-bezier(.45, 0, .2, 1); }
+#camadas { position: absolute; inset: 0; }
+/* subsolo: peças em img/fundo/subsolo (largura mínima 1536 px, a arte é dessa largura); .funde = aparece por cima da anterior */
+.peca { position: absolute; left: 0; right: 0; background-position: center top; background-repeat: no-repeat; background-size: cover; }
+.peca.repete { background-size: max(100%, 1536px) auto; background-repeat: repeat-y; }
+.peca.funde { -webkit-mask-image: linear-gradient(transparent, #000 140px); mask-image: linear-gradient(transparent, #000 140px); }
+/* detalhes na terra (03/12, opção B "gravado"): cinza + hard-light = relevo que pega a cor e a textura da camada;
+   a borda se desfaz na terra e não há sombra por fora (a sombra é que dava cara de adesivo) */
+.detalhe { position: absolute; pointer-events: none; mix-blend-mode: hard-light; }
+.detalhe img { display: block; width: 100%; filter: grayscale(1) contrast(1.15) brightness(.85);
+  -webkit-mask-image: radial-gradient(ellipse 58% 58% at 50% 50%, #000 78%, transparent 100%);
+  mask-image: radial-gradient(ellipse 58% 58% at 50% 50%, #000 78%, transparent 100%); }
+/* escuro por profundidade (gradiente vem do jogo.js) com o buraco do farol em volta da máquina (--luz-y) */
+@property --luz-y { syntax: "<length>"; inherits: false; initial-value: 0px; }
+.escuro { position: absolute; left: 0; right: 0; pointer-events: none;
+  transition-property: --luz-y; transition-timing-function: cubic-bezier(.45, 0, .2, 1);
+  -webkit-mask-image: radial-gradient(ellipse 300px 240px at var(--xm) var(--luz-y), transparent 35%, rgba(0,0,0,.55) 65%, #000 100%);
+  mask-image: radial-gradient(ellipse 300px 240px at var(--xm) var(--luz-y), transparent 35%, rgba(0,0,0,.55) 65%, #000 100%); }
+/* farol: brilho quente em volta da máquina, por cima do escuro */
+.farol { position: absolute; left: var(--xm); width: 640px; height: 520px; margin: -260px 0 0 -320px; pointer-events: none; opacity: 0;
+  background: radial-gradient(closest-side, rgba(255,210,140,.26), rgba(255,200,120,.1) 55%, transparent);
+  mix-blend-mode: screen; transition-property: top, opacity; transition-timing-function: cubic-bezier(.45, 0, .2, 1); }
+/* superfície (imagem 3:2): --chao = altura da borda do chão na imagem (fração) */
+.superficie { --chao: .933; position: absolute; left: 0; right: 0; }
+.superficie .quadro { position: relative; transform: translateY(calc(var(--chao) * -100%)); }
+.superficie .quadro > img:first-child { display: block; width: 100%; -webkit-mask-image: linear-gradient(#000 96%, transparent); mask-image: linear-gradient(#000 96%, transparent); }   /* borda de baixo some na terra do subsolo */
+.nuvem { position: absolute; animation: deriva 80s ease-in-out infinite alternate; }
+@keyframes deriva { from { transform: translateX(-2vw); } to { transform: translateX(2vw); } }
+@media (prefers-reduced-motion: reduce) { .nuvem { animation: none; } }
+.marca { position: absolute; left: 22px; font: 400 12px var(--mono); color: rgba(243,233,220,.55); letter-spacing: .06em; white-space: nowrap; }
 
-main { max-width: 460px; margin: 0 auto; padding: 0 16px 24px; }
-.tela { display: none; }
-.tela.ativa { display: block; animation: entra .25s ease-out; }
+/* buraco (03/12, "B + C" do laboratório): a imagem e a largura vêm do maquina.js; o fim tem o formato da broca */
+.tunel { position: absolute; left: var(--xm); height: 0; background-repeat: repeat-y; --fim-h: calc(var(--maq) * .39);
+  --fim: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L100,0 C100,40 62,80 52,100 L48,100 C38,80 0,40 0,0Z'/%3E%3C/svg%3E");
+  -webkit-mask: linear-gradient(#000, #000) top / 100% calc(100% - var(--fim-h)) no-repeat, var(--fim) bottom / 100% var(--fim-h) no-repeat;
+          mask: linear-gradient(#000, #000) top / 100% calc(100% - var(--fim-h)) no-repeat, var(--fim) bottom / 100% var(--fim-h) no-repeat;
+  transition-property: height; transition-timing-function: cubic-bezier(.45, 0, .2, 1); }
+.particulas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+
+.regua { position: absolute; right: 0; width: 30px; border-right: 1px solid rgba(243,233,220,.3); }
+.regua span { position: absolute; right: 12px; transform: translateY(-50%); font: 400 10px var(--mono); color: rgba(243,233,220,.45); white-space: nowrap; }
+.voce { position: absolute; right: 34px; top: var(--yt, 40vh); transform: translateY(-50%); font: 700 11px var(--mono); color: var(--turquesa); text-shadow: 0 0 8px rgba(79,209,181,.6); opacity: 0; transition: opacity .4s; }
+.fase-jogo .voce, .fase-fim .voce { opacity: 1; }
+
+/* ---------- mascote (imagens em img/mascote) ---------- */
+.maquina { position: absolute; left: var(--xm); top: var(--maqy, 40vh); width: var(--maq); height: var(--maq); margin: calc(var(--maq) / -2) 0 0 calc(var(--maq) / -2); z-index: 2;
+  transition-property: top; transition-timing-function: cubic-bezier(.45, 0, .2, 1); }
+/* proporção da arte: cabine 408x360 + broca, 594 de altura no total; ocupa 98% da altura (a ponta fica onde o código espera) */
+.maq-s { position: absolute; inset: 0; transform-origin: 50% 98%; }
+.maq-g { position: absolute; top: 0; left: 16.35%; width: 67.3%; height: 98%; animation: flutua 3s ease-in-out infinite; transform-origin: 50% 90%;
+  filter: drop-shadow(0 0 16px rgba(242,194,48,.3)); }
+.maq-g img { position: absolute; display: block; }
+.cabine { top: 0; left: 0; width: 100%; height: 60.6%; }
+.broca { position: absolute; top: 58.9%; left: 21.5%; width: 57%; height: 41.1%; overflow: visible; }   /* SVG do maquina.js: gira e esquenta */
+.janela { position: absolute; left: 25.25%; top: 15%; width: 49.5%; height: 34%; border-radius: 50%; overflow: hidden; background: #663a1f; }
+.janela .piloto { width: 104%; left: -2%; top: 10%; transform-origin: 50% 100%; }
+.janela::after { content: ""; position: absolute; inset: 0; border-radius: 50%;   /* reflexo do vidro */
+  background: radial-gradient(circle at 30% 26%, rgba(255,255,255,.55) 0 7%, transparent 8%),
+    linear-gradient(135deg, rgba(255,255,255,.28) 0 30%, transparent 31% 100%);
+  box-shadow: inset 0 0 10px rgba(0,0,0,.35); }
+.maquina.vazia .piloto { display: none; }
+@keyframes flutua { 0%, 100% { transform: translateY(0) rotate(-.6deg); } 50% { transform: translateY(-4px) rotate(.6deg); } }
+.maquina.cavando .maq-g { animation: none; }   /* cavando, a tremida de motor vem do maquina.js */
+.tatu-fora { position: absolute; left: var(--xm); width: 72px; height: 108px; margin-left: -170px; }
+.tatu-fora img { width: 100%; height: 100%; object-fit: contain; }
+.tatu-fora { transform-origin: 50% 100%; }
+.tatu-fora .bob { animation: respira 2.6s ease-in-out infinite; transform-origin: 50% 100%; }
+.tatu-fora .tatu-anim { position: absolute; left: -30%; top: -30%; width: 160%; height: 130%; display: block; pointer-events: none; }  /* folga para esticar no pulo (= folga no jogo.js) */
+@keyframes respira { 0%, 100% { transform: none; } 50% { transform: scale(1.015, .975) rotate(-1.5deg); } }
+.tatu-fim { display: block; width: 110px; margin: -70px auto 4px; filter: drop-shadow(0 6px 10px rgba(0,0,0,.3)); }
+
+/* ---------- painel fixo ---------- */
+.hud { position: fixed; left: 0; right: 0; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+  transition: opacity .4s, transform .4s; }
+.fase-inicio .hud .caixa, .fase-inicio .hud .prog { opacity: 0; pointer-events: none; }
+.icone { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 10px; font-size: 20px; text-decoration: none; color: var(--areia);
+  background: rgba(20,14,11,.45); border: 1px solid rgba(243,233,220,.18); backdrop-filter: blur(6px); }
+.caixa { padding: 5px 12px; min-width: 120px; background: rgba(20,14,11,.6); backdrop-filter: blur(6px); border: 1px solid rgba(243,233,220,.18); border-radius: 8px; font-family: var(--mono); transition: opacity .4s; }
+.caixa span { display: block; font-size: 10px; letter-spacing: .12em; color: var(--apagado); }
+.caixa b { display: block; font-size: 20px; line-height: 1.15; color: var(--turquesa); }
+.caixa.pt { text-align: right; } .caixa.pt b { color: var(--ouro); }
+.caixa b.sobe { animation: sobe .5s; }
+@keyframes sobe { 40% { transform: scale(1.18); } }
+.prog { flex: 1; display: flex; justify-content: center; gap: 8px; transition: opacity .4s; }
+.prog i { width: 22px; height: 22px; display: grid; place-items: center; }
+.prog i::before { content: ""; width: 9px; height: 9px; transform: rotate(45deg); background: rgba(243,233,220,.18); }
+.prog i.agora::before { background: var(--areia); box-shadow: 0 0 10px var(--areia); animation: pulsa 1s ease-in-out infinite; }
+@keyframes pulsa { 50% { opacity: .4; } }
+.prog i.f::before { display: none; }
+.prog svg { width: 22px; height: 22px; }
+
+/* ---------- telas ---------- */
+main { position: fixed; left: 0; right: 0; top: 64px; z-index: 4; display: flex; justify-content: center; padding: 0 16px; pointer-events: none; }
+.tela { display: none; width: 100%; max-width: 640px; text-align: center; pointer-events: auto; }
+.tela.ativa { display: block; animation: entra .3s ease-out; }
 @keyframes entra { from { opacity: 0; transform: translateY(8px); } }
 
-.botao {
-  display: block; width: 100%; margin: 16px 0 0; padding: 14px; border: 0; border-radius: var(--raio);
-  background: var(--c5); color: #2a1f17; font-weight: 800; font-size: 19px;
-  box-shadow: 0 4px 0 #a9811a; transition: transform .05s;
-}
-.botao:active { transform: translateY(3px); box-shadow: 0 1px 0 #a9811a; }
-.botao.secundario { background: var(--terra2); color: var(--apagado); box-shadow: none; font-size: 15px; font-weight: 600; }
+/* botão dourado do esboço fontes-2 (03/12): sem contorno, degradê de ouro e degrau âmbar embaixo, como o logo */
+.botao { display: inline-block; padding: 14px 26px; border: 0; border-radius: 10px;
+  background: linear-gradient(#ffd54a, #e9a91e); color: #2a1606; font: 800 18px var(--mono); letter-spacing: .05em;
+  box-shadow: 0 4px 0 #9c5a14, 0 6px 14px rgba(0,0,0,.25); transition: transform .06s, box-shadow .06s, filter .15s; }
+.botao:hover { filter: brightness(1.06); }
+.botao:active { transform: translateY(3px); box-shadow: 0 1px 0 #9c5a14, 0 2px 6px rgba(0,0,0,.25); }
+.botao.secundario { background: transparent; color: var(--apagado); border: 1px solid rgba(243,233,220,.25); box-shadow: none; font-size: 14px; font-weight: 500; letter-spacing: 0; }
 
-/* entrada */
-#inicio { text-align: center; padding-top: 12px; }
-.chamada { font-size: 21px; margin: 18px 0 10px; }
-.regras { text-align: left; padding-left: 20px; color: var(--apagado); }
-.regras li { margin: 6px 0; }
-.niveis { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
-.niveis li, .selo { padding: 4px 10px; border-radius: 99px; font-size: 14px; font-weight: 700; background: var(--terra2); }
-.niveis span, .selo span { margin-right: 4px; }
-.aviso { color: var(--apagado); font-size: 13px; }
-
-/* pepita desenhada em CSS */
-.pepita-grande {
-  width: 92px; height: 74px; margin: 0 auto;
-  background: radial-gradient(circle at 35% 30%, #fff6c4, #f6cf45 30%, #d79a12 70%, #9c6a08);
-  border-radius: 46% 54% 42% 58% / 55% 45% 58% 42%;
-  box-shadow: inset -6px -8px 0 rgba(0,0,0,.15), 0 0 30px rgba(242,194,48,.5);
-  animation: brilha 2.4s ease-in-out infinite;
-}
-@keyframes brilha { 50% { transform: rotate(-6deg) scale(1.05); box-shadow: inset -6px -8px 0 rgba(0,0,0,.15), 0 0 50px rgba(242,194,48,.8); } }
+/* entrada: céu e grama */
+#inicio { padding-top: 2vh; color: var(--tinta); }
+#inicio h1 { margin: 0; line-height: 0; }
+#inicio h1 .logo { width: clamp(260px, 36vw, 470px); height: auto; overflow: visible; }
+.lg-l { animation: lg-boia 2.8s ease-in-out infinite; animation-delay: calc(var(--i) * -.42s); }
+@keyframes lg-boia { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@media (prefers-reduced-motion: reduce) { .lg-l { animation: none; } }
+.linha { font: 500 16px var(--mono); margin: 10px 0 22px; color: #5a3a22; }
+.legenda { list-style: none; padding: 0; margin: 22px 0 6px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; }
+.legenda li { display: flex; align-items: center; gap: 4px; font: 700 13px var(--mono); color: #4a3020; }
+.legenda svg { width: 22px; height: 22px; }
+.aviso { font-size: 12px; color: #6b4a30; margin: 6px 0 0; }
 
 /* jogo */
-.progresso { display: flex; gap: 6px; margin: 6px 0 14px; }
-.progresso span { flex: 1; height: 8px; border-radius: 4px; background: var(--terra2); }
-.progresso .agora { background: var(--apagado); }
-.progresso .feito { background: var(--c1); }
-#categoria { font-size: 27px; line-height: 1.15; margin: 0 0 12px; min-height: 2.3em; }
-.relogio { position: relative; height: 26px; border-radius: 13px; background: var(--terra2); overflow: hidden; }
-#barra { height: 100%; width: 100%; background: var(--c5); transition: width .1s linear; }
-.relogio span { position: absolute; inset: 0; text-align: center; font-weight: 800; line-height: 26px; color: #2a1f17; mix-blend-mode: normal; }
-.relogio.urgente #barra { background: var(--ruim); }
-
-#form { display: flex; gap: 8px; margin-top: 14px; }
+#jogo { padding: 6px 16px 10px; border-radius: 14px; background: rgba(20,14,11,.5); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(243,233,220,.12); }
+.num { font: 400 12px var(--mono); letter-spacing: .14em; color: var(--apagado); margin: 4px 0 2px; text-transform: uppercase; }
+#categoria { font: 400 clamp(28px, 4vw, 42px)/1.1 var(--serif); margin: 0 0 14px; text-shadow: 0 2px 12px rgba(0,0,0,.6); }
+/* dica discreta embaixo da pergunta (03/12) */
+.dica { font: 400 11px var(--mono); letter-spacing: .1em; color: var(--apagado); opacity: .7; margin: -8px 0 12px; animation: entra .4s ease-out; }
+/* depois da resposta a caixa da pergunta some e fica só o resultado (03/12) */
+#jogo { transition: opacity .3s, visibility .3s; }
+#jogo.some { opacity: 0; visibility: hidden; }
+#form { display: flex; gap: 10px; align-items: center; position: relative; }
+/* sugestão do corretor (04/12): fica logo abaixo do campo (no lugar da msg, que some), sem empurrar o layout */
+.sugestao { position: absolute; left: 50%; top: calc(100% + 8px); transform: translateX(-50%); z-index: 3; margin: 0; padding: 8px 18px;
+  background: rgba(20,14,11,.82); backdrop-filter: blur(6px); border: 1px solid rgba(243,233,220,.18); border-radius: 8px;
+  font: 400 17px var(--mono); color: var(--areia); white-space: nowrap; text-align: center; animation: entra .25s ease-out; }
+.sugestao .de { color: var(--apagado); }
+.sugestao b { color: var(--ouro); font-weight: 700; }
+.sugestao small { display: block; margin-top: 4px; font-size: 11px; letter-spacing: .1em; color: var(--apagado); }
 #form[hidden] { display: none; }
-#campo {
-  flex: 1; min-width: 0; padding: 14px; font-size: 19px; border-radius: var(--raio);
-  border: 3px solid var(--terra2); background: var(--areia); color: #2a1f17; outline: none;
-}
-#campo:focus { border-color: var(--c5); }
-#form .botao { width: auto; margin: 0; padding: 0 18px; }
-.treme { animation: treme .35s; }
-@keyframes treme { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
-.msg { min-height: 1.4em; margin: 8px 2px; }
+.relogio { position: relative; flex: none; width: 50px; height: 50px; }
+.relogio svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.relogio circle { fill: rgba(20,14,11,.7); stroke: rgba(79,209,181,.2); stroke-width: 3; }
+#arco { fill: none; stroke: var(--turquesa); stroke-dasharray: 131.95; transition: stroke-dashoffset .1s linear; }
+.relogio span { position: absolute; inset: 0; display: grid; place-items: center; font: 700 17px var(--mono); color: var(--turquesa); }
+.relogio.urgente #arco { stroke: var(--ruim); } .relogio.urgente span { color: var(--ruim); animation: pulsa .5s infinite; }
+#campo { flex: 1; min-width: 0; height: 50px; padding: 0 14px; font: 400 18px var(--mono); color: var(--areia);
+  background: rgba(20,14,11,.75); border: 1px solid rgba(79,209,181,.6); border-radius: 8px; outline: none; backdrop-filter: blur(6px); }
+#campo::placeholder { color: #8a7f72; }
+#campo:focus { border-color: var(--turquesa); box-shadow: 0 0 0 3px rgba(79,209,181,.18); }
+#form .botao { height: 50px; padding: 0 18px; font-size: 16px; }
+.treme { animation: tremeCampo .35s; }
+@keyframes tremeCampo { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+.msg { min-height: 1.4em; margin: 8px 2px; font-size: 15px; text-shadow: 0 1px 6px rgba(0,0,0,.8); }
 .msg.ruim { color: var(--ruim); }
+.msg.ruim b { font-family: var(--mono); }
+#proxima { margin-top: 14px; pointer-events: auto; }
+.descendo { font: 400 13px var(--mono); letter-spacing: .1em; color: var(--apagado); margin: 12px 0; }
 
-.resultado { text-align: center; margin-top: 18px; animation: entra .3s ease-out; }
-.selo { display: inline-block; font-size: 20px; padding: 8px 18px; }
-.resposta { font-size: 22px; margin: 12px 0 2px; }
-.resposta small { font-size: 14px; color: var(--apagado); }
-.pontos { font-size: 18px; font-weight: 800; color: var(--c5); margin: 4px 0; }
-.dica { color: var(--apagado); font-size: 15px; }
+/* ---------- linhas dos níveis na descida (03/12): ficam no mundo e sobem com ele ---------- */
+.linhas div { position: absolute; left: 4%; right: 4%; height: 0; border-top: 1px dashed currentColor; opacity: .3; transition: opacity .3s; }
+.linhas div span { position: absolute; right: 0; top: -17px; font: 700 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+.linhas div.passou { opacity: .75; border-top-style: solid; animation: acende .6s ease-out; }
+.linhas div.sai { opacity: 0; }
+@keyframes acende { from { box-shadow: 0 0 14px currentColor; opacity: 1; } }
 
-/* cores dos níveis (selo, legenda, placar, progresso) */
-.n1 { --cor: var(--c1); } .n2 { --cor: var(--c2); } .n3 { --cor: var(--c3); }
-.n4 { --cor: var(--c4); } .n5 { --cor: var(--c5); } .n6 { --cor: #ffe27a; }
-.selo.n0 { background: var(--terra2); color: var(--apagado); }
-.selo[class*="n"]:not(.n0), .niveis li { background: var(--cor); color: #1d150f; }
-.selo.n2, .niveis .n2 { color: #eee; }
-.selo.n6 { background: linear-gradient(135deg, #fff3b0, #f2c230, #d68f0f); box-shadow: 0 0 24px rgba(242,194,48,.7); }
-.progresso .feito[class*="n"] { background: var(--cor, #5a4636); }
+/* ---------- a palavra cai até a linha do nível ---------- */
+.poco { position: fixed; left: 0; right: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .3s; }
+.poco.on { opacity: 1; }
+.poco div { position: absolute; left: 12%; right: 12%; height: 0; border-top: 1px dashed currentColor; opacity: .35; transition: opacity .3s; }
+.poco div span { position: absolute; left: 0; top: -18px; font: 700 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+.poco div.aqui { opacity: 1; border-top-style: solid; box-shadow: 0 0 14px currentColor; }
+.queda { position: fixed; left: 50%; z-index: 4; font: 700 22px var(--mono); color: var(--areia); white-space: nowrap; transform: translateX(-50%); text-shadow: 0 2px 10px rgba(0,0,0,.8); pointer-events: none; }
 
-/* fim */
-#fim { text-align: center; }
-#fim h2 { margin: 10px 0 0; }
-.total { font-size: 20px; margin: 6px 0; }
-.total span { font-size: 54px; font-weight: 900; color: var(--c5); display: block; line-height: 1; }
-.fundo { color: var(--apagado); margin: 4px 0 14px; }
-.placar { list-style: none; padding: 0; margin: 0; text-align: left; }
-.placar li {
-  display: flex; align-items: center; gap: 10px; padding: 8px 12px; margin: 6px 0;
-  background: var(--terra2); border-radius: var(--raio); border-left: 6px solid var(--cor, #5a4636);
-}
-.placar div { flex: 1; }
+/* ---------- revelação ---------- */
+.revela { position: fixed; left: 0; right: 0; top: var(--revy, 60vh); z-index: 4; text-align: center; pointer-events: none; animation: revela .35s cubic-bezier(.3,1.5,.5,1); }
+@keyframes revela { from { opacity: 0; transform: translateY(14px) scale(.9); } }
+.revela .nome { font: 400 clamp(32px, 4.4vw, 46px)/1.1 var(--serif); letter-spacing: .05em; text-transform: uppercase; }
+.revela .pal { font: 700 20px var(--mono); margin-top: 2px; }
+.revela .pal small { display: block; font: 400 12px var(--mono); color: var(--apagado); }
+.revela .rpts { font: 700 14px var(--mono); color: var(--areia); margin-top: 4px; }
+.revela .frase { font: 500 16px var(--mono); color: var(--apagado); margin-top: 6px; text-shadow: 0 1px 6px rgba(0,0,0,.8); }
+
+/* cores dos níveis (texto) */
+.c0 { color: #8a7f72; }
+.c1 { color: var(--t1); } .c2 { color: var(--t2); }
+.c3 { color: var(--t3); text-shadow: 0 0 16px rgba(224,122,63,.55); }
+.c5 { color: var(--t5); text-shadow: 0 0 18px rgba(245,197,66,.6); }
+.c4, .c6 { background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; animation: brilho 2.4s linear infinite; }
+.c4 { background-image: linear-gradient(100deg, #93a6b8 30%, #ffffff 50%, #93a6b8 70%); filter: drop-shadow(0 0 10px rgba(214,230,242,.45)); }
+.c6 { background-image: linear-gradient(100deg, #ffb627 25%, #fff6c8 45%, #ff9a1f 60%, #ffb627 80%); filter: drop-shadow(0 0 16px rgba(255,170,40,.85)); animation-duration: 1.5s; }
+@keyframes brilho { from { background-position: 125% 0; } to { background-position: -125% 0; } }
+/* cor das linhas do poço */
+.l1 { color: var(--t1); } .l2 { color: var(--t2); } .l3 { color: var(--t3); } .l4 { color: var(--t4); } .l5 { color: var(--t5); } .l6 { color: var(--t6); }
+.faisca { position: absolute; color: #fff3b0; animation: pisca 1.4s infinite; pointer-events: none; }
+@keyframes pisca { 0%,100% { opacity: 0; transform: scale(.5); } 50% { opacity: 1; transform: scale(1.2); } }
+
+/* ---------- fim ---------- */
+/* rola para baixo até as sugestões (04/12): o cartão fica perto do meio da tela e a seção vem embaixo */
+.fim { position: fixed; inset: 0; z-index: 6; display: flex; flex-direction: column; align-items: center; gap: 28px;
+  padding: max(76px, 12vh) 16px 48px; overflow-y: auto; animation: entra .4s ease-out; }
+.fim > * { flex: none; }
+.cartao { width: 100%; max-width: 460px; text-align: center; padding: 22px 20px; border-radius: 16px;
+  background: rgba(20,14,11,.78); backdrop-filter: blur(10px); border: 1px solid rgba(243,233,220,.18); }
+.cartao h2 { font: 400 30px var(--serif); margin: 0; }
+.total { margin: 6px 0 0; font: 400 13px var(--mono); letter-spacing: .1em; color: var(--apagado); text-transform: uppercase; }
+.total span { display: block; font: 400 64px/1 var(--serif); color: var(--ouro); text-shadow: 0 0 24px rgba(242,194,48,.5); letter-spacing: 0; }
+.fundo { color: var(--turquesa); font: 400 14px var(--mono); margin: 8px 0 14px; }
+.placar { list-style: none; padding: 0; margin: 0 0 16px; text-align: left; }
+.placar li { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-bottom: 1px solid rgba(243,233,220,.08); }
+.placar svg { width: 26px; height: 26px; flex: none; }
+.placar div { flex: 1; min-width: 0; }
 .placar small { display: block; color: var(--apagado); font-size: 12px; }
-.placar b { color: var(--c5); }
+.placar .r { font-family: var(--mono); font-weight: 700; font-size: 15px; }
+.placar b { font: 700 15px var(--mono); color: var(--ouro); }
+.cartao .botao { width: 100%; margin-top: 4px; }
+.cartao .secundario { margin-top: 6px; }
+.placar .achou { display: block; margin-top: 2px; padding: 0; border: 0; background: none; cursor: pointer;
+  color: var(--turquesa); font: 500 12px var(--mono); text-decoration: underline; text-underline-offset: 2px; }
+.placar .achou:hover { color: var(--areia); }
 
-/* festa da Pepita */
-.festa {
-  position: fixed; inset: 0; display: grid; place-items: center; z-index: 10;
-  background: rgba(20, 14, 9, .85); animation: entra .2s;
-}
-.festa[hidden] { display: none; }
+/* ---------- sugestões e feedback (04/12) ---------- */
+.sugestoes { width: 100%; max-width: 640px; padding: 22px 22px 14px; border-radius: 16px; scroll-margin-top: 80px;
+  background: rgba(20,14,11,.78); backdrop-filter: blur(10px); border: 1px solid rgba(243,233,220,.12); }
+.sugestoes h3 { margin: 0 0 4px; font: 400 22px var(--serif); letter-spacing: .02em; }
+.sugestoes .intro { margin: 0 0 16px; color: var(--apagado); font-size: 15px; }
+.fb-linha { display: flex; gap: 12px; margin-bottom: 12px; }
+.fb-linha label { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--apagado); }
+.sugestoes select, .sugestoes textarea { width: 100%; padding: 10px 12px; font: 500 15px var(--mono); color: var(--areia);
+  background: rgba(10,7,5,.6); border: 1px solid rgba(243,233,220,.22); border-radius: 8px; outline: none; }
+.sugestoes select { appearance: none; cursor: pointer; padding-right: 34px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--apagado) 50%), linear-gradient(-45deg, transparent 50%, var(--apagado) 50%);
+  background-position: right 16px center, right 11px center; background-size: 5px 5px; background-repeat: no-repeat; }
+.sugestoes select option { background: #1c1410; }
+.sugestoes textarea { resize: vertical; min-height: 96px; line-height: 1.4; }
+.sugestoes textarea::placeholder { color: #8a7f72; }
+.sugestoes select:focus, .sugestoes textarea:focus { border-color: var(--turquesa); box-shadow: 0 0 0 3px rgba(79,209,181,.18); }
+.fb-rodape { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 12px; font-size: 13px; color: var(--apagado); }
+.fb-rodape .botao { padding: 11px 24px; font-size: 16px; flex: none; }
+.fb-rodape .botao:disabled { filter: grayscale(.6) brightness(.8); cursor: wait; }
+.sugestoes .msg { margin: 8px 0 0; color: var(--turquesa); }
+.sugestoes .msg.ruim { color: var(--ruim); }
+.pote { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }   /* armadilha para robô */
+@media (max-width: 640px) { .fb-linha, .fb-rodape { flex-direction: column; align-items: stretch; } }
+
+/* ---------- festa da Pepita ---------- */
+.festa { position: fixed; inset: 0; z-index: 8; display: grid; place-items: center; background: rgba(20,14,11,.82); animation: entra .2s; }
 .festa > * { grid-area: 1 / 1; }
-.festa .pepita-grande { width: 150px; height: 120px; animation: cai .6s cubic-bezier(.3,1.6,.5,1), brilha 1.2s .6s infinite; }
-.festa p { margin: 220px 0 0; font-size: 40px; font-weight: 900; color: var(--c5); letter-spacing: 4px; animation: cai .6s .15s both; }
-.raios {
-  width: 520px; height: 520px; border-radius: 50%;
-  background: repeating-conic-gradient(rgba(242,194,48,.28) 0 10deg, transparent 10deg 20deg);
-  mask: radial-gradient(circle, #000 20%, transparent 70%); -webkit-mask: radial-gradient(circle, #000 20%, transparent 70%);
-  animation: gira 6s linear infinite;
-}
+.pepita-grande svg { width: 170px; height: 170px; animation: cai .6s cubic-bezier(.3,1.6,.5,1), balanca 1.4s .6s ease-in-out infinite; filter: drop-shadow(0 0 30px rgba(255,170,40,.8)); }
+.festa p { margin: 250px 0 0; font: 400 48px var(--serif); letter-spacing: .12em; animation: cai .6s .15s both, brilho 1.5s linear infinite; }
+.raios { width: 560px; height: 560px; border-radius: 50%;
+  background: repeating-conic-gradient(rgba(255,182,39,.28) 0 10deg, transparent 10deg 20deg);
+  -webkit-mask: radial-gradient(circle, #000 20%, transparent 70%); mask: radial-gradient(circle, #000 20%, transparent 70%);
+  animation: gira 6s linear infinite; }
 @keyframes gira { to { transform: rotate(360deg); } }
 @keyframes cai { from { transform: translateY(-200px) scale(.4); opacity: 0; } }
-.festa i {
-  width: 10px; height: 10px; border-radius: 3px; background: var(--c5);
-  animation: voa 1.4s ease-out forwards;
-}
+@keyframes balanca { 50% { transform: rotate(-6deg) scale(1.05); } }
+.festa i { width: 10px; height: 10px; transform: rotate(45deg); background: #ffd25a; box-shadow: 0 0 8px #ffb627; animation: voa 1.4s ease-out forwards; }
 @keyframes voa { to { transform: translate(var(--x), var(--y)) rotate(400deg); opacity: 0; } }
+
+/* ---------- celular ---------- */
+@media (max-width: 640px) {
+  :root { --maq: 110px; }
+  .hud { gap: 6px; padding: 8px 8px; }
+  .icone { width: 34px; height: 34px; font-size: 16px; }
+  .caixa { min-width: 0; padding: 3px 7px; }
+  .caixa span { font-size: 8px; letter-spacing: .08em; }
+  .caixa b { font-size: 15px; }
+  .prog { gap: 2px; }
+  .prog i, .prog svg { width: 16px; height: 16px; }
+  .prog i::before { width: 7px; height: 7px; }
+  main { top: 54px; }
+  #categoria { font-size: 26px; margin-bottom: 10px; }
+  .relogio { width: 44px; height: 44px; }
+  #campo { height: 44px; font-size: 16px; padding: 0 10px; }
+  #form { gap: 6px; }
+  #form .botao { height: 44px; padding: 0 10px; font-size: 14px; }
+  .marca { font-size: 10px; left: 10px; }
+  .regua { width: 20px; } .regua span { display: none; }
+  .voce { right: 22px; font-size: 9px; }
+  .tatu-fora { width: 54px; height: 81px; margin-left: -125px; }
+  .linha { font-size: 13px; }
+  .revela .pal { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .c4, .c6, .maq-g, .tatu-fora .bob { animation: none !important; }
+}
+
+/* gemas em imagem: cada uma cabe num quadrado, sem distorcer */
+.gm { position: relative; display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; }
+.gm img { max-width: 100%; max-height: 100%; width: auto; height: auto; display: block; }   /* cabe no quadrado, alta ou larga */
+.prog .gm { width: 20px; height: 20px; }
+.placar .gm { width: 28px; height: 28px; flex: none; }
+.gema-revela .gm, .gema-revela svg { width: 64px; height: 64px; }
+.gema-revela .gm img { filter: drop-shadow(0 0 14px rgba(255,220,150,.25)); }
+.pepita-grande .gm { width: 180px; height: 180px; animation: cai .6s cubic-bezier(.3,1.6,.5,1), balanca 1.4s .6s ease-in-out infinite; }
+.pepita-grande .gm img { filter: drop-shadow(0 0 30px rgba(255,170,40,.8)); }
+.gm .faisca { font-size: 14px; }
+.pepita-grande .faisca { font-size: 30px; }
+@media (max-width: 640px) { .prog .gm { width: 15px; height: 15px; } }
+
+/* ---------- PC: máquina à esquerda, categoria, campo e revelação à direita (03/12) ---------- */
+@media (min-width: 900px) {
+  /* máquina e tatu crescem com a tela: 188 px em 900 px de largura, até 225 px (+20%) a partir de ~1125 px */
+  :root { --maq: clamp(188px, 20vw, 225px); --xm: 30%; --col-l: 42vw; --col-r: 110px; }
+  main { left: var(--col-l); right: var(--col-r); top: max(76px, calc(var(--yt) - 150px)); }
+  .fase-inicio main { top: 14vh; }
+  .tatu-fora { width: calc(var(--maq) * .479); height: calc(var(--maq) * .718); margin-left: calc(var(--maq) * -1.128); }   /* = 90 × 135, -212 px com a máquina de 188 */
+  .revela { left: var(--col-l); right: var(--col-r); }
+  .poco div { left: var(--col-l); right: var(--col-r); }
+  .linhas div { left: 3vw; right: calc(100vw - var(--col-l) + 2vw); }   /* só do lado da máquina, sem cruzar o resultado */
+  .queda { left: calc((var(--col-l) + 100vw - var(--col-r)) / 2); }
+  .tatu-fim { width: 138px; margin-top: -88px; }
+}
+
+/* pórtico de aço que segura a máquina na tela inicial (03/12) */
+.maquina.portico.vazia .maq-g { animation: none; }   /* pendurada e desligada: sem balançar (a broca só gira cavando) */
+.portico-svg { position: absolute; left: var(--xm); width: calc(var(--maq) * 1.5); height: calc(var(--maq) * 1.4); margin-left: calc(var(--maq) * -.75); overflow: visible; }
+
+/* ---------- Como jogar + FAQ (04/12) ---------- */
+.fase-jogo #ajuda { opacity: 0; pointer-events: none; }   /* durante a categoria o relógio não para: sem ajuda */
+#ajuda { font: 800 20px var(--mono); cursor: pointer; transition: opacity .3s; }
+.ajuda { width: min(560px, calc(100vw - 32px)); max-height: min(86vh, 860px); padding: 0; margin: auto; overflow-y: auto;
+  color: var(--areia); background: rgba(20,14,11,.94); border: 1px solid rgba(243,233,220,.18); border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.55); overscroll-behavior: contain; }
+.ajuda[open] { animation: entra .3s ease-out; }
+.ajuda::backdrop { background: rgba(10,7,5,.55); backdrop-filter: blur(3px); }
+.ajuda .corpo { position: relative; padding: 26px 28px 22px; font-size: 15px; line-height: 1.45; }
+.ajuda .fechar { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border: 0; border-radius: 8px; cursor: pointer;
+  background: transparent; color: var(--apagado); font-size: 18px; }
+.ajuda .fechar:hover { background: rgba(243,233,220,.08); color: var(--areia); }
+.ajuda h2 { font: 400 34px var(--serif); letter-spacing: .02em; margin: 0 0 14px; color: var(--ouro); }
+.ajuda h3 { font: 400 22px var(--serif); letter-spacing: .02em; margin: 28px 0 8px; padding-top: 22px; border-top: 1px solid rgba(243,233,220,.12); }
+.ajuda p { margin: 0 0 12px; }
+.ajuda b { color: var(--areia); }
+.ajuda .passos { margin: 0 0 14px; padding-left: 22px; }
+.ajuda .passos li { margin-bottom: 8px; color: #e4d8c8; }
+.ajuda .passos li::marker { color: var(--ouro); font-size: 1.2em; }
+.ajuda .niveis { list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; padding: 12px 8px; margin: 0 0 16px;
+  background: rgba(10,7,5,.5); border-radius: 12px; text-align: center; }
+.ajuda .niveis li { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.ajuda .niveis .gm { width: 38px; height: 38px; }
+.ajuda .niveis span { font: 400 15px var(--serif); letter-spacing: .03em; text-transform: uppercase; }
+.ajuda .niveis small { font: 500 11px var(--mono); color: var(--apagado); }
+.ajuda .destaque { padding: 10px 14px; border-left: 3px solid var(--ouro); background: rgba(242,194,48,.07); border-radius: 0 8px 8px 0; }
+.ajuda .obra { font-size: 14px; color: var(--apagado); }
+.ajuda .obra b { color: var(--apagado); }
+.ajuda > .corpo > .botao { display: block; width: 100%; margin-top: 6px; cursor: pointer; }
+.ajuda details { border-bottom: 1px solid rgba(243,233,220,.08); }
+.ajuda summary { cursor: pointer; padding: 10px 0; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+.ajuda summary::-webkit-details-marker { display: none; }
+.ajuda summary::after { content: "+"; color: var(--ouro); font-weight: 800; }
+.ajuda details[open] summary::after { content: "–"; }
+.ajuda details p { color: #d8ccbc; font-size: 14px; }
+@media (max-width: 640px) { .ajuda .corpo { padding: 22px 18px 18px; } .ajuda .niveis { grid-template-columns: repeat(3, 1fr); row-gap: 12px; } }
+
+/* ---------- barra do tempo (04/12) ---------- */
+#form { flex-wrap: wrap; row-gap: 8px; }
+.barra { flex: 0 0 100%; height: 6px; border-radius: 3px; overflow: hidden; background: rgba(20,14,11,.6); box-shadow: inset 0 0 0 1px rgba(243,233,220,.1); }
+.barra i { display: block; height: 100%; background: var(--turquesa); border-radius: 3px; transform-origin: left; transition: transform .1s linear, background .3s; }
+.barra.urgente i { background: var(--ruim); animation: pulsa .5s infinite; }
