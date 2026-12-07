@@ -548,7 +548,6 @@
   // ---------- sugestões e feedback (04/12) ----------
   // endereço do App da Web do Apps Script (planilha do Adriel). Vazio = ainda não ligado.
   const FEEDBACK_URL = "https://script.google.com/macros/s/AKfycbxZWEa19qAY0OAY2O31fN2Lb9b-ff_urnE2cmnpEqGX-RptNQrfNyDfR7OYRfdBkOjC3A/exec";
-  const DIA = 1;   // dia do jogo (por enquanto só existe o #1)
   const PLACEHOLDER = {
     "Uma resposta válida não foi aceita": "Qual resposta deveria ter valido?",
     "Ideia de categoria": "Ex.: um tipo de queijo, uma novela da Globo…",
@@ -587,7 +586,7 @@
     if (contaEnvios() >= LIMITE_DIA) { msg.textContent = "Já anotei bastante coisa sua hoje. Volte amanhã!"; return; }
     if (!FEEDBACK_URL) { msg.textContent = "O envio ainda não está ligado (versão de teste)."; msg.className = "msg ruim"; return; }
     // confirma na hora (04/12): o Apps Script leva ~2 s; só volta atrás se o envio falhar
-    const dados = { dia: DIA, tipo: $("fb-tipo").value, pergunta: $("fb-pergunta").value, texto, pontos: total(), site: $("fb-site").value };
+    const dados = { dia: DIA + 1, tipo: $("fb-tipo").value, pergunta: $("fb-pergunta").value, texto, pontos: total(), site: $("fb-site").value };
     contaEnvios(true);
     // uma resposta por tipo (04/12): "escavação futura" só faz sentido para ideia de categoria
     const RESPOSTAS = {
