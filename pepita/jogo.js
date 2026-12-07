@@ -383,6 +383,14 @@
     if (!aberta) return;
     const texto = $("campo").value;
     if (!texto.trim()) return;
+    // termo amplo demais (07/12, ideia do Adriel): "cobra" → "Qual cobra?", sem contar como recusa
+    const vago = (cats[i].vago || []).some(v => Corretor.norm(v) === Corretor.norm(texto));
+    if (vago) {
+      $("msg").innerHTML = `Qual ${texto.trim().toLowerCase().replace(/</g, "&lt;")}? Seja mais específico.`;
+      $("msg").className = "msg"; $("sugestao").hidden = true;
+      $("campo").select(); Som.toque();
+      return;
+    }
     const r = Corretor.verificar(texto, cats[i]);
     // erro de digitação (04/12, como no Krillion): corrige no campo e espera outro Enter para confirmar
     if (r && r.corrigido) {
