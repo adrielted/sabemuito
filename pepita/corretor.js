@@ -43,6 +43,35 @@
   const cacheChaves = new WeakMap();
   const chavesDe = r => { if (!cacheChaves.has(r)) cacheChaves.set(r, chaves(r)); return cacheChaves.get(r); };
 
+  // 3) pedaço do nome (07/12): "princesa kaguya" → "O Conto da Princesa Kaguya".
+  // Palavras inteiras e em sequência, com 4+ letras fora as palavras vazias,
+  // cobrindo pelo menos 1/3 das palavras do nome.
+  // Mais de uma resposta: sugere a mais famosa (menor nível; empate = nome mais curto,
+  // que costuma ser o original e não a continuação). Pescar com uma palavra solta só
+  // entrega a resposta mais famosa, que vale pouco.
+  const VAZIAS = new Set("o a os as um uma de da do das dos e em no na nos nas the of and to in para por com".split(" "));
+  const cacheFormas = new WeakMap();
+  const formasDe = r => {
+    if (!cacheFormas.has(r)) cacheFormas.set(r, [r.nome, ...r.apelidos].map(f => [" " + norm(f) + " ", f]));
+    return cacheFormas.get(r);
+  };
+  const pedaco = (n, categoria) => {
+    const cheias = n.split(" ").filter(w => !VAZIAS.has(w));
+    if (!cheias.length || cheias.join("").length < 4) return null;
+    const alvos = [...new Set([n, n.replace(ARTIGOS, "")])].map(a => " " + a + " ");
+    let melhor = null;
+    for (const r of categoria.respostas) {
+      // e cobre 1/3+ das palavras do nome ("mona" não puxa "Mission Mona Lisa")
+      const achou = formasDe(r).find(([k]) => alvos.some(a => k.includes(a))
+        && cheias.length * 3 >= k.trim().split(" ").filter(w => !VAZIAS.has(w)).length);
+      if (!achou) continue;
+      const tam = norm(r.nome).length;
+      if (!melhor || r.nivel < melhor.r.nivel || (r.nivel === melhor.r.nivel && tam < melhor.tam))
+        melhor = { r, tam };
+    }
+    return melhor && { resposta: melhor.r, corrigido: true, forma: melhor.r.nome.replace(/\s*\(.*?\)/g, "").trim() };
+  };
+
   // devolve { resposta, corrigido, forma } | { ambiguo: true } | null
   // forma = como a resposta se escreve (a que ficou mais perto do que foi digitado)
   const verificar = (texto, categoria) => {
@@ -64,7 +93,7 @@
     }
     // a mais perto ganha (04/12: com o banco grande, "a era do glo" ficava perto de
     // "A Era do Gelo" e de "A Era do Gelo 2"); só o empate fica ambíguo
-    if (!perto.size) return null;
+    if (!perto.size) return pedaco(n, categoria);
     const min = Math.min(...[...perto.values()].map(p => p.d));
     const melhores = [...perto].filter(([, p]) => p.d === min);
     if (melhores.length > 1) return { ambiguo: true };
