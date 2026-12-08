@@ -462,7 +462,8 @@
   // a palavra cai do campo até a linha do nível dela
   function cair(palavra, nivel, origem, depois) {
     const poco = $("poco"), q = $("queda");
-    const topo = noPC() ? origem.bottom + 44 : yt + meiaMaq() + 34, base = H - 36, passo = (base - topo) / 5;
+    const topo = noPC() ? $("jogo").getBoundingClientRect().bottom + 40 :   // abaixo do painel (07/12), senão ele cobre a linha do Cascalho
+      yt + meiaMaq() + 34, base = H - 36, passo = (base - topo) / 5;
     poco.innerHTML = NIVEIS.slice(1).map((n, k) =>
       `<div class="l${k + 1}" style="top:${topo + passo * k}px"><span>${n.nome}</span></div>`).join("");
     poco.classList.add("on");
