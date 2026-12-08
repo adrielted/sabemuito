@@ -196,64 +196,58 @@ textarea{width:100%;font:14px "Courier Prime",monospace;margin-top:8px;display:n
 <main id="app"></main>
 <script>
 {
-// PRODUTOS:INICIO (gerado por 04 - Sistema/precos/atualizar.py, não editar à mão)
-const FONTE={loja:"Carrefour",local:"São Paulo, SP",data:"30/11/2026"};
+// PRODUTOS:INICIO (gerado por ferramentas/precos/atualizar.py, não editar à mão)
+const FONTE={loja:"Carrefour",local:"São Paulo, SP",data:"08/12/2026"};
 // [id, nome, embalagem, seção, desenho, preço do dia, preço cheio (se em promoção)]
 const P=[
-[1,"Arroz Tio João tipo 1","pacote 2 kg","Mercearia","bag",11.99,14.09],
 [2,"Feijão carioca Camil","pacote 1 kg","Mercearia","bag",7.99,9.39],
-[3,"Café Pilão tradicional","pacote a vácuo 500 g","Mercearia","bag",31.69,37.29],
+[3,"Café Pilão tradicional","pacote a vácuo 500 g","Mercearia","bag",24.9,34.86],
 [4,"Azeite extravirgem Gallo","garrafa 500 ml","Mercearia","bottle",31.69,39.59],
-[5,"Leite integral Italac","caixinha 1 L","Laticínios","box",4.87,null],
-[6,"Ovos brancos Carrefour","bandeja com 12","Mercearia","tray",8.99,11.19],
-[7,"Picanha bovina fatiada","peça a vácuo, aprox. 1,5 kg","Açougue","tray",75.13,88.48],
-[8,"Nutella","pote 350 g","Doces","jar",31.99,39.99],
+[7,"Picanha bovina fatiada","peça a vácuo, aprox. 1,5 kg","Açougue","tray",88.48,null],
+[8,"Nutella","pote 350 g","Doces","jar",30.99,38.69],
 [9,"Coca-Cola","garrafa 2 L","Bebidas","bottle",10.59,12.49],
-[10,"Papel higiênico Neve folha dupla","leve 12, pague 11 rolos","Limpeza","bag",33.99,null],
-[11,"Sabão em pó Omo Lavanda","1,4 kg","Limpeza","box",24.09,null],
-[12,"Filé de peito de frango Sadia","congelado, 1 kg","Açougue","bag",21.99,25.89],
+[11,"Sabão em pó Omo Lavanda","1,4 kg","Limpeza","box",19.9,null],
+[12,"Filé de peito de frango Sadia","congelado, 1 kg","Açougue","bag",20.69,25.89],
 [13,"Manteiga Aviação com sal","200 g","Laticínios","can",12.89,15.19],
-[14,"Chocolate ao leite Lacta","barra 145 g","Doces","box",15.69,19.59],
-[15,"Leite em pó Ninho integral","lata 380 g","Laticínios","can",23.99,28.19],
-[16,"Cerveja Brahma Chopp","lata 350 ml","Bebidas","can",4.19,null],
+[15,"Leite em pó Ninho integral","lata 380 g","Laticínios","can",19.9,null],
+[16,"Cerveja Brahma Chopp","lata 350 ml","Bebidas","can",3.89,null],
 [17,"Pringles Creme e Cebola","tubo 109 g","Salgadinhos","can",12.49,15.59],
-[18,"Açúcar refinado União","pacote 1 kg","Mercearia","bag",3.59,4.19],
-[19,"Óleo de soja Soya","garrafa 900 ml","Mercearia","bottle",6.99,8.19],
-[20,"Espaguete Renata com ovos","pacote 500 g","Mercearia","bag",3.59,4.39],
-[21,"Farinha de trigo Dona Benta","pacote 1 kg","Mercearia","bag",5.39,null],
-[22,"Pão de forma Pullman","pacote 480 g","Padaria","bag",8.98,null],
-[23,"Biscoito Trakinas Meio a Meio","pacote 126 g","Doces","bag",3.89,null],
-[24,"Achocolatado Nescau","550 g","Mercearia","jar",19.09,null],
+[18,"Açúcar refinado União","pacote 1 kg","Mercearia","bag",4.29,null],
+[19,"Óleo de soja Soya","garrafa 900 ml","Mercearia","bottle",8.19,null],
+[20,"Espaguete Renata com ovos","pacote 500 g","Mercearia","bag",3.69,4.39],
+[21,"Farinha de trigo Dona Benta","pacote 1 kg","Mercearia","bag",5.19,6.09],
+[22,"Pão de forma Pullman","pacote 480 g","Padaria","bag",7.59,9.99],
+[23,"Biscoito Trakinas Meio a Meio","pacote 126 g","Doces","bag",4.18,null],
 [25,"Requeijão cremoso Vigor","copo 200 g","Laticínios","jar",8.29,10.39],
-[26,"Água mineral sem gás Minalba","garrafa 1,5 L","Bebidas","bottle",3.29,4.09],
 [27,"Suco Del Valle 100% laranja","caixinha 1 L","Bebidas","box",17.69,null],
-[28,"Detergente Ypê Clear","6 frascos de 500 ml","Limpeza","bottle",19.68,null],
-[29,"Amaciante concentrado Comfort","frasco 1 L","Limpeza","bottle",20.99,26.19],
+[28,"Detergente Ypê Clear","6 frascos de 500 ml","Limpeza","bottle",19.14,null],
+[29,"Amaciante concentrado Comfort","frasco 1 L","Limpeza","bottle",26.19,null],
 [30,"Creme dental Colgate Máxima Proteção Anticáries","tubo 90 g","Higiene","box",5.69,null],
-[31,"Kit Pantene Hidratação","shampoo 350 ml + condicionador 175 ml","Higiene","bottle",19.9,null],
+[31,"Kit Pantene Hidratação","shampoo 350 ml + condicionador 175 ml","Higiene","bottle",29.99,null],
 [32,"Desodorante aerossol Rexona","lata 150 ml","Higiene","can",22.89,null],
-[33,"Fralda Pampers Confort Sec M","pacote com 70","Bebê","bag",69.9,null],
+[33,"Fralda Pampers Confort Sec M","pacote com 70","Bebê","bag",89.9,null],
 [34,"Linguiça toscana Sadia","pacote 700 g","Açougue","tray",29.29,null],
 [35,"Pizza de muçarela Sadia","caixa 440 g","Congelados","box",24.59,null],
-[36,"Sorvete napolitano Kibon","pote 1,5 L","Congelados","jar",32.49,null],
-[37,"Whisky Johnnie Walker Black Label","garrafa 1 L","Bebidas","bottle",237.49,null],
+[36,"Sorvete napolitano Kibon","pote 1,5 L","Congelados","jar",21.99,null],
+[37,"Whisky Johnnie Walker Black Label","garrafa 1 L","Bebidas","bottle",149.9,247.25],
 [38,"Vinho Casillero del Diablo Cabernet Sauvignon","garrafa 750 ml","Bebidas","bottle",67.49,null],
 [39,"Ração Pedigree para cães adultos","saco 2,7 kg","Pet","bag",49.99,null],
-[40,"Carga Gillette Mach3","com 4 cargas","Higiene","box",57.48,null],
-[41,"Fórmula infantil NAN Supreme Pro","lata 800 g","Bebê","can",179.99,null],
-[42,"Leite condensado Moça","lata 395 g","Doces","can",7.98,null],
-[43,"Atum sólido Gomes da Costa","lata 170 g","Mercearia","can",15.49,19.39],
+[40,"Carga Gillette Mach3","com 4 cargas","Higiene","box",48.86,57.48],
+[41,"Fórmula infantil NAN Supreme Pro","lata 800 g","Bebê","can",122.2,null],
+[43,"Atum sólido Gomes da Costa","lata 170 g","Mercearia","can",13.39,19.39],
 [44,"Sardinha em óleo 88","lata 125 g","Mercearia","can",7.19,null],
-[45,"Hambúrguer bovino Seara","pacote 150 g","Congelados","box",7.29,null],
+[45,"Hambúrguer bovino Seara","pacote 150 g","Congelados","box",8.69,null],
 [46,"Muçarela fatiada Tirolez","pacote 300 g","Frios","tray",28.09,null],
 [47,"Batata pré-frita McCain","pacote 1,5 kg","Congelados","bag",25.09,31.39],
 [48,"Extrato de tomate Elefante","pote 300 g","Mercearia","jar",8.39,10.49],
-[49,"Maionese Hellmann's","pote 500 g","Mercearia","jar",12.66,14.89],
-[50,"Ketchup Heinz","frasco 397 g","Mercearia","bottle",14.09,16.59],
-[51,"Miojo Nissin Galinha Caipira","pacote 85 g","Mercearia","bag",2.49,3.49],
-[52,"Margarina Qualy com sal","pote 500 g","Laticínios","jar",9.19,10.79],
-[53,"Bacalhau Gadus morhua Bom Porto","postas congeladas, 800 g","Peixaria","tray",114.99,null],
-[54,"Carne moída Friboi","congelada, 500 g","Açougue","tray",17.79,20.99]];
+[49,"Maionese Hellmann's","pote 500 g","Mercearia","jar",10.9,null],
+[50,"Ketchup Heinz","frasco 397 g","Mercearia","bottle",11.99,null],
+[51,"Miojo Nissin Galinha Caipira","pacote 85 g","Mercearia","bag",2.99,3.69],
+[52,"Margarina Qualy com sal","pote 500 g","Laticínios","jar",11.49,null],
+[53,"Bacalhau Gadus morhua Bom Porto","postas congeladas, 800 g","Peixaria","tray",119.99,null],
+[54,"Carne moída Friboi","congelada, 500 g","Açougue","tray",20.99,null]];
+// desafio de cada dia (nº do dia: ids), montado por ferramentas/precos/agenda.json
+const AGENDA={"7":[5,44,22,26,1],"8":[53,18,11,21,15],"9":[52,4,19,13,3],"10":[37,50,34,38,20],"11":[27,29,32,40,48],"12":[35,51,25,41,28],"13":[9,49,12,39,43],"14":[36,7,47,8,46],"15":[45,2,31,17,30]};
 // PRODUTOS:FIM
 const BYID=Object.fromEntries(P.map(p=>[p[0],p]));
 
@@ -282,7 +276,9 @@ const sacolinha=pose=>`<picture class="m"><source srcset="img/mascote/${pose}.av
 const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const shuffle=(seed)=>{const r=rng(seed),ids=P.map(p=>p[0]).sort((a,b)=>a-b);for(let i=ids.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}return ids};
 // Desafio do dia: embaralha a lista uma vez por ciclo e anda 5 produtos por dia, sem repetir dentro do ciclo
-const daily=(n)=>{const per=Math.floor(P.length/5),c=Math.floor((n-1)/per),k=(n-1)%per;return shuffle((c+1)*7919).slice(k*5,k*5+5)};
+// (08/12) Vale a AGENDA montada todo dia pelo robô (ferramentas/precos); a regra antiga só entra se a agenda não tiver o dia
+const daily=(n)=>{const a=typeof AGENDA!=="undefined"&&AGENDA[n];if(a&&a.length===5&&a.every(id=>BYID[id]))return a.slice();
+  const per=Math.floor(P.length/5),c=Math.floor((n-1)/per),k=(n-1)%per;return shuffle((c+1)*7919).slice(k*5,k*5+5)};
 const random5=()=>shuffle(Math.floor(Math.random()*1e9)).slice(0,5);
 const START=Date.UTC(2026,11,1);
 const today=()=>{const d=new Date();return Math.max(1,Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-START)/864e5)+1)};  // antes da estreia, mostra o desafio nº 1

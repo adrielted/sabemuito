@@ -1,0 +1,441 @@
+{
+ "fonte": "Carrefour",
+ "local": "São Paulo, SP",
+ "cep": "01310-100",
+ "produtos": [
+  {
+   "id": 1,
+   "site": "Arroz Branco Longo-fino Tipo 1 Tio João 2Kg",
+   "nome": "Arroz Tio João tipo 1",
+   "unidade": "pacote 2 kg",
+   "secao": "Mercearia",
+   "desenho": "bag"
+  },
+  {
+   "id": 2,
+   "site": "Feijão Carioca Camil 1kg",
+   "nome": "Feijão carioca Camil",
+   "unidade": "pacote 1 kg",
+   "secao": "Mercearia",
+   "desenho": "bag"
+  },
+  {
+   "id": 3,
+   "site": "Café Torrado e Moído a Vácuo Tradicional Pilão Pacote 500g",
+   "nome": "Café Pilão tradicional",
+   "unidade": "pacote a vácuo 500 g",
+   "secao": "Mercearia",
+   "desenho": "bag"
+  },
+  {
+   "id": 4,
+   "site": "Azeite Português Extra Virgem Tradicional Gallo 500ml",
+   "nome": "Azeite extravirgem Gallo",
+   "unidade": "garrafa 500 ml",
+   "secao": "Mercearia",
+   "desenho": "bottle"
+  },
+  {
+   "id": 5,
+   "site": "Leite Integral UHT Italac 1 Litro",
+   "nome": "Leite integral Italac",
+   "unidade": "caixinha 1 L",
+   "secao": "Laticínios",
+   "desenho": "box"
+  },
+  {
+   "id": 6,
+   "site": "Ovos Brancos Carrefour com 12 Unidades",
+   "nome": "Ovos brancos Carrefour",
+   "unidade": "bandeja com 12",
+   "secao": "Mercearia",
+   "desenho": "tray"
+  },
+  {
+   "id": 7,
+   "site": "Picanha Bovina Fatiada Peça A Vacuo Aprox 1,5kg",
+   "nome": "Picanha bovina fatiada",
+   "unidade": "peça a vácuo, aprox. 1,5 kg",
+   "secao": "Açougue",
+   "desenho": "tray"
+  },
+  {
+   "id": 8,
+   "site": "Nutella Creme de Avelã 350g",
+   "nome": "Nutella",
+   "unidade": "pote 350 g",
+   "secao": "Doces",
+   "desenho": "jar"
+  },
+  {
+   "id": 9,
+   "site": "Refrigerante Coca-Cola Garrafa 2 L",
+   "nome": "Coca-Cola",
+   "unidade": "garrafa 2 L",
+   "secao": "Bebidas",
+   "desenho": "bottle"
+  },
+  {
+   "id": 10,
+   "site": "Papel Higiênico Folha Dupla Neutro Neve Toque da Seda 30 Metros Leve 12 Pague 11 Unidades",
+   "nome": "Papel higiênico Neve folha dupla",
+   "unidade": "leve 12, pague 11 rolos",
+   "secao": "Limpeza",
+   "desenho": "bag"
+  },
+  {
+   "id": 11,
+   "site": "Lava-Roupas em Pó Omo Lavanda 1,4kg",
+   "nome": "Sabão em pó Omo Lavanda",
+   "unidade": "1,4 kg",
+   "secao": "Limpeza",
+   "desenho": "box"
+  },
+  {
+   "id": 12,
+   "site": "Filé de Frango Peito Congelado sem Osso Sadia 1Kg",
+   "nome": "Filé de peito de frango Sadia",
+   "unidade": "congelado, 1 kg",
+   "secao": "Açougue",
+   "desenho": "bag"
+  },
+  {
+   "id": 13,
+   "site": "Manteiga com Sal Aviação 200g",
+   "nome": "Manteiga Aviação com sal",
+   "unidade": "200 g",
+   "secao": "Laticínios",
+   "desenho": "can"
+  },
+  {
+   "id": 14,
+   "site": "Chocolate ao Leite Lacta 145g",
+   "nome": "Chocolate ao leite Lacta",
+   "unidade": "barra 145 g",
+   "secao": "Doces",
+   "desenho": "box"
+  },
+  {
+   "id": 15,
+   "site": "Leite em Pó Ninho Integral Lata 380g",
+   "nome": "Leite em pó Ninho integral",
+   "unidade": "lata 380 g",
+   "secao": "Laticínios",
+   "desenho": "can"
+  },
+  {
+   "id": 16,
+   "site": "Cerveja Pilsen Brahma Chopp Lata 350ml",
+   "nome": "Cerveja Brahma Chopp",
+   "unidade": "lata 350 ml",
+   "secao": "Bebidas",
+   "desenho": "can"
+  },
+  {
+   "id": 17,
+   "site": "Salgadinho Batata Frita Pringles Creme e Cebola 109g",
+   "nome": "Pringles Creme e Cebola",
+   "unidade": "tubo 109 g",
+   "secao": "Salgadinhos",
+   "desenho": "can"
+  },
+  {
+   "id": 18,
+   "site": "Açúcar Refinado União 1kg",
+   "nome": "Açúcar refinado União",
+   "unidade": "pacote 1 kg",
+   "secao": "Mercearia",
+   "desenho": "bag"
+  },
+  {
+   "id": 19,
+   "site": "Óleo de Soja Soya 900ml",
+   "nome": "Óleo de soja Soya",
+   "unidade": "garrafa 900 ml",
+   "secao": "Mercearia",
+   "desenho": "bottle"
+  },
+  {
+   "id": 20,
+   "site": "Macarrão Espaguete Renata com Ovos Nº 8 500g",
+   "nome": "Espaguete Renata com ovos",
+   "unidade": "pacote 500 g",
+   "secao": "Mercearia",
+   "desenho": "bag"
+  },
+  {
+   "id": 21,
+   "site": "Farinha de Trigo Tradicional Dona Benta 1kg",
+   "nome": "Farinha de trigo Dona Benta",
+   "unidade": "pacote 1 kg",
+   "secao": "Mercearia",
+   "desenho": "bag"
+  },
+  {
+   "id": 22,
+   "site": "Pão de Forma Pullman 480g",
+   "nome": "Pão de forma Pullman",
+   "unidade": "pacote 480 g",
+   "secao": "Padaria",
+   "desenho": "bag"
+  },
+  {
+   "id": 23,
+   "site": "Biscoito Recheado Trakinas Meio a Meio chocolate ao leite e branco 126g",
+   "nome": "Biscoito Trakinas Meio a Meio",
+   "unidade": "pacote 126 g",
+   "secao": "Doces",
+   "desenho": "bag"
+  },
+  {
+   "id": 24,
+   "site": "Achocolatado em Pó Nescau 550g",
+   "nome": "Achocolatado Nescau",
+   "unidade": "550 g",
+   "secao": "Mercearia",
+   "desenho": "jar"
+  },
+  {
+   "id": 25,
+   "site": "Requeijão Cremoso Vigor 200g",
+   "nome": "Requeijão cremoso Vigor",
+   "unidade": "copo 200 g",
+   "secao": "Laticínios",
+   "desenho": "jar"
+  },
+  {
+   "id": 26,
+   "site": "Água Mineral sem Gás Minalba 1,5 Litros",
+   "nome": "Água mineral sem gás Minalba",
+   "unidade": "garrafa 1,5 L",
+   "secao": "Bebidas",
+   "desenho": "bottle"
+  },
+  {
+   "id": 27,
+   "site": "Suco Del Valle 100% Laranja TP 1L",
+   "nome": "Suco Del Valle 100% laranja",
+   "unidade": "caixinha 1 L",
+   "secao": "Bebidas",
+   "desenho": "box"
+  },
+  {
+   "id": 28,
+   "site": "Detergente Líquido Ypê Clear 500ml - 6 Unidades",
+   "nome": "Detergente Ypê Clear",
+   "unidade": "6 frascos de 500 ml",
+   "secao": "Limpeza",
+   "desenho": "bottle"
+  },
+  {
+   "id": 29,
+   "site": "Amaciante Concentrado Comfort Frescor Intenso 1 L",
+   "nome": "Amaciante concentrado Comfort",
+   "unidade": "frasco 1 L",
+   "secao": "Limpeza",
+   "desenho": "bottle"
+  },
+  {
+   "id": 30,
+   "site": "Creme Dental Colgate Máxima Proteção Anticáries 90g",
+   "nome": "Creme dental Colgate Máxima Proteção Anticáries",
+   "unidade": "tubo 90 g",
+   "secao": "Higiene",
+   "desenho": "box"
+  },
+  {
+   "id": 31,
+   "site": "Kit Shampoo 350ml + Condicionador 175ml Pantene Pro-V Hidratação",
+   "nome": "Kit Pantene Hidratação",
+   "unidade": "shampoo 350 ml + condicionador 175 ml",
+   "secao": "Higiene",
+   "desenho": "bottle"
+  },
+  {
+   "id": 32,
+   "site": "Desodorante Aerossol Rexona All Body Deo Bold Spirit 150ml Spray",
+   "nome": "Desodorante aerossol Rexona",
+   "unidade": "lata 150 ml",
+   "secao": "Higiene",
+   "desenho": "can"
+  },
+  {
+   "id": 33,
+   "site": "Fralda Descartável Pampers Confort Sec M 70 Unidades",
+   "nome": "Fralda Pampers Confort Sec M",
+   "unidade": "pacote com 70",
+   "secao": "Bebê",
+   "desenho": "bag"
+  },
+  {
+   "id": 34,
+   "site": "Linguiça Toscana Sadia 700g",
+   "nome": "Linguiça toscana Sadia",
+   "unidade": "pacote 700 g",
+   "secao": "Açougue",
+   "desenho": "tray"
+  },
+  {
+   "id": 35,
+   "site": "Pizza de Muçarela Sadia 440g",
+   "nome": "Pizza de muçarela Sadia",
+   "unidade": "caixa 440 g",
+   "secao": "Congelados",
+   "desenho": "box"
+  },
+  {
+   "id": 36,
+   "site": "Sorvete Napolitano Kibon Cremosíssimo 1,5 Litros",
+   "nome": "Sorvete napolitano Kibon",
+   "unidade": "pote 1,5 L",
+   "secao": "Congelados",
+   "desenho": "jar"
+  },
+  {
+   "id": 37,
+   "site": "Whisky Johnnie Walker Black Label 1L",
+   "nome": "Whisky Johnnie Walker Black Label",
+   "unidade": "garrafa 1 L",
+   "secao": "Bebidas",
+   "desenho": "bottle"
+  },
+  {
+   "id": 38,
+   "site": "Casillero del Diablo Vinho Tinto Chileno Seco Cabernet Sauvignon - 750 ml",
+   "nome": "Vinho Casillero del Diablo Cabernet Sauvignon",
+   "unidade": "garrafa 750 ml",
+   "secao": "Bebidas",
+   "desenho": "bottle"
+  },
+  {
+   "id": 39,
+   "site": "Ração Pedigree Dry Adulto sabor Carne Frango e Cerais 2,700 kg",
+   "nome": "Ração Pedigree para cães adultos",
+   "unidade": "saco 2,7 kg",
+   "secao": "Pet",
+   "desenho": "bag",
+   "busca": "racao pedigree adulto"
+  },
+  {
+   "id": 40,
+   "site": "Carga para Aparelho para Barbear Gillette Mach3 4 Unidades",
+   "nome": "Carga Gillette Mach3",
+   "unidade": "com 4 cargas",
+   "secao": "Higiene",
+   "desenho": "box"
+  },
+  {
+   "id": 41,
+   "site": "Fórmula Infantil Nan Supreme Pro 0 a 6 Meses 800g",
+   "nome": "Fórmula infantil NAN Supreme Pro",
+   "unidade": "lata 800 g",
+   "secao": "Bebê",
+   "desenho": "can"
+  },
+  {
+   "id": 42,
+   "site": "Leite Condensado Moça Tradicional Lata Abre Fácil 395g",
+   "nome": "Leite condensado Moça",
+   "unidade": "lata 395 g",
+   "secao": "Doces",
+   "desenho": "can"
+  },
+  {
+   "id": 43,
+   "site": "Atum Sólido em Óleo Gomes da Costa 170g",
+   "nome": "Atum sólido Gomes da Costa",
+   "unidade": "lata 170 g",
+   "secao": "Mercearia",
+   "desenho": "can"
+  },
+  {
+   "id": 44,
+   "site": "Sardinha em Óleo 88 125g",
+   "nome": "Sardinha em óleo 88",
+   "unidade": "lata 125 g",
+   "secao": "Mercearia",
+   "desenho": "can"
+  },
+  {
+   "id": 45,
+   "site": "Hambúrguer de Carne Bovina Congelado sem Tempero Air Fryer Seara Pacote 150g",
+   "nome": "Hambúrguer bovino Seara",
+   "unidade": "pacote 150 g",
+   "secao": "Congelados",
+   "desenho": "box",
+   "busca": "hamburguer seara"
+  },
+  {
+   "id": 46,
+   "site": "Queijo Mussarela Fatiado Tirolez 300g",
+   "nome": "Muçarela fatiada Tirolez",
+   "unidade": "pacote 300 g",
+   "secao": "Frios",
+   "desenho": "tray"
+  },
+  {
+   "id": 47,
+   "site": "Batata Pré-frita Congelada Mccain Tradicional Pacote Familia 1,5Kg",
+   "nome": "Batata pré-frita McCain",
+   "unidade": "pacote 1,5 kg",
+   "secao": "Congelados",
+   "desenho": "bag"
+  },
+  {
+   "id": 48,
+   "site": "Extrato de Tomate Só Tomate Elefante Pote 300g",
+   "nome": "Extrato de tomate Elefante",
+   "unidade": "pote 300 g",
+   "secao": "Mercearia",
+   "desenho": "jar"
+  },
+  {
+   "id": 49,
+   "site": "Maionese Hellmann's Tradicional 500g",
+   "nome": "Maionese Hellmann's",
+   "unidade": "pote 500 g",
+   "secao": "Mercearia",
+   "desenho": "jar"
+  },
+  {
+   "id": 50,
+   "site": "Ketchup Heinz Tradicional 397g",
+   "nome": "Ketchup Heinz",
+   "unidade": "frasco 397 g",
+   "secao": "Mercearia",
+   "desenho": "bottle"
+  },
+  {
+   "id": 51,
+   "site": "Macarrão Instantâneo Nissin Sabor Galinha Caipira 85g",
+   "nome": "Miojo Nissin Galinha Caipira",
+   "unidade": "pacote 85 g",
+   "secao": "Mercearia",
+   "desenho": "bag"
+  },
+  {
+   "id": 52,
+   "site": "Margarina Cremosa com Sal Qualy 500g",
+   "nome": "Margarina Qualy com sal",
+   "unidade": "pote 500 g",
+   "secao": "Laticínios",
+   "desenho": "jar"
+  },
+  {
+   "id": 53,
+   "site": "Posta Bacalhau Congelado Morhua Bom Porto 800g",
+   "nome": "Bacalhau Gadus morhua Bom Porto",
+   "unidade": "postas congeladas, 800 g",
+   "secao": "Peixaria",
+   "desenho": "tray"
+  },
+  {
+   "id": 54,
+   "site": "Carne Moída Congelada Friboi 500g",
+   "nome": "Carne moída Friboi",
+   "unidade": "congelada, 500 g",
+   "secao": "Açougue",
+   "desenho": "tray"
+  }
+ ]
+}

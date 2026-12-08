@@ -10,3 +10,6 @@ pepita/img/**/*.png
 pepita/teste-rig.html
 pepita/lab-maquina.html
 pepita/lab-sons.html
+
+# Ferramentas: só o código e os dados vão para o repositório
+__pycache__/
