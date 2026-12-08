@@ -319,10 +319,32 @@ const PRATOS=[
  [52,"Furrundu","furrundu.jpg",["MT"]],
  [53,"Buchada de bode","buchada.jpg",["NE"]],
  [54,"Sarapatel","sarapatel.jpg",["NE"]],
+// lote 3 (08/12)
+ [57,"Camarão no bafo","camarao-no-bafo.jpg",["AP"]],
+ [58,"Quibe de arroz","quibe-de-arroz.jpg",["AC"]],
+ [59,"Caldeirada de tambaqui","caldeirada-de-tambaqui.jpg",["AM"]],
+ [60,"Filhote no tucupi","filhote-no-tucupi.jpg",["PA"]],
+ [61,"Guaraná Jesus","guarana-jesus.jpg",["MA"]],
+ [62,"Torta de camarão","torta-de-camarao.jpg",["MA"]],
+ [63,"Moqueca [baiana]","moqueca-baiana.jpg",["BA"]],
+ [64,"Abará","abara.jpg",["BA"]],
+ [65,"Xinxim de galinha","xinxim.jpg",["BA"]],
+ [66,"Arrumadinho","arrumadinho.jpg",["PE", "PB"]],
+ [71,"Tereré","terere.jpg",["MS"]],
+ [72,"Ventrecha de pacu","ventrecha-de-pacu.jpg",["MT"]],
+ [74,"Biscoito Globo","biscoito-globo.jpg",["RJ"]],
+ [75,"Mate com limão","mate-com-limao.jpg",["RJ"]],
+ [79,"Goiabada cascão","goiabada-cascao.jpg",["MG"]],
+ [81,"Xis","xis.jpg",["RS"]],
+ [82,"Cacetinho","cacetinho.jpg",["RS"]],
+ [83,"Tainha na taquara","tainha-na-taquara.jpg",["SC"]],
+ [84,"Ostra gratinada","ostra-gratinada.jpg",["SC"]],
+ [85,"Sagu de vinho","sagu.jpg",["S"]],
+ [86,"Entrevero de pinhão","entrevero-de-pinhao.jpg",["S"]],
 ];
 // PRATOS:FIM
 // fotos que exigem crédito (Wikimedia Commons); as demais são domínio público, CC0 ou Pexels
-const CRED={4:["edsonaoki","CC BY-SA 3.0"],6:["Cataleirxs","CC BY-SA 4.0"],13:["Turismo Aqui","CC BY 3.0"],14:["Ciriice","CC BY-SA 4.0"],15:["ConceicaoSotero","CC BY-SA 4.0"],16:["Guilherme Jófili","CC BY 2.0"],31:["Cesar Vieira","CC BY-SA 4.0"]};
+const CRED={58:["Agência de Notícias do Acre", "CC BY 2.0"],61:["Ju Zara from Brasil", "CC BY 2.0"],63:["Bhasker Thodla", "CC BY 3.0"],64:["Mesthic22", "CC BY-SA 4.0"],65:["herval", "CC BY 2.0"],66:["Raquel de Sousa dos Santos", "CC BY-SA 4.0"],79:["Voton", "CC BY-SA 3.0"],82:["Roosewelt Pinheiro/ABr", "CC BY 3.0 br"],85:["Scheridon", "CC BY-SA 4.0"],86:["Simplus Menegati", "CC BY-SA 4.0"],4:["edsonaoki","CC BY-SA 3.0"],6:["Cataleirxs","CC BY-SA 4.0"],13:["Turismo Aqui","CC BY 3.0"],14:["Ciriice","CC BY-SA 4.0"],15:["ConceicaoSotero","CC BY-SA 4.0"],16:["Guilherme Jófili","CC BY 2.0"],31:["Cesar Vieira","CC BY-SA 4.0"]};
 const credito=()=>{const l=S.items.filter(id=>CRED[id]).map(id=>`<li>${esc(limpo(BYID[id][1]))}: ${esc(CRED[id][0])}, ${CRED[id][1]}</li>`).join("");return l?`<details class="cred"><summary>Créditos das fotos</summary><ul>${l}</ul><p>Fotos via Wikimedia Commons.</p></details>`:""};
 const BYID=Object.fromEntries(PRATOS.map(p=>[p[0],p]));
 const REGIOES={N:"Norte",NE:"Nordeste",CO:"Centro-Oeste",SE:"Sudeste",S:"Sul"};
@@ -349,8 +371,14 @@ const resposta=ac=>ac.map(a=>REGIOES[a]?`${REGIOES[a]} (qualquer estado)`:UF[a].
 
 const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const shuffle=(seed)=>{const r=rng(seed),ids=PRATOS.map(p=>p[0]).sort((a,b)=>a-b);for(let i=ids.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}return ids};
-// Desafio do dia: embaralha a lista uma vez por ciclo e anda 5 pratos por dia, sem repetir dentro do ciclo
-const daily=(n)=>{const per=Math.floor(PRATOS.length/5),c=Math.floor((n-1)/per),k=(n-1)%per;return shuffle((c+1)*104729).slice(k*5,k*5+5)};
+// Desafio do dia: fila fixa, 5 pratos por dia, em ordem. Prato novo entra no FIM da FILA (nunca no meio),
+// assim os dias que já passaram não mudam. Ao chegar no fim, volta ao começo.
+// Os 51 primeiros = ordem do ciclo 1 (01 a 10/12). Todo id de PRATOS precisa estar na FILA (falta = aviso no console).
+const FILA=[24,26,36,42,28,37,14,32,48,8,15,38,2,46,22,43,39,10,19,34,16,40,29,49,50,35,45,18,53,51,13,52,41,7,21,17,9,6,1,54,23,30,11,47,27,31,3,33,12,44,4,
+ // lote 3 (08/12), entra a partir do dia 11
+ 74,72,63,66,64,79,71,75,86,57,59,60,85,61,84,58,65,81,62,83,82];
+{const f=new Set(FILA),fora=PRATOS.filter(p=>!f.has(p[0])).map(p=>p[0]);if(fora.length)console.warn("Pratos fora da FILA:",fora)}
+const daily=(n)=>{const q=FILA.filter(id=>BYID[id]),L=q.length;return [0,1,2,3,4].map(i=>q[((n-1)*5+i)%L])};
 // treino livre como um baralho: só repete prato depois de passar por todos
 const random5=()=>{const ids=shuffle(Math.floor(Math.random()*1e9)),vistos=new Set((store.get("deonde-vistos")||[]).filter(id=>BYID[id]));
  let novos=ids.filter(id=>!vistos.has(id));
