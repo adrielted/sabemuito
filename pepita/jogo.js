@@ -66,7 +66,8 @@
     ${Maquina.broca()}
     <img class="cabine" src="${M}cabine.webp" alt="">
     <div class="janela"><img class="piloto" id="rosto" src="${M}rosto-sorri.webp" alt=""></div>
-  </div></div>`;
+    <span class="lanterna"></span>
+  </div></div>`;   // lanterna (08/12): entre o vidro e a broca; acende à noite na superfície
   const TATU = `<img class="bob" src="${M}tatu-acena.webp" alt="">`;
   // rosto na janela conforme o nível (0 = tempo esgotado)
   const ROSTO = ["triste", "hum", "sem-graca", "sorri", "satisfeito", "estrelas", "uau"];

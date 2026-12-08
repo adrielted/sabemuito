@@ -54,8 +54,23 @@ button { font: inherit; cursor: pointer; }
 .superficie .ceu, .superficie .chao { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .quadro.com-ceu > img { visibility: hidden; }
 /* noite v2: --noite (0 dia, 1 noite) vem do ceu.js; a máquina só escurece perto da superfície (--sup, do jogo.js) */
-.escurece .tatu-fora, .escurece .portico-svg { filter: brightness(calc(1 - .5 * var(--noite, 0))) saturate(calc(1 - .35 * var(--noite, 0))); }
-.escurece .maquina { filter: brightness(calc(1 - .5 * var(--noite, 0) * var(--sup, 1))) saturate(calc(1 - .35 * var(--noite, 0) * var(--sup, 1))); }
+/* (o filtro vai nos filhos, para as luzes do capacete e da lanterna não escurecerem junto) */
+.escurece .tatu-fora > *, .escurece .portico-svg { filter: brightness(calc(1 - .5 * var(--noite, 0))) saturate(calc(1 - .35 * var(--noite, 0))); }
+.escurece .maq-g > :not(.lanterna) { filter: brightness(calc(1 - .5 * var(--noite, 0) * var(--sup, 1))) saturate(calc(1 - .35 * var(--noite, 0) * var(--sup, 1))); transition: filter .8s; }
+.escurece .maq-g { filter: drop-shadow(0 0 16px rgba(242,194,48, calc(.3 - .25 * var(--noite, 0) * var(--sup, 1)))); }
+/* luz do capacete do tatu (08/12): pequena, só à noite */
+.tatu-fora::after { content: ""; position: absolute; left: 54.5%; top: 10.5%; width: 70%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, #fffef6 0 7%, rgba(255,242,180,.95) 11%, rgba(255,228,145,.55) 22%, rgba(255,215,120,.2) 42%, transparent 68%); mix-blend-mode: screen; }
+.escurece .tatu-fora::after { opacity: var(--noite, 0); animation: lampeja 3.4s ease-in-out infinite; }
+@keyframes lampeja { 0%, 100% { scale: 1; } 50% { scale: 1.08; } }
+/* lanterna da máquina (08/12): lente entre o vidro e a broca; à noite acende, com halo e a luz caindo na broca */
+.lanterna { position: absolute; left: 50%; top: 53.5%; width: 8.5%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%;
+  background: radial-gradient(circle at 38% 34%, #fbf3dc, #c9b88f 55%, #7d6a4a); box-shadow: 0 0 0 1.5px #4a3526, inset 0 -1px 2px rgba(0,0,0,.35); }
+.lanterna::before, .lanterna::after { content: ""; position: absolute; pointer-events: none; opacity: calc(var(--noite, 0) * var(--sup, 1)); mix-blend-mode: screen; }
+.lanterna::before { inset: -260%; border-radius: 50%; background: radial-gradient(circle, rgba(255,250,220,.95) 0 9%, rgba(255,236,160,.5) 16%, rgba(255,220,130,.16) 38%, transparent 66%); }
+.lanterna::after { left: 50%; top: 60%; width: 900%; height: 1150%; transform: translateX(-50%); clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
+  background: linear-gradient(to bottom, rgba(255,236,170,.5), rgba(255,226,150,.18) 55%, transparent); filter: blur(3px); }
+.escurece .lanterna { background: radial-gradient(circle at 40% 36%, #ffffff, #fff3c4 50%, #ffd36b); }
 .noite-solo { position: absolute; left: 0; right: 0; height: 1600px; pointer-events: none; opacity: var(--noite, 0); mix-blend-mode: multiply;
   background: linear-gradient(to bottom, #3c3f78, #4a4a80 30%, rgba(90,85,130,.5) 65%, transparent); }
 @keyframes deriva { from { transform: translateX(-2vw); } to { transform: translateX(2vw); } }
