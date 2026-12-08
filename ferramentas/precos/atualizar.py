@@ -123,6 +123,12 @@ def gravar_jogo(cfg, achados, agenda, n_hoje, hoje):
     open(JOGO, "w", encoding="utf-8").write(novo)
 
 
+def avisar(nivel, msg):
+    """No GitHub Actions, vira aviso no resumo da execução (error/warning/notice)."""
+    if os.environ.get("GITHUB_ACTIONS"):
+        print(f"::{nivel} title=Preços::{msg}", flush=True)
+
+
 def main():
     teste = "--teste" in sys.argv
     cfg = json.load(open(os.path.join(AQUI, "produtos.json"), encoding="utf-8"))
@@ -133,6 +139,7 @@ def main():
     print(f"\n{len(achados)} encontrados, {len(faltando)} faltando, "
           f"{sum(1 for a in achados if a['cheio'])} em promoção.")
     if len(faltando) > LIMITE_FALTANDO * total or len(achados) < POR_DIA:
+        avisar("error", f"Faltam {len(faltando)} de {total}: site mudou ou bloqueou. Nada gravado.")
         sys.exit(f"ERRO: faltam {len(faltando)} de {total} produtos. O site do Carrefour deve ter "
                  "mudado (ou bloqueou a consulta). Nada foi gravado: o jogo segue com os preços anteriores.")
     if teste:
@@ -165,7 +172,9 @@ def main():
     print(f"Jogo atualizado (dia {n_hoje}): {os.path.normpath(JOGO)}")
     print(f"Hoje: {agenda['dias'][str(n_hoje)]}")
 
+    avisar("notice", f"Dia {n_hoje}: {len(achados)} de {total} produtos, {len(faltando)} fora do jogo.")
     if novos_faltando:
+        avisar("warning", "Sumiram hoje: " + "; ".join(f"{p['id']} {p['nome']}" for p in novos_faltando))
         sys.exit("AVISO: sumiram do site hoje (já saíram do jogo; troque em produtos.json com "
                  "procurar.py): " + "; ".join(f"{p['id']} {p['nome']}" for p in novos_faltando))
 
