@@ -173,12 +173,23 @@
   <p class="c6">PEPITA!</p>
 </div>
 
-<script src="dados.js?v=dia7"></script>
+<!-- DIAS: gerado por 04 - Sistema/pepita/gerar_dados.py, não editar à mão -->
+<script>
+window.PEPITA_NDIAS = 7;
+(function () {
+  var INICIO = null, V = ["4f59543f", "458d6004", "93570736", "e06bcfc4", "f5933745", "4bfbbd4c", "c648eac6"];
+  var p = parseInt(new URLSearchParams(location.search).get("dia"), 10);
+  var desde = INICIO ? Math.floor((Date.now() - new Date(INICIO + "T00:00:00-03:00")) / 864e5) : 0;
+  var n = p >= 1 && p <= V.length ? p - 1 : ((desde % V.length) + V.length) % V.length;
+  document.write('<script src="dias/' + (n + 1) + '.js?v=' + V[n] + '"><\/script>');
+})();
+</script>
+<!-- /DIAS -->
 <script src="corretor.js?v=pedaco1"></script>
 <script src="../som.js?v=som1"></script>
 <script src="tatu-rig.js?v=linhas1"></script>
 <script src="rig.js?v=linhas1"></script>
 <script src="maquina.js?v=maquina1"></script>
-<script src="jogo.js?v=vago1"></script>
+<script src="jogo.js?v=dias1"></script>
 </body>
 </html>

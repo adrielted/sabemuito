@@ -128,14 +128,10 @@
 
   // ---------- estado ----------
   const $ = id => document.getElementById(id);
-  // Qual dia jogar. INICIO = data do dia 1 (ainda sem data: fica no dia 1). Depois do último dia, volta ao começo.
-  // Para testar outro dia: ?dia=2 no endereço.
-  const INICIO = null;   // ex.: "2027-01-15"
-  const DIAS = window.PEPITA_DIAS;
-  const pedido = parseInt(new URLSearchParams(location.search).get("dia"), 10);
-  const desde = INICIO ? Math.floor((Date.now() - new Date(INICIO + "T00:00:00-03:00")) / 864e5) : 0;
-  const DIA = pedido >= 1 && pedido <= DIAS.length ? pedido - 1 : ((desde % DIAS.length) + DIAS.length) % DIAS.length;
-  const cats = DIAS[DIA];
+  // Qual dia jogar: quem escolhe é o bloco DIAS no index.html (gerado pelo gerar_dados.py,
+  // onde fica o INICIO), que baixa só o arquivo do dia (dias/N.js). Testar outro dia: ?dia=2.
+  const DIA = window.PEPITA_HOJE.n - 1;
+  const cats = window.PEPITA_HOJE.categorias;
   const mundo = $("mundo"), maquina = $("maquina"), tunel = $("tunel"), tatuFora = $("tatu-fora"), escuro = $("escuro"), farol = $("farol");
   let i = 0, fim = 0, timer = null, aberta = false, jogadas = [], recusadas = [];   // recusadas[k]: o que deu "só terra" na categoria k
   let prof = 0, fase = "inicio", H = 0, yt = 0, motor = null, larguraTunel = 0;
