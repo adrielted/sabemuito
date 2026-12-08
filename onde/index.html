@@ -213,6 +213,7 @@ textarea{width:100%;font:14px var(--mono);margin-top:8px;display:none;border:1px
 .sm-volta:active{transform:translateY(2px);box-shadow:0 1px 0 #0B1F4D}
 .sm-volta:focus-visible{outline:3px solid #0B1F4D;outline-offset:3px}
 </style>
+<script data-goatcounter="https://sabemuito.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <header>
@@ -479,8 +480,13 @@ function shareText(){
   return `De Onde É? ${mode==="daily"?"#"+S.n:"(treino)"} 📍 ${total()}/15\n${S.picks.map(p=>SQ[p.pts]).join("")}`;
 }
 
+// GoatCounter (08/12): conta o fim da partida do dia uma vez por navegador. Sem cookie e sem dado pessoal.
+function contaFim(jogo,dia,nota){try{const k="gc-"+jogo+"-"+dia;if(localStorage.getItem(k))return;localStorage.setItem(k,"1")}catch(e){return}
+  const vai=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:jogo+"/nota-"+nota,title:jogo+" #"+dia,event:true})};
+  window.goatcounter&&goatcounter.count?vai():addEventListener("load",vai)}
 function renderComanda(){
   const tot=total();
+  if(mode==="daily")contaFim("onde",S.n,tot);
   const [pose,msg]=tot>=13?["fiscal","Chef da culinária brasileira!"]:tot>=9?["comemorando","Viajado e bem alimentado."]:tot>=5?["pensando","Conhece o básico do Brasil."]:["chocado","Só come miojo, né?"];
   const d=new Date();
   app.innerHTML=`

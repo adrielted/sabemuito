@@ -623,8 +623,13 @@
   }
   $("festa").addEventListener("click", fechaFesta);
 
+  // GoatCounter (08/12): conta o fim da partida do dia uma vez por navegador. Sem cookie e sem dado pessoal.
+  function contaFim(jogo,dia,nota){try{const k="gc-"+jogo+"-"+dia;if(localStorage.getItem(k))return;localStorage.setItem(k,"1")}catch(e){return}
+    const vai=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:jogo+"/pontos-"+nota,title:jogo+" #"+dia,event:true})};
+    window.goatcounter&&goatcounter.count?vai():addEventListener("load",vai)}
   function terminar() {
     setFase("fim"); mostra(null); pintaProgresso();
+    contaFim("pepita", DIA + 1, String(Math.floor(total() / 100) * 100).padStart(4, "0"));   // faixas de 100 pontos
     const max = Math.max(...jogadas.map(j => j.nivel));
     $("total").textContent = total();
     $("descida").innerHTML = graficoDescida();

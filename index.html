@@ -76,9 +76,11 @@ main{width:min(100% - 32px,1060px);margin:6px auto 0;display:grid;gap:26px;grid-
 @keyframes lg-boia{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 .pepita .pc{position:absolute;top:12px;right:12px;z-index:1;background:var(--sol);color:var(--ink);font:800 12px Outfit,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:999px;border:2.5px solid var(--ink);rotate:3deg}
 footer{text-align:center;color:#fff;font:800 17px Outfit,sans-serif;padding:36px 16px 44px}
+footer .priv{display:block;margin-top:14px;font:500 12px Outfit,sans-serif;opacity:.75}
 footer span{display:inline-block;background:var(--fundo);padding:8px 18px;border-radius:999px;border:3px dashed rgba(255,255,255,.5)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script data-goatcounter="https://sabemuito.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <header>
@@ -115,7 +117,7 @@ footer span{display:inline-block;background:var(--fundo);padding:8px 18px;border
     </div>
   </a>
 </main>
-<footer><span>Mais jogos em breve 👀</span></footer>
+<footer><span>Mais jogos em breve 👀</span><small class="priv">Contamos as visitas e as notas de forma anônima, sem cookies e sem dados pessoais.</small></footer>
 <canvas id="rastro" aria-hidden="true"></canvas>
 <script>
 // rastro do mouse no fundo, que vai sumindo (só em PC e sem "reduzir movimento")

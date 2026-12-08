@@ -177,6 +177,7 @@ textarea{width:100%;font:14px "Courier Prime",monospace;margin-top:8px;display:n
 .sm-volta:active{transform:translateY(2px);box-shadow:0 1px 0 #0B1F4D}
 .sm-volta:focus-visible{outline:3px solid #0B1F4D;outline-offset:3px}
 </style>
+<script data-goatcounter="https://sabemuito.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <header>
@@ -391,8 +392,13 @@ function shareText(){
   return `Adivinhe o Preço ${mode==="daily"?"#"+S.n:"(treino)"} 🛒 ${total()}/15\n${rows}`;
 }
 
+// GoatCounter (08/12): conta o fim da partida do dia uma vez por navegador. Sem cookie e sem dado pessoal.
+function contaFim(jogo,dia,nota){try{const k="gc-"+jogo+"-"+dia;if(localStorage.getItem(k))return;localStorage.setItem(k,"1")}catch(e){return}
+  const vai=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:jogo+"/nota-"+nota,title:jogo+" #"+dia,event:true})};
+  window.goatcounter&&goatcounter.count?vai():addEventListener("load",vai)}
 function renderReceipt(){
   const tot=total();
+  if(mode==="daily")contaFim("preco",S.n,tot);
   const [pose,msg]=tot>=13?["fiscal","Fiscal do Procon!"]:tot>=9?["comemorando","Faz a feira toda semana."]:tot>=5?["pensando","Já foi ao mercado uma vez."]:["chocado","Quem faz as compras é a sua mãe, né?"];
   const d=new Date();
   app.innerHTML=`
