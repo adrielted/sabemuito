@@ -43,7 +43,7 @@
   };
   // botão de ligar/desligar (qualquer <button id="som"> da página)
   // com data-svg (Pepita, 08/12) o botão ganha um alto-falante desenhado; sem isso fica o emoji (outros jogos)
-  const ALTO = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/>';
+  const ALTO = '<svg class="ico" viewBox="0.5 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/>';
   const SVG = on => ALTO + (on ? '<path d="M16 8.5a5 5 0 0 1 0 7l-1.3-1.3a3.2 3.2 0 0 0 0-4.4zM18.6 6a8.5 8.5 0 0 1 0 12l-1.3-1.3a6.7 6.7 0 0 0 0-9.4z"/>'
     : '<path d="m15.6 9.2 1.3-1.3 2.1 2.1 2.1-2.1 1.3 1.3-2.1 2.1 2.1 2.1-1.3 1.3-2.1-2.1-2.1 2.1-1.3-1.3 2.1-2.1z"/>') + "</svg>";
   const pinta = b => { if ("svg" in b.dataset) b.innerHTML = SVG(ligado); else b.textContent = ligado ? "🔊" : "🔇"; b.setAttribute("aria-label", ligado ? "Desligar o som" : "Ligar o som"); b.setAttribute("aria-pressed", String(!ligado)); };
