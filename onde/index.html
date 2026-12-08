@@ -114,6 +114,34 @@ form{display:flex;gap:10px;margin:14px 0 8px}
 .bf[hidden]{display:none}
 .escolha #chutar{flex:0 1 auto}
 @media(max-width:520px){.escolha #chutar{flex:1 1 100%}}
+/* campo de escrita (08/12): substitui o menu de estados */
+.escolha input{flex:1;min-width:0;font:700 17px var(--txt);color:var(--ink);background:transparent;border:0;padding:0 12px 0 2px;min-height:56px;outline:0}
+.escolha input::placeholder{color:var(--muted);font-weight:600}
+.escolha .sel:focus-within{box-shadow:var(--sh),0 0 0 3px var(--pri)}
+.corr{margin:8px 4px 0;font-size:15px;font-weight:600;color:var(--muted)}
+.corr .de{text-decoration:line-through}.corr b{color:var(--ink)}
+.corr.ruim{color:var(--erro)}
+.corr[hidden]{display:none}
+.treme{animation:treme .35s}
+@keyframes treme{20%{transform:translateX(-7px)}45%{transform:translateX(6px)}70%{transform:translateX(-4px)}90%{transform:translateX(2px)}}
+/* sugerir comida (08/12): botão no canto (PC) ou no rodapé (celular) + janela */
+.sug-canto{position:fixed;right:20px;bottom:20px;z-index:40;font:700 15px var(--txt);background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:999px;box-shadow:var(--btn-sh);padding:10px 16px;cursor:pointer;transition:transform .08s}
+.sug-canto:hover{transform:translateY(-2px)}
+@media(max-width:899px){.sug-canto{display:none}}
+.sug-link{background:none;border:0;padding:0;font:inherit;color:var(--pri);text-decoration:underline;cursor:pointer}
+dialog.sug{border:0;border-radius:var(--rad);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(43,29,20,.35);padding:22px;width:min(420px,calc(100vw - 32px))}
+dialog.sug::backdrop{background:rgba(43,29,20,.45)}
+dialog.sug h3{font:900 24px var(--disp);margin:0 0 6px}
+dialog.sug p.intro{margin:0 0 14px;color:var(--muted);font-weight:600}
+dialog.sug label{display:block;font-weight:700;font-size:14px;margin-top:10px}
+dialog.sug input{display:block;width:100%;box-sizing:border-box;margin-top:4px;font:600 17px var(--txt);color:var(--ink);background:#fff;border:2px solid var(--lin);border-radius:12px;padding:12px}
+dialog.sug input:focus{outline:0;border-color:var(--pri)}
+dialog.sug .pote{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+dialog.sug .bts{display:flex;gap:10px;margin-top:16px}
+dialog.sug .bts .btn{flex:1;min-height:48px;font-size:16px}
+dialog.sug .msg{min-height:1.3em;margin:12px 0 0;font-weight:700}
+dialog.sug .msg.ruim{color:var(--erro)}
+dialog.sug .nota{font-size:12px;color:var(--muted);margin:10px 0 0}
 .escolha select{flex:1;min-width:0;font:700 17px var(--txt);color:var(--ink);background:var(--card);border:0;border-radius:14px;box-shadow:var(--sh);padding:0 12px;min-height:56px}
 .legenda{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:600;margin-top:10px}
 .legenda span{background:var(--card);padding:6px 10px;border-radius:999px}
@@ -229,6 +257,17 @@ textarea{width:100%;font:14px var(--mono);margin-top:8px;display:none;border:1px
   </div>
 </header>
 <main id="app"></main>
+<button class="sug-canto" id="sugCanto" type="button">🍲 Sugerir uma comida</button>
+<dialog class="sug" id="sug" aria-labelledby="sugT">
+  <h3 id="sugT">Sugerir uma comida</h3>
+  <p class="intro">Conhece um prato típico que deveria estar no jogo? Manda pra gente!</p>
+  <label>Qual comida?<input id="sugNome" maxlength="80" autocomplete="off" placeholder="Ex.: Arroz de cuxá"></label>
+  <label>De onde é? <span style="font-weight:600;color:var(--muted)">(se souber)</span><input id="sugOrigem" maxlength="60" autocomplete="off" placeholder="Ex.: Maranhão"></label>
+  <input class="pote" id="sugSite" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <p class="msg" id="sugMsg" aria-live="polite"></p>
+  <div class="bts"><button class="btn alt" type="button" id="sugFechar">Fechar</button><button class="btn" type="button" id="sugEnviar">Enviar</button></div>
+  <p class="nota">Enviado anonimamente. Não coloque dados pessoais.</p>
+</dialog>
 <template id="tplMapa">
 <!-- MAPA:INICIO (gerado por 04 - Sistema/mapa/gerar_mapa.py, não editar à mão) -->
 <svg id="mapa" viewBox="-6 -6 1012 1043" role="group" aria-label="Mapa do Brasil">
@@ -368,6 +407,82 @@ const fotoReserva=()=>app.querySelectorAll("img.ph").forEach(im=>{const sw=()=>{
 // estados que valem 3 pontos para um prato
 const certos=ac=>SIGLAS.filter(s=>ac.includes(s)||ac.includes(UF[s].reg));
 const pontos=(uf,ac)=>certos(ac).includes(uf)?3:certos(ac).some(s=>UF[s].reg===UF[uf].reg)?1:0;
+
+// ---------- corretor de estados (08/12), no estilo da Pepita ----------
+// sem acento, minúsculo, só letras; tira "estado do/da/de" do começo
+const normUF=t=>String(t).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z ]/g," ").replace(/\s+/g," ").trim().replace(/^estado (do |da |de )?/,"");
+// distância de digitação (letra trocada, faltando, sobrando ou duas invertidas = 1)
+const dist=(a,b)=>{const m=[...Array(a.length+1)].map((_,x)=>[x,...Array(b.length).fill(0)]);for(let y=0;y<=b.length;y++)m[0][y]=y;
+  for(let x=1;x<=a.length;x++)for(let y=1;y<=b.length;y++){const c=a[x-1]===b[y-1]?0:1;
+    m[x][y]=Math.min(m[x-1][y]+1,m[x][y-1]+1,m[x-1][y-1]+c);
+    if(x>1&&y>1&&a[x-1]===b[y-2]&&a[x-2]===b[y-1])m[x][y]=Math.min(m[x][y],m[x-2][y-2]+1)}return m[a.length][b.length]};
+// apelidos aceitos além do nome e da sigla
+const APELIDOS={MG:["minas"],RJ:["rio"],SP:["sampa"],DF:["brasilia"],RS:["rio grande do sul"],MS:["mato grosso do sul"]};
+const CHAVES=SIGLAS.flatMap(u=>[[normUF(UF[u].nome),u],...(APELIDOS[u]||[]).map(a=>[a,u])]);
+// devolve {uf, corrigido} | {opcoes:[...]} | null
+function achaUF(texto){
+  const t=normUF(texto);if(!t)return null;
+  const sig=t.replace(/ /g,"").toUpperCase();if(sig.length===2&&UF[sig])return{uf:sig,corrigido:false};
+  for(const[k,u]of CHAVES)if(k===t)return{uf:u,corrigido:false};
+  if(t.length<3)return null;
+  // começo do nome ("parai" -> Paraíba, "rio grande" -> Norte ou Sul?)
+  if(t.length>=4){const pre=new Set(CHAVES.filter(([k])=>k.startsWith(t)).map(([,u])=>u));
+    if(pre.size===1)return{uf:[...pre][0],corrigido:true};if(pre.size>1)return{opcoes:[...pre]}}
+  const lim=k=>k.length<=5?1:k.length<=9?2:3;
+  let melhor=99,achados=new Set();
+  for(const[k,u]of CHAVES){const d=dist(t,k);if(d>lim(k))continue;
+    if(d<melhor){melhor=d;achados=new Set([u])}else if(d===melhor)achados.add(u)}
+  if(achados.size===1)return{uf:[...achados][0],corrigido:true};
+  if(achados.size>1)return{opcoes:[...achados]};
+  return null;
+}
+
+// ---------- sugerir comida (08/12): mesma planilha da Pepita (Apps Script), Tipo = "De Onde É?: sugestão de comida" ----------
+const SUG_URL="https://script.google.com/macros/s/AKfycbxZWEa19qAY0OAY2O31fN2Lb9b-ff_urnE2cmnpEqGX-RptNQrfNyDfR7OYRfdBkOjC3A/exec";
+const SUG_LIMITE=5; // envios por navegador por dia
+// procura a comida no banco: igual, quase igual (erro de digitação) ou uma contida na outra ("moqueca" -> Moqueca capixaba)
+function achaPrato(texto){
+  const t=normUF(texto);if(t.length<3)return null;
+  let melhor=null,md=99;
+  for(const p of PRATOS){const nomes=[normUF(limpo(p[1])),normUF(p[1].replace(/\[.*?\]/g,""))];
+    for(const n of nomes){if(!n)continue;
+      if(n===t)return p;
+      const d=dist(t,n),lim=n.length<=5?1:n.length<=9?2:3;
+      if(d<=lim&&d<md){md=d;melhor=p}
+      if(!melhor&&t.length>=5&&(` ${n} `.includes(` ${t} `)||` ${t} `.includes(` ${n} `)))melhor=p}}
+  return melhor;
+}
+{
+  const dlg=document.getElementById("sug"),$s=id=>document.getElementById(id),msg=$s("sugMsg");
+  let avisado="";
+  const abrir=()=>{msg.textContent="";msg.className="msg";avisado="";if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");$s("sugNome").focus()};
+  const fechar=()=>{if(dlg.close)dlg.close();else dlg.removeAttribute("open")};
+  $s("sugCanto").addEventListener("click",abrir);
+  document.addEventListener("click",e=>{if(e.target.closest("[data-sug]"))abrir()});
+  $s("sugFechar").addEventListener("click",fechar);
+  dlg.addEventListener("click",e=>{if(e.target===dlg)fechar()}); // toque fora fecha
+  $s("sugNome").addEventListener("input",()=>{avisado="";msg.textContent=""});
+  const conta=soma=>{const hoje=new Date().toISOString().slice(0,10);let c=store.get("deonde-sug")||{};
+    if(c.dia!==hoje)c={dia:hoje,n:0};if(soma){c.n++;store.set("deonde-sug",c)}return c.n};
+  async function enviar(){
+    const nome=$s("sugNome").value.trim(),origem=$s("sugOrigem").value.trim();
+    msg.className="msg";
+    if(!nome){msg.textContent="Escreva o nome da comida.";msg.className="msg ruim";return}
+    // já está no jogo? avisa (sem dizer de onde é); um segundo Enviar manda mesmo assim
+    const p=achaPrato(nome);
+    if(p&&avisado!==nome){avisado=nome;Som.quase();
+      msg.innerHTML=`Essa já está no jogo: <b>${esc(limpo(p[1]).replace(/\[.*?\]/g,""))}</b> 😉<br><span style="font-weight:600">Se for outra comida, toque em Enviar de novo.</span>`;return}
+    if(conta()>=SUG_LIMITE){msg.textContent="Já anotei bastante coisa sua hoje. Volte amanhã!";return}
+    const dados={dia:mode==="daily"?S.n:"treino",tipo:"De Onde É?: sugestão de comida",pergunta:origem,texto:nome,pontos:"",site:$s("sugSite").value};
+    conta(true);Som.toque();
+    msg.textContent="Anotado, valeu! Se for típica mesmo, pode aparecer num desafio futuro. 🍲";
+    $s("sugNome").value="";$s("sugOrigem").value="";avisado="";
+    try{const r=await fetch(SUG_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(dados)});if(!r.ok)throw 0}
+    catch(e){$s("sugNome").value=nome;$s("sugOrigem").value=origem;msg.textContent="Ops, não deu para enviar. Tente de novo daqui a pouco.";msg.className="msg ruim"}
+  }
+  $s("sugEnviar").addEventListener("click",enviar);
+  [$s("sugNome"),$s("sugOrigem")].forEach(el=>el.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();enviar()}}));
+}
 const resposta=ac=>ac.map(a=>REGIOES[a]?`${REGIOES[a]} (qualquer estado)`:UF[a].nome).join(" ou ");
 
 const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -430,7 +545,7 @@ function confetti(){
     box.appendChild(p)}
   document.body.appendChild(box);setTimeout(()=>box.remove(),3000);
 }
-const outros=`<p class="outros">Jogue também: <a href="../preco/">🛒 Adivinhe o Preço</a><br><a class="casa" href="../">🧠 Mais jogos no Sabe Muito</a></p>`;
+const outros=`<p class="outros"><button class="sug-link" type="button" data-sug>🍲 Sugerir uma comida para o jogo</button><br><br>Jogue também: <a href="../preco/">🛒 Adivinhe o Preço</a><br><a class="casa" href="../">🧠 Mais jogos no Sabe Muito</a></p>`;
 
 function renderSplash(){
   app.innerHTML=`
@@ -449,7 +564,7 @@ function renderSplash(){
     </div>
     <span class="dia">${titulo()}</span>
     <h2>Você sabe de onde é essa comida?</h2>
-    <ul class="rules"><li><b>5</b> pratos típicos do Brasil</li><li><b>1</b> toque no mapa para cada um: de que estado ele é?</li><li>Estado certo: <b>3 pontos</b>. Só a região certa: <b>1 ponto</b>.</li></ul>
+    <ul class="rules"><li><b>5</b> pratos típicos do Brasil</li><li>Digite o estado ou toque no mapa: de onde ele é?</li><li>Estado certo: <b>3 pontos</b>. Só a região certa: <b>1 ponto</b>.</li></ul>
     <button class="btn big" id="play">${S.done?"Ver minha comanda":S.started?"Voltar ao jogo":"Jogar"}</button>
   </section>
   ${outros}`;
@@ -486,21 +601,35 @@ function render(){
     ${p?`<div class="legenda"><span><i style="background:var(--ok)"></i>resposta</span>${p.pts===3?"":`<span><i style="background:var(--${p.pts?"perto":"erro"})"></i>seu chute: ${esc(UF[p.uf].nome)}</span>`}</div>`:""}
   </section>
   ${p?"":`<div class="escolha"><div class="sel"><img class="bf" id="bf" alt=""${sel?` src="img/bandeiras/${sel}.png"`:" hidden"}>
-    <select id="lista" aria-label="Ou escolha o estado na lista"><option value="">${sel?"":"Toque no mapa ou escolha aqui"}</option>${SIGLAS.map(s=>`<option value="${s}"${s===sel?" selected":""}>${esc(UF[s].nome)}</option>`).join("")}</select></div>
-    <button class="btn" id="chutar"${sel?"":" disabled"}>Chutar</button></div>`}
+    <input id="campo" type="text" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="words" enterkeyhint="done" aria-label="Digite o estado" placeholder="Digite o estado ou toque no mapa" value="${sel?esc(UF[sel].nome):""}"></div>
+    <button class="btn" id="chutar"${sel?"":" disabled"}>Chutar</button></div>
+    <p class="corr" id="corr" aria-live="polite" hidden></p>`}
   ${outros}`;
   fotoReserva();pintar(i);
   if(fx===3){confetti();Som.acerto()}else if(fx!==null){dano(fx===0);fx?Som.quase():Som.erro()}
   fx=null;
   if(!p){
     const bf=document.getElementById("bf"),bandeira=u=>{if(u){bf.src=`img/bandeiras/${u}.png`;bf.alt=`Bandeira de ${UF[u].nome}`;bf.hidden=false}else bf.hidden=true};
-    const escolher=u=>{sel=u;pintar(i);Som.toque();bandeira(u);document.getElementById("lista").value=u;document.getElementById("chutar").disabled=false};
+    const campo=document.getElementById("campo"),corr=document.getElementById("corr"),btC=document.getElementById("chutar");
+    const aviso=(html,ruim)=>{corr.innerHTML=html;corr.className="corr"+(ruim?" ruim":"");corr.hidden=!html};
+    const escolher=u=>{sel=u;pintar(i);Som.toque();bandeira(u);campo.value=UF[u].nome;btC.disabled=false};
+    const chutar=()=>{if(!sel)return;const pts=pontos(sel,ac);S.picks[i]={uf:sel,pts};fx=pts;sel=null;save();render()};
+    const celular=!matchMedia("(hover:hover)").matches;
+    // Enter / Chutar: 1º confirma o estado escrito (corrige se precisar), 2º chuta
+    const confirmar=()=>{const t=campo.value;
+      if(sel&&normUF(t)===normUF(UF[sel].nome))return chutar();
+      if(!normUF(t)){aviso("Digite o nome de um estado ou toque no mapa.",true);return}
+      const r=achaUF(t);
+      if(r&&r.uf){escolher(r.uf);aviso(r.corrigido?`<span class="de">“${esc(t.trim())}”</span> → <b>“${esc(UF[r.uf].nome)}”</b>`:"");if(celular)campo.blur();return}
+      aviso(r&&r.opcoes?`Qual deles? ${r.opcoes.map(u=>`<b>${esc(UF[u].nome)}</b>`).join(" ou ")}`:`Não achei esse estado. Confere o nome?`,true);
+      Som.quase();const c=campo.parentNode;c.classList.remove("treme");void c.offsetWidth;c.classList.add("treme")};
+    campo.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();confirmar()}});
+    campo.addEventListener("input",()=>aviso(""));
+    if(!celular&&!sel)campo.focus({preventScroll:true});
     const mapa=app.querySelector("#mapa");
-    mapa.addEventListener("click",e=>{const t=e.target.closest(".uf");if(t)escolher(t.dataset.uf)});
+    mapa.addEventListener("click",e=>{const t=e.target.closest(".uf");if(t){escolher(t.dataset.uf);aviso("")}});
     if(matchMedia("(hover:hover)").matches){mapa.addEventListener("mouseover",e=>{const t=e.target.closest(".uf");if(t)bandeira(t.dataset.uf)});mapa.addEventListener("mouseleave",()=>bandeira(sel))}
-    document.getElementById("lista").addEventListener("change",e=>{if(e.target.value)escolher(e.target.value)});
-    document.getElementById("chutar").addEventListener("click",()=>{if(!sel)return;
-      const pts=pontos(sel,ac);S.picks[i]={uf:sel,pts};fx=pts;sel=null;save();render()});
+    btC.addEventListener("click",()=>{if(sel&&normUF(campo.value)!==normUF(UF[sel].nome))return confirmar();chutar()});
   }
   const nx=document.getElementById("next");
   if(nx){nx.focus({preventScroll:true});nx.addEventListener("click",()=>{if(S.cur<4)S.cur++;else{S.done=true;somFim=true}save();render();scrollTo({top:0,behavior:"smooth"})})}
