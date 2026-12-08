@@ -53,6 +53,11 @@ button { font: inherit; cursor: pointer; }
 /* dia e noite (08/12, ceu.js): céu e chão desenhados em canvas; a pintura antiga e as nuvens em <img> ficam só de reserva */
 .superficie .ceu, .superficie .chao { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .quadro.com-ceu > img { visibility: hidden; }
+/* noite v2: --noite (0 dia, 1 noite) vem do ceu.js; a máquina só escurece perto da superfície (--sup, do jogo.js) */
+.escurece .tatu-fora, .escurece .portico-svg { filter: brightness(calc(1 - .5 * var(--noite, 0))) saturate(calc(1 - .35 * var(--noite, 0))); }
+.escurece .maquina { filter: brightness(calc(1 - .5 * var(--noite, 0) * var(--sup, 1))) saturate(calc(1 - .35 * var(--noite, 0) * var(--sup, 1))); }
+.noite-solo { position: absolute; left: 0; right: 0; height: 1600px; pointer-events: none; opacity: var(--noite, 0); mix-blend-mode: multiply;
+  background: linear-gradient(to bottom, #3c3f78, #4a4a80 30%, rgba(90,85,130,.5) 65%, transparent); }
 @keyframes deriva { from { transform: translateX(-2vw); } to { transform: translateX(2vw); } }
 @media (prefers-reduced-motion: reduce) { .nuvem { animation: none; } }
 .vento { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }   /* ambiente.js: areia, planta, fogueira */
@@ -73,7 +78,7 @@ button { font: inherit; cursor: pointer; }
 
 /* ---------- mascote (imagens em img/mascote) ---------- */
 .maquina { position: absolute; left: var(--xm); top: var(--maqy, 40vh); width: var(--maq); height: var(--maq); margin: calc(var(--maq) / -2) 0 0 calc(var(--maq) / -2); z-index: 2;
-  transition-property: top; transition-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  transition-property: top, filter; transition-timing-function: cubic-bezier(.45, 0, .2, 1); }
 /* proporção da arte: cabine 408x360 + broca, 594 de altura no total; ocupa 98% da altura (a ponta fica onde o código espera) */
 .maq-s { position: absolute; inset: 0; transform-origin: 50% 98%; }
 .maq-g { position: absolute; top: 0; left: 16.35%; width: 67.3%; height: 98%; animation: flutua 3s ease-in-out infinite; transform-origin: 50% 90%;

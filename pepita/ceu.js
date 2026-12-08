@@ -84,7 +84,7 @@ const Ceu = (() => {
     img.after(chao);
     const cx = ceu.getContext("2d"), gx = chao.getContext("2d");
     const parado = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let W = 1, H = 1, terra = null, nuvens = [], ultima = -1, ultimoTopo = "";
+    let W = 1, H = 1, terra = null, nuvens = [], ultima = -1, ultimoTopo = "", ultimaNoite = "";
     const estrelas = Array.from({ length: 260 }, () => ({ x: Math.random(), y: Math.pow(Math.random(), 1.4) * .66,
       r: Math.random() < .08 ? 1.6 : Math.random() * .9 + .35, f: Math.random() * 6.28, v: .6 + Math.random() * 2 }));
 
@@ -134,8 +134,12 @@ const Ceu = (() => {
       cx.clearRect(0, 0, W, H);
       cx.fillStyle = g; cx.fillRect(0, 0, W, H * .9);   // só até onde o chão já cobre: embaixo aparece a terra do subsolo
       // texto escuro da tela inicial vira claro quando escurece
-      const noite = e.dia < .45;
-      if (noite !== document.documentElement.classList.contains("noite")) document.documentElement.classList.toggle("noite", noite);
+      const raiz = document.documentElement, noite = e.dia < .45, escurece = e.dia < .98;
+      if (noite !== raiz.classList.contains("noite")) raiz.classList.toggle("noite", noite);
+      // tatu, máquina, pórtico e o começo do subsolo escurecem junto (CSS usa --noite; v2, 08/12: antes ficavam "acesos")
+      if (escurece !== raiz.classList.contains("escurece")) raiz.classList.toggle("escurece", escurece);
+      const n = (1 - e.dia).toFixed(3);
+      if (n !== ultimaNoite) { raiz.style.setProperty("--noite", n); ultimaNoite = n; }
       // céu acima da imagem (telas altas, câmera): mesma cor do topo
       if (e.ceu[0] !== ultimoTopo && mundo) { mundo.style.setProperty("--ceu-topo", e.ceu[0]); ultimoTopo = e.ceu[0]; }
       if (e.estrelas > .01) {

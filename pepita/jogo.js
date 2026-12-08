@@ -178,6 +178,7 @@
     }).join("");
     html += DETALHES.map(([n, py, x, w, giro, lado]) =>
       `<span class="detalhe" style="top:${CEU + py}px;left:${x}%;width:${w}px;transform:translate(-50%,-50%) rotate(${giro}deg) scaleX(${lado})"><img src="img/fundo/detalhes/${n}.webp" alt="" loading="lazy"></span>`).join("");
+    html += `<div class="noite-solo" style="top:${CEU}px"></div>`;   // à noite, o começo do subsolo escurece junto com a superfície (ceu.js)
     html += `<div class="superficie" style="top:${CEU}px"><div class="quadro"><img src="img/fundo/superficie.webp" alt="">${nuvens}</div></div>`;
     html += FRASES.map(([m, t]) => `<span class="marca" style="top:${y(m)}px">${t}</span>`).join("");
     $("camadas").innerHTML = html;
@@ -238,6 +239,7 @@
     farol.style.top = CEU + d * K - meiaMaq() * 0.96 + "px";
     farol.style.opacity = Math.min(1, escuroEm(d) / .45);                   // de dia não tem farol; acende conforme escurece
     maquina.style.setProperty("--maqy", maqY + "px");
+    maquina.style.setProperty("--sup", Math.max(0, 1 - Math.max(0, d) / 500).toFixed(3));   // noite: só escurece perto da superfície; embaixo manda o farol
     tunel.style.height = Math.max(0, d * K) + "px";   // vai até a ponta da broca (o fim do buraco tem o formato dela)
   }
   const maqInicio = () => H * 0.78 - meiaMaq() * 0.96;
