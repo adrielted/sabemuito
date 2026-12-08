@@ -205,6 +205,22 @@ main { position: fixed; left: 0; right: 0; top: 64px; z-index: 4; display: flex;
 .total { margin: 6px 0 0; font: 400 13px var(--mono); letter-spacing: .1em; color: var(--apagado); text-transform: uppercase; }
 .total span { display: block; font: 400 64px/1 var(--serif); color: var(--ouro); text-shadow: 0 0 24px rgba(242,194,48,.5); letter-spacing: 0; }
 .fundo { color: var(--turquesa); font: 400 14px var(--mono); margin: 8px 0 14px; }
+/* gráfico da descida e números (08/12) */
+.descida { margin: 14px 0 0; text-align: left; }
+.descida small { display: block; margin-bottom: 6px; font: 700 11px var(--mono); letter-spacing: .16em; color: var(--apagado); text-transform: uppercase; }
+.descida svg { display: block; width: 100%; height: auto; overflow: visible; }
+.descida text { font-family: var(--mono); paint-order: stroke; stroke: #140e0b; stroke-width: 3px; stroke-linejoin: round; }
+.descida .cam { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; fill: #f3e9dc; opacity: .55; }
+.descida .num { font-size: 10px; fill: var(--apagado); }
+.descida .nm { font-size: 11px; font-weight: 700; }
+.descida .tot { font-size: 16px; font-weight: 700; fill: var(--turquesa); }
+.nums { display: grid; grid-template-columns: repeat(3, 1fr); margin: 12px 0 16px; border-top: 1px solid rgba(243,233,220,.14); text-align: left; }
+.nums div { min-width: 0; padding: 12px 14px 4px; border-left: 1px solid rgba(243,233,220,.14); }
+.nums div:first-child { border-left: 0; padding-left: 0; }
+.nums b { display: block; font: 700 26px/1.15 var(--mono); }
+.nums b small { font-size: 14px; color: var(--apagado); font-weight: 500; }
+.nums b.nome { font: 400 22px/1.35 var(--serif); letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nums span { font-size: 12px; color: var(--apagado); }
 .placar { list-style: none; padding: 0; margin: 0 0 16px; text-align: left; }
 .placar li { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-bottom: 1px solid rgba(243,233,220,.08); }
 .placar svg { width: 26px; height: 26px; flex: none; }
@@ -299,6 +315,7 @@ main { position: fixed; left: 0; right: 0; top: 64px; z-index: 4; display: flex;
   .linhas div { left: 3vw; right: calc(100vw - var(--col-l) + 2vw); }   /* só do lado da máquina, sem cruzar o resultado */
   .queda { left: calc((var(--col-l) + 100vw - var(--col-r)) / 2); }
   .tatu-fim { width: 138px; margin-top: -88px; }
+  .fim .cartao { max-width: 720px; padding: 22px 28px; }   /* cabe o gráfico da descida (08/12) */
 }
 
 /* pórtico de aço que segura a máquina na tela inicial (03/12) */

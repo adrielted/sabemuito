@@ -12,7 +12,7 @@
 <!-- um link por fonte: pedindo as duas juntas, a API do Fontshare devolve a Satoshi no lugar da Excon (bug deles, 03/12) -->
 <link href="https://api.fontshare.com/v2/css?f[]=tanker@400&display=swap" rel="stylesheet">
 <link href="https://api.fontshare.com/v2/css?f[]=excon@400,500,700,900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=amb4">
+<link rel="stylesheet" href="style.css?v=graf1">
 </head>
 <body class="no-inicio">
 
@@ -138,7 +138,9 @@
     <img class="tatu-fim" id="tatufim" src="img/mascote/tatu-festa.webp" alt="">
     <h2>Fim da escavação</h2>
     <p class="total"><span id="total">0</span> pontos</p>
-    <p class="fundo" id="fundo"></p>
+    <!-- gráfico da descida (08/12, versão B do esboço versoes/pepita-esbocos/grafico-1.html): desenhado pelo jogo.js -->
+    <div class="descida"><small>Sua descida</small><div id="descida"></div></div>
+    <div class="nums" id="nums"></div>
     <ul class="placar" id="placar"></ul>
     <button class="botao" id="compartilhar">COMPARTILHAR 📲</button>
     <p class="msg" id="msgfim"></p>
@@ -198,6 +200,6 @@ window.PEPITA_NDIAS = 7;
 <script src="rig.js?v=linhas1"></script>
 <script src="maquina.js?v=camera1"></script>
 <script src="ambiente.js?v=sub2"></script>
-<script src="jogo.js?v=sub1"></script>
+<script src="jogo.js?v=graf1"></script>
 </body>
 </html>

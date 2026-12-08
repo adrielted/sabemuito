@@ -624,7 +624,12 @@
     setFase("fim"); mostra(null); pintaProgresso();
     const max = Math.max(...jogadas.map(j => j.nivel));
     $("total").textContent = total();
-    $("fundo").textContent = `▼ ${fmt(mostrado(prof))}` + (max ? ` · mais fundo: ${NIVEIS[max].nome}` : " · não cavou nada hoje");
+    $("descida").innerHTML = graficoDescida();
+    const rara = max ? jogadas.find(j => j.nivel === max) : null;
+    $("nums").innerHTML = `<div><b>${fmt(mostrado(prof)).replace(" m", "<small> m</small>")}</b><span>Profundidade</span></div>`
+      + `<div><b>${jogadas.filter(j => j.nivel >= 5).length}</b><span>Ouros e pepitas</span></div>`
+      + `<div><b class="nome" style="color:${rara ? NIVEIS[max].cor : "var(--apagado)"}">${rara ? esc(rara.nome) : "—"}</b>`
+      + `<span>${rara ? "Mais rara · " + NIVEIS[max].nome : "Não cavou nada hoje"}</span></div>`;
     $("placar").innerHTML = jogadas.map((j, k) =>
       `<li>${gema(j.nivel)}<div><small>${cats[k].titulo}</small><span class="r c${j.nivel}">${j.nome || "—"}</span>`
       + (j.nivel ? "" : `<button class="achou" data-k="${k}">achou que valia?</button>`)
@@ -633,6 +638,42 @@
     $("tatufim").src = M + (total() >= 600 ? "tatu-festa.webp" : "tatu-ombros.webp");
     $("fim").hidden = false;
     Som.fim(total() >= 600);
+  }
+
+  // ---------- gráfico da descida (08/12) ----------
+  // O caminho da máquina em degraus: anda uma categoria, desce os metros que cavou. No fundo, as camadas do jogo.
+  // A escala acompanha a partida (mínimo 7.000 m) para uma partida fraca não virar um risquinho.
+  const CAMADAS = [[0, "AREIA", "#8a6a45"], [860, "TERRA", "#5c3f2a"], [1710, "LENÇOL FREÁTICO", "#2f4650"],
+    [5120, "ROCHA", "#3b3a40"], [10710, "LAVA", "#5a1e12"]];
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  function graficoDescida() {
+    const W = 700, H = 360, x0 = 20, x1 = W - 110, top = 30, base = H - 30, dx = (x1 - x0) / jogadas.length;
+    const soma = [0]; jogadas.forEach(j => soma.push(soma[soma.length - 1] + j.m));
+    const tot = soma[soma.length - 1], escala = Math.max(tot, 7000) * 1.08;
+    const Y = m => top + m / escala * (base - top);
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfico da descida: ${fmt(tot)}"><defs>`
+      + [4, 5, 6].map(n => `<radialGradient id="gd${n}"><stop offset="0" stop-color="${NIVEIS[n].cor}" stop-opacity=".55"/><stop offset="1" stop-color="${NIVEIS[n].cor}" stop-opacity="0"/></radialGradient>`).join("") + "</defs>";
+    CAMADAS.forEach(([m, nome, c], i) => {
+      if (m > escala) return;
+      const fim = i + 1 < CAMADAS.length ? Math.min(CAMADAS[i + 1][0], escala) : escala;
+      s += `<rect x="0" y="${Y(m)}" width="${W}" height="${Y(fim) - Y(m)}" fill="${c}" opacity=".45"/>`
+        + `<text x="${W - 8}" y="${Y(m) + 15}" text-anchor="end" class="cam">${nome}</text>`;
+    });
+    s += `<path d="M0 ${top} H${W}" stroke="#c9a77a" stroke-width="3"/>`;
+    let d = `M${x0} ${Y(0)}`;
+    jogadas.forEach((j, k) => { const xa = x0 + dx * (k + 1); d += ` H${xa - dx * .35} V${Y(soma[k + 1])} H${xa}`; });
+    s += `<path d="${d}" fill="none" stroke="#120c09" stroke-width="10" stroke-linejoin="round" opacity=".9"/>`
+      + `<path d="${d}" fill="none" stroke="#f3e9dc" stroke-width="2" stroke-linejoin="round" opacity=".7"/>`;
+    jogadas.forEach((j, k) => {
+      const x = x0 + dx * (k + 1) - dx * .35, y = Y(soma[k + 1]), n = j.nivel;
+      s += `<text x="${x - dx * .3}" y="${Y(soma[k]) - 8}" text-anchor="middle" class="num">${k + 1}</text>`;
+      s += n ? (n >= 4 ? `<circle cx="${x}" cy="${y}" r="23" fill="url(#gd${n})"/>` : "")
+          + `<image href="img/gemas/${n}.webp" x="${x - 13}" y="${y - 13}" width="26" height="26"/>`
+        : `<circle cx="${x}" cy="${y}" r="8" fill="none" stroke="#8a8178" stroke-width="2" stroke-dasharray="4 3"/>`;
+      s += `<text x="${x}" y="${y + 26}" text-anchor="middle" class="nm" fill="${n ? NIVEIS[n].cor : "#8a8178"}">${j.nome ? esc(j.nome) : "—"}</text>`;
+    });
+    s += `<text x="${x0 + dx * jogadas.length + 8}" y="${Y(tot) + 5}" class="tot">▼ ${fmt(tot)}</text>`;
+    return s + "</svg>";
   }
 
   function texto() {
