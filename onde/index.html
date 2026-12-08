@@ -38,7 +38,7 @@ body{margin:0;color:var(--ink);font:16px/1.5 var(--txt);overflow-x:clip;position
 body::before,body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;mix-blend-mode:multiply}
 body::before{background:repeating-radial-gradient(circle at 15% 20%,transparent 0 26px,var(--lin) 26px 27px)}
 body::after{background:repeating-radial-gradient(circle at 85% 75%,transparent 0 30px,var(--lin) 30px 31px)}
-header{background:var(--ac);box-shadow:0 3px 0 rgba(43,29,20,.18);padding:12px max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap}
+header{background:var(--ac);box-shadow:0 3px 0 rgba(43,29,20,.18);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:8px}
 .brand .m img{height:46px;width:auto;display:block}
 header h1{margin:0;font:900 clamp(24px,6vw,32px)/1 var(--disp);font-variation-settings:"SOFT" 100;letter-spacing:-.01em}
@@ -204,11 +204,19 @@ textarea{width:100%;font:14px var(--mono);margin-top:8px;display:none;border:1px
  .buddy .m img{height:84px}.buddy.big .m img{height:140px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:520px){.tools{width:100%}.mode{flex:1}.mode button{flex:1;padding:8px 6px}}
+/* botão de voltar para a página inicial do Sabe Muito (08/12), com a logo em miniatura */
+.sm-volta{flex:none;display:inline-flex;align-items:center;gap:5px;padding:5px 10px 7px 5px;border-radius:999px;background:#1F6BFF;border:2.5px solid #0B1F4D;box-shadow:0 3px 0 #0B1F4D;text-decoration:none;color:#fff;font:900 15px/1 Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;transition:transform .12s,box-shadow .12s}
+.sm-volta svg{width:17px;height:17px;fill:currentColor;margin-top:2px}
+.sm-volta b{font-weight:900;text-shadow:0 2px 0 #0B2E8A}
+.sm-volta i{font-style:normal;background:#FFD43B;color:#0B1F4D;padding:1px 6px 3px;border-radius:7px;border:2px solid #0B1F4D;rotate:-3deg}
+.sm-volta:hover{transform:translateY(-2px);box-shadow:0 5px 0 #0B1F4D}
+.sm-volta:active{transform:translateY(2px);box-shadow:0 1px 0 #0B1F4D}
+.sm-volta:focus-visible{outline:3px solid #0B1F4D;outline-offset:3px}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand"><h1>De <span>Onde</span> É?</h1><span class="bandeira" aria-hidden="true"><i style="--k:0;background-position-x:0.00%"></i><i style="--k:1;background-position-x:9.09%"></i><i style="--k:2;background-position-x:18.18%"></i><i style="--k:3;background-position-x:27.27%"></i><i style="--k:4;background-position-x:36.36%"></i><i style="--k:5;background-position-x:45.45%"></i><i style="--k:6;background-position-x:54.55%"></i><i style="--k:7;background-position-x:63.64%"></i><i style="--k:8;background-position-x:72.73%"></i><i style="--k:9;background-position-x:81.82%"></i><i style="--k:10;background-position-x:90.91%"></i><i style="--k:11;background-position-x:100.00%"></i></span></div>
+  <div class="brand"><a class="sm-volta" href="../" aria-label="Voltar para o Sabe Muito"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7 1.8-1.8L11.1 12l5.2-5.2z"/></svg><b>Sabe</b><i>Muito?</i></a><h1>De <span>Onde</span> É?</h1><span class="bandeira" aria-hidden="true"><i style="--k:0;background-position-x:0.00%"></i><i style="--k:1;background-position-x:9.09%"></i><i style="--k:2;background-position-x:18.18%"></i><i style="--k:3;background-position-x:27.27%"></i><i style="--k:4;background-position-x:36.36%"></i><i style="--k:5;background-position-x:45.45%"></i><i style="--k:6;background-position-x:54.55%"></i><i style="--k:7;background-position-x:63.64%"></i><i style="--k:8;background-position-x:72.73%"></i><i style="--k:9;background-position-x:81.82%"></i><i style="--k:10;background-position-x:90.91%"></i><i style="--k:11;background-position-x:100.00%"></i></span></div>
   <div class="tools">
     <div class="mode" role="group" aria-label="Modo de jogo">
       <button id="mDaily" aria-pressed="true">Desafio do dia</button>
