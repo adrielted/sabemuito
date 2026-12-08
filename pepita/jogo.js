@@ -163,7 +163,7 @@
 
     // céu acima da imagem (telas estreitas); embaixo, cor de reserva enquanto as peças carregam
     mundo.style.height = y(FUNDO) + "px";
-    mundo.style.background = `linear-gradient(to bottom, #86c4e6 ${CEU}px, #b8503a ${CEU}px, #4a3a36 ${y(3500)}px, #16222c ${y(7000)}px, #1a1110 ${y(13000)}px)`;
+    mundo.style.background = `linear-gradient(to bottom, var(--ceu-topo, #86c4e6) ${CEU}px, #b8503a ${CEU}px, #4a3a36 ${y(3500)}px, #16222c ${y(7000)}px, #1a1110 ${y(13000)}px)`;
 
     // superfície: imagem do ChatGPT (03/12); a linha do chão da imagem fica em CEU
     // nuvens: recortadas da imagem por 04 - Sistema/imagens/nuvens.py e reposicionadas onde a tela do PC mostra
@@ -181,6 +181,7 @@
     html += `<div class="superficie" style="top:${CEU}px"><div class="quadro"><img src="img/fundo/superficie.webp" alt="">${nuvens}</div></div>`;
     html += FRASES.map(([m, t]) => `<span class="marca" style="top:${y(m)}px">${t}</span>`).join("");
     $("camadas").innerHTML = html;
+    if (typeof Ceu !== "undefined") Ceu.montar(document.querySelector(".superficie .quadro"), mundo);   // dia e noite pelo relógio do jogador (08/12)
     if (typeof Ambiente !== "undefined") ambiente = Ambiente.superficie(document.querySelector(".superficie .quadro"));   // areia, planta rolando, fogueira (08/12)
     if (typeof Ambiente !== "undefined" && Ambiente.subsolo)   // partículas por camada no subsolo (08/12)
       Ambiente.subsolo({ cena: document.querySelector(".cena"), mundo, maquina, ceu: CEU, escuroEm });

@@ -85,6 +85,15 @@ const Ambiente = (() => {
     }
     // ----- fogueira -----
     let faiscas = [], proxFaisca = 0;
+    // ----- vaga-lumes (08/12, dia e noite): espalhados pela tela toda, vagando e piscando (o Adriel pediu longe da fogueira) -----
+    const luzVaga = (() => {
+      const S = 64, c = document.createElement("canvas"); c.width = c.height = S;
+      const g = c.getContext("2d"), rg = g.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
+      rg.addColorStop(0, "rgba(235,255,170,1)"); rg.addColorStop(.18, "rgba(215,255,120,.75)"); rg.addColorStop(1, "rgba(190,255,90,0)");
+      g.fillStyle = rg; g.fillRect(0, 0, S, S); return c;
+    })();
+    const vagas = Array.from({ length: 26 }, () => ({ x: Math.random(), y: aleat(0.3, 0.92), ang: aleat(0, 6.28),
+      v: aleat(0.012, 0.03), pisca: aleat(0.5, 1.1), fase: aleat(0, 6.28), s: aleat(0.7, 1.3) }));
     // ----- planta -----
     const sprite = desenharPlanta();
     let planta = null, timer = null;
@@ -129,6 +138,8 @@ const Ambiente = (() => {
       if (!visivel || document.hidden) { rodando = false; return; }
       const dt = Math.min((agora - antes) / 1000, 0.05);
       antes = agora; t += dt;
+      const ceu = typeof Ceu !== "undefined" ? Ceu.estado() : null;   // dia e noite (ceu.js)
+      const dia = ceu ? ceu.dia : 1, fogo = ceu ? ceu.fogo : 0;
       // vento: calmo com rajadas lentas de vez em quando
       const rajada = 1 + 1.4 * Math.max(0, Math.sin(t * 0.37) * Math.sin(t * 0.11 + 1));
       cx.clearRect(0, 0, W, H);
@@ -140,7 +151,7 @@ const Ambiente = (() => {
         g.x += g.v * rajada * dt;
         if (g.x > 1.03) Object.assign(g, grao(false));
         const y = (g.y + Math.sin(t * 3 + g.fase) * 0.003 * rajada) * H;
-        cx.fillStyle = `rgba(${g.cor},${g.a})`;
+        cx.fillStyle = `rgba(${g.cor},${g.a * (0.3 + 0.7 * dia)})`;
         cx.beginPath(); cx.arc(g.x * W, y, g.r, 0, 6.28); cx.fill();
       }
 
@@ -156,7 +167,7 @@ const Ambiente = (() => {
       cx.lineCap = "round";
       for (const f of fiapos) {
         f.x += f.v * rajada * dt;
-        const a = Math.sin(Math.PI * f.vida / f.dura) * 0.25;
+        const a = Math.sin(Math.PI * f.vida / f.dura) * 0.25 * (0.3 + 0.7 * dia);
         const x0 = f.x * W, y0 = f.y * H, x1 = (f.x + f.l) * W;
         const grad = cx.createLinearGradient(x0, 0, x1, 0);
         grad.addColorStop(0, "rgba(196,132,72,0)");
@@ -173,7 +184,7 @@ const Ambiente = (() => {
       // aves: silhueta roxa-escura de longe (cor das montanhas), batendo asa e planando
       cx.strokeStyle = "rgba(78,52,82,.6)";
       cx.lineWidth = 1.6;
-      if (!aves.length && (proxBando -= dt) <= 0) { novoBando(); proxBando = aleat(12, 25); }
+      if (!aves.length && (proxBando -= dt) <= 0) { if (dia > 0.6) novoBando(); proxBando = aleat(12, 25); }   // à noite, sem aves
       for (const a of aves) {
         a.x += a.v * dt;
         const c = (t * 0.5 + a.fase) % 3;   // bate asa ~2 s, plana ~1 s
@@ -182,17 +193,20 @@ const Ambiente = (() => {
       }
       aves = aves.filter(a => a.x < 1.06);
 
+      if (dia < 0.98) cx.filter = `brightness(${0.4 + 0.6 * dia})`;   // a planta escurece com a cena
       desenharPlanta_(dt, rajada);
+      cx.filter = "none";
       cx.restore();
 
       // fogueira: brilho que tremula + faíscas subindo
       const fx = FOGO[0] * W, fy = FOGO[1] * H;
-      const brilho = 0.18 + 0.08 * Math.sin(t * 9) * Math.sin(t * 5.3 + 2);
-      const luz = cx.createRadialGradient(fx, fy, 0, fx, fy, W * 0.03);
+      const brilho = (0.18 + 0.08 * Math.sin(t * 9) * Math.sin(t * 5.3 + 2)) * (1 + 1.3 * fogo);   // à noite a fogueira brilha mais
+      const raio = W * (0.03 + 0.025 * fogo);
+      const luz = cx.createRadialGradient(fx, fy, 0, fx, fy, raio);
       luz.addColorStop(0, `rgba(255,170,70,${brilho})`);
       luz.addColorStop(1, "rgba(255,170,70,0)");
       cx.fillStyle = luz;
-      cx.fillRect(fx - W * 0.03, fy - W * 0.03, W * 0.06, W * 0.06);
+      cx.fillRect(fx - raio, fy - raio, raio * 2, raio * 2);
       proxFaisca -= dt;
       if (proxFaisca <= 0) {
         proxFaisca = aleat(0.08, 0.35);
@@ -207,6 +221,27 @@ const Ambiente = (() => {
         cx.beginPath(); cx.arc(f.x * W, f.y * H, 2.6, 0, 6.28); cx.fill();
         cx.fillStyle = `rgba(255,225,140,${a})`;
         cx.beginPath(); cx.arc(f.x * W, f.y * H, 1.1, 0, 6.28); cx.fill();
+      }
+
+      // vaga-lumes: vagam pela tela toda, mudando de rumo devagar, e piscam
+      const vaga = ceu ? ceu.vaga : 0;
+      if (vaga > 0.01) {
+        cx.globalCompositeOperation = "lighter";
+        const tam = W * 0.014;
+        for (const v of vagas) {
+          v.ang += (Math.random() - 0.5) * dt * 3;
+          v.x += Math.cos(v.ang) * v.v * dt;
+          v.y += Math.sin(v.ang) * v.v * dt * 0.7;
+          if (v.y < 0.3 || v.y > 0.93) v.ang = -v.ang;   // fica entre o céu visível e o chão
+          if (v.x < -0.02) v.x = 1.02; else if (v.x > 1.02) v.x = -0.02;
+          const a = vaga * Math.max(0, Math.sin(t * v.pisca + v.fase)) ** 3;
+          if (a < 0.02) continue;
+          cx.globalAlpha = a;
+          const d = tam * v.s;
+          cx.drawImage(luzVaga, v.x * W - d / 2, v.y * H - d / 2, d, d);
+        }
+        cx.globalAlpha = 1;
+        cx.globalCompositeOperation = "source-over";
       }
 
       requestAnimationFrame(quadroNovo);
