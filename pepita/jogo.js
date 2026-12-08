@@ -625,7 +625,7 @@
 
   // Google Analytics (08/12): evento "fim_partida" na partida do dia, uma vez por navegador por dia.
   function contaFim(jogo,dia,nota){try{const k="ga-"+jogo+"-"+dia;if(localStorage.getItem(k))return;localStorage.setItem(k,"1")}catch(e){return}
-    if(window.gtag)gtag("event","fim_partida",{jogo,dia,nota})}
+    if(window.gtag)gtag("event","fim_partida",{jogo,dia,nota,pontos:Number(nota)})}
   function terminar() {
     setFase("fim"); mostra(null); pintaProgresso();
     contaFim("pepita", DIA + 1, total());
