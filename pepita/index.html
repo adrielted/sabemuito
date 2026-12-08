@@ -177,7 +177,7 @@
 <script>
 window.PEPITA_NDIAS = 7;
 (function () {
-  var INICIO = null, V = ["4f59543f", "6c2bf1b0", "93570736", "e06bcfc4", "f5933745", "4bfbbd4c", "c648eac6"];
+  var INICIO = null, V = ["4f59543f", "96d7b17a", "93570736", "e06bcfc4", "f5933745", "4bfbbd4c", "c648eac6"];
   var p = parseInt(new URLSearchParams(location.search).get("dia"), 10);
   var desde = INICIO ? Math.floor((Date.now() - new Date(INICIO + "T00:00:00-03:00")) / 864e5) : 0;
   var n = p >= 1 && p <= V.length ? p - 1 : ((desde % V.length) + V.length) % V.length;
