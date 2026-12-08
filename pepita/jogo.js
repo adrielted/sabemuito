@@ -280,9 +280,9 @@
   // contagem antes de abrir a categoria, no lugar da pergunta (03/12): "Começando em 3, 2, 1"
   function contagem(depois) {
     const d = $("categoria"); let n = 3;
-    d.classList.add("conta"); d.textContent = `Começando em ${n}`;
+    d.classList.add("conta"); d.textContent = `Começando em ${n}`; Som.conta(n);
     const t = setInterval(() => {
-      if (--n) { d.textContent = `Começando em ${n}`; return; }
+      if (--n) { d.textContent = `Começando em ${n}`; Som.conta(n); return; }
       clearInterval(t); depois();
     }, 450);
   }
@@ -314,7 +314,7 @@
     posicionar(alvo, yt, dur);
     maquina.classList.add("cavando");
     // calor da broca: quanto mais fundo nesta descida, mais quente (Pepita = incandescente)
-    if (alvo > de) motor.liga(Math.pow(Math.min(1, (alvo - de) / 3500), .75), dur);
+    if (alvo > de) { motor.liga(Math.pow(Math.min(1, (alvo - de) / 3500), .75), dur); Som.broca(dur / 1000); }
 
     tremer(tremor, dur);
     camera(dur, tremor);
@@ -327,7 +327,7 @@
       const rm = maquina.getBoundingClientRect(), ponta = rm.top + rm.height * .98;   // onde a ponta está na tela (a câmera mexe nela)
       marcos.forEach(m => {
         if (m.foi || (x < 1 && m.el.getBoundingClientRect().top > ponta + 1)) return;
-        m.foi = true; m.el.classList.add("passou"); Som.linha(m.k);
+        m.foi = true; m.el.classList.add("passou");   // sem som: na descida toca só a broca (o tique das linhas é na queda da palavra)
       });
       if (x < 1) requestAnimationFrame(passo);
       else {
@@ -388,7 +388,7 @@
     $("pts").textContent = "0"; $("prof").textContent = fmt(0);
     preparaCampo();
     pulaNaMaquina(() => {
-      maquina.classList.remove("vazia"); quica(1.2);
+      maquina.classList.remove("vazia"); quica(1.2); Som.pousa();
       const r = $("rosto");
       if (!calmo()) r.animate([{ transform: "translateY(70%)" }, { transform: "translateY(-6%)", offset: .7 }, { transform: "none" }],
         { duration: 380, easing: "cubic-bezier(.2,.8,.3,1)" });
@@ -430,7 +430,7 @@
     if (vago) {
       $("msg").innerHTML = `Qual ${texto.trim().toLowerCase().replace(/</g, "&lt;")}? Seja mais específico.`;
       $("msg").className = "msg"; $("sugestao").hidden = true;
-      $("campo").select(); Som.toque();
+      $("campo").select(); Som.aviso();
       return;
     }
     const r = Corretor.verificar(texto, cats[i]);
@@ -442,7 +442,7 @@
       $("sugestao").hidden = false;
       $("msg").textContent = ""; $("msg").className = "msg";
       const f = $("campo"); f.value = r.forma; f.setSelectionRange(r.forma.length, r.forma.length);
-      Som.toque();
+      Som.aviso();
       return;
     }
     if (!r || r.ambiguo) {
@@ -451,7 +451,7 @@
         : `Só terra: <b>${texto.trim().replace(/</g, "&lt;")}</b>`;
       $("msg").className = "msg ruim";
       const f = $("campo"); f.classList.remove("treme"); void f.offsetWidth; f.classList.add("treme");
-      f.select(); Som.toque();   // som abafado de terra: fica para a etapa dos sons
+      f.select(); Som.terra();   // baquezinho de terra (som-pepita.js)
       return;
     }
     fechar(r, texto.trim());
@@ -476,15 +476,13 @@
       revelar(nivel, r ? r.resposta.nome : null, corrigido ? digitado : null);
       const t0 = performance.now();
       poeRosto(ROSTO[nivel]);
-      if (nivel >= 3) Som.acerto();
-      else if (nivel) Som.quase();
-      else Som.erro();
       // quando a broca para, a gema sai da plaquinha e voa até o porta-gemas (dá tempo de a placa sair e o carimbo bater)
       const final = () => { if (pepita) festa(); mostraBotao(); };
       const pronto = () => setTimeout(() => voa(nivel, final), nivel ? Math.max(0, 1700 - (performance.now() - t0)) : 0);
-      if (n.m) descer(prof + n.m, pronto, TREMOR[nivel], tracaLinhas(prof, nivel)); else pronto();
+      // o som do material toca quando a broca chega lá embaixo (som-pepita.js); sem descida (só terra), na hora
+      if (n.m) descer(prof + n.m, () => { Som.nivel(nivel); pronto(); }, TREMOR[nivel], tracaLinhas(prof, nivel)); else { Som.nivel(nivel); pronto(); }
     };
-    if (r) cair(r.resposta.nome, nivel, origem, depois); else depois();
+    if (r) { Som.enviar(); cair(r.resposta.nome, nivel, origem, depois); } else depois();
   }
 
   // a palavra cai do campo até a linha do nível dela
@@ -504,6 +502,7 @@
       { top: alvo + "px" },
     ], { duration: 520 + nivel * 90, fill: "forwards" });
     anim.onfinish = () => {
+      Som.linha(Math.min(nivel, 5));   // um sininho só, no tom da camada onde a palavra parou (a queda é rápida demais para um por linha)
       poco.children[nivel - 1].classList.add("aqui");
       setTimeout(() => {
         poco.classList.remove("on"); q.hidden = true; anim.cancel();
@@ -558,7 +557,7 @@
         document.body.appendChild(r); setTimeout(() => r.remove(), 520);
       }
       if (t < 1) return requestAnimationFrame(passo);
-      g.remove(); chega(); Som.toque();
+      g.remove(); chega(); Som.encaixe();
       const el = $("prog").children[k]; el.style.setProperty("--cor", cor); el.classList.add("encaixa");
       terra(el); balanca($("porta"), 2);
       depois();
