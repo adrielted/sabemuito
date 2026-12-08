@@ -104,8 +104,9 @@ window.Maquina = (() => {
       if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
       if (st.cavando && !calmo()) {
-        const m = maquina.getBoundingClientRect(), c = cena.getBoundingClientRect(), sc = m.width / 200;
-        for (let k = 0; k < 2; k++) emite(m.left - c.left + m.width / 2, m.top - c.top + m.height * .97, sc);
+        // a câmera pode aproximar (scale na cena): passa da tela para o desenho do canvas dividindo pelo zoom
+        const m = maquina.getBoundingClientRect(), c = cena.getBoundingClientRect(), z = c.width / (cena.offsetWidth || c.width), sc = m.width / 200 / z;
+        for (let k = 0; k < 2; k++) emite((m.left - c.left + m.width / 2) / z, (m.top - c.top + m.height * .97) / z, sc);
       }
       st.part = st.part.filter(q => (q.vida += dt) < q.max);
       for (const q of st.part) {

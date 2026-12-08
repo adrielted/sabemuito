@@ -250,6 +250,25 @@
     document.querySelector(".cena").animate(quadros, { duration: dur, easing: "linear" });
   }
 
+  // câmera (07/12, fila de melhorias nº 5, ideia do Adriel): quando a broca começa a girar, a câmera aproxima
+  // da máquina, fica perto enquanto ela fura e volta quando ela para. Mais rara a resposta, mais perto
+  // (Cascalho ~4%, Pepita ~14%). Vai no "scale" da cena, que não briga com o "transform" da tremida. ?camera=0 desliga.
+  const CAMERA = new URLSearchParams(location.search).get("camera") !== "0";
+  const cena = document.querySelector(".cena");
+  function camera(dur, tremor) {
+    if (!CAMERA || calmo() || !tremor) return;
+    const z = .03 + tremor * .011;   // TREMOR vai de 1 (Cascalho) a 10 (Pepita)
+    const r = maquina.getBoundingClientRect();
+    cena.style.transformOrigin = `${r.left + r.width / 2}px ${yt}px`;   // centro da máquina (ela fica parada na tela)
+    const VOLTA = 650, total = dur + VOLTA, o = ms => Math.min(1, ms / total);
+    cena.animate([
+      { scale: "1", easing: "cubic-bezier(.2,.7,.3,1)" },
+      { scale: `${1 + z}`, offset: o(Math.min(450, dur * .3)) },
+      { scale: `${1 + z}`, offset: o(dur), easing: "ease-in-out" },
+      { scale: "1" },
+    ], { duration: total });
+  }
+
   // contagem antes de abrir a categoria, no lugar da pergunta (03/12): "Começando em 3, 2, 1"
   function contagem(depois) {
     const d = $("categoria"); let n = 3;
@@ -290,13 +309,14 @@
     if (alvo > de) motor.liga(Math.pow(Math.min(1, (alvo - de) / 3500), .75), dur);
 
     tremer(tremor, dur);
+    camera(dur, tremor);
     const t0 = performance.now(), el = $("prof");
     const passo = agora => {
       const x = Math.min(1, (agora - t0) / dur);
       const e = x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
       el.textContent = fmt(mostrado(de + (alvo - de) * e));
       motor.rocha = de + (alvo - de) * e > ROCHA;
-      const ponta = yt + meiaMaq() * 0.96;
+      const rm = maquina.getBoundingClientRect(), ponta = rm.top + rm.height * .98;   // onde a ponta está na tela (a câmera mexe nela)
       marcos.forEach(m => {
         if (m.foi || (x < 1 && m.el.getBoundingClientRect().top > ponta + 1)) return;
         m.foi = true; m.el.classList.add("passou"); Som.linha(m.k);
