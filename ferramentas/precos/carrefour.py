@@ -37,6 +37,11 @@ def buscar(termo, cep):
     url = f"{BASE}/busca/" + urllib.parse.quote(termo)
     t = subprocess.run(["curl", "-sL", "-m", "25", "-A", UA, "-b", _cookie_regiao(cep), url],
                        capture_output=True, text=True).stdout
+    return ler_cartoes(t)
+
+
+def ler_cartoes(t):
+    """Lê os cartões de produto de uma página do site (busca ou seção)."""
     imgs = list(re.finditer(r'<img[^>]*?alt="([^"]{8,})"[^>]*class="w-auto h-auto[^>]*>', t))
     cartoes = []
     for i, m in enumerate(imgs):

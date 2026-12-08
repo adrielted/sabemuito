@@ -1,0 +1,316 @@
+{
+ "data": "2026-12-08",
+ "cep": "01310-100",
+ "dias": {
+  "9": [
+   {
+    "site": "Chocolate KITKAT 4 Fingers ao Leite 41,5g",
+    "nome": "Chocolate KITKAT 4 Fingers ao leite",
+    "unidade": "41,5 g",
+    "secao": "Doces",
+    "desenho": "bag",
+    "sub": "mercearia/guloseimas",
+    "dia": 2.99,
+    "cheio": 5.41,
+    "url": "https://mercado.carrefour.com.br/produto/chocolate-kitkat-4-fingers-ao-leite-415g-8978",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/175832790-400-400/chocolate-kitkat-4-fingers-ao-leite-415g-1.jpg"
+   },
+   {
+    "site": "Papel Higiênico Mimmo Folha Dupla com 12 Rolos - Oferta Especial",
+    "nome": "Papel higiênico Mimmo folha dupla",
+    "unidade": "12 rolos",
+    "secao": "Higiene",
+    "desenho": "bag",
+    "sub": "higiene-e-perfumaria/cuidados-pessoais",
+    "dia": 22.89,
+    "cheio": 28.59,
+    "url": "https://mercado.carrefour.com.br/produto/papel-higienico-mimmo-folha-dupla-com-12-rolos-oferta-especial-6993149",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/33183522-400-400/pap-hig-fl-dp-mimmo-12un-pg11un-30m-compacto-1.jpg"
+   },
+   {
+    "site": "Suco Integral Laranja Natural One Refrigerado Garrafa 1,3L",
+    "nome": "Suco integral laranja natural One refrigerado",
+    "unidade": "garrafa 1,3 L",
+    "secao": "Bebidas",
+    "desenho": "bottle",
+    "sub": "bebidas/sucos-e-refrescos",
+    "dia": 24.09,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/suco-integral-laranja-natural-one-refrigerado-garrafa-13l-338398566",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/215806475-400-400/3979342_1.jpg"
+   },
+   {
+    "site": "Filé de Tilápia Congelado Copacol 800g",
+    "nome": "Filé de tilápia congelado Copacol",
+    "unidade": "800 g",
+    "secao": "Peixaria",
+    "desenho": "tray",
+    "sub": "acougue-e-peixaria/peixes",
+    "dia": 49.59,
+    "cheio": 61.99,
+    "url": "https://mercado.carrefour.com.br/produto/file-de-tilapia-congelado-copacol-800g-11110",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/81431701-400-400/file-de-tilapia-copacol-800g-1.jpg"
+   },
+   {
+    "site": "Ração Úmida Purina Friskies para Gatos Adultos Salmão ao molho 85g",
+    "nome": "Ração úmida Purina Friskies para gatos adultos salmão ao molho",
+    "unidade": "85 g",
+    "secao": "Pet",
+    "desenho": "bag",
+    "sub": "pet-care/alimentos-pet",
+    "dia": 2.89,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/racao-umida-purina-friskies-para-gatos-adultos-salmao-ao-molho-85g-12260",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/216082091-400-400/8676453_1.jpg"
+   }
+  ],
+  "10": [
+   {
+    "site": "Pilha AA Duracell 4 Unidades",
+    "nome": "Pilha AA Duracell",
+    "unidade": "4 unidades",
+    "secao": "Utilidades",
+    "desenho": "box",
+    "sub": "casa-construcao-e-ferramentas/eletrica-e-hidraulica",
+    "dia": 34.99,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/pilha-aa-duracell-4-unidades-6219",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/23262260-400-400/pilha-aa-duracell-4-unidades-1.jpg"
+   },
+   {
+    "site": "Creme Cebola Kitano Pacote 65g",
+    "nome": "Creme cebola Kitano",
+    "unidade": "pacote 65 g",
+    "secao": "Mercearia",
+    "desenho": "bag",
+    "sub": "mercearia/sopas-e-cremes",
+    "dia": 10.09,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/creme-cebola-kitano-pacote-65g-5749",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/193729091-400-400/7891095003822.png"
+   },
+   {
+    "site": "Ovo Branco Grande Mantiqueira Happy Eggs com 20 Unidades",
+    "nome": "Ovo branco grande Mantiqueira Happy Eggs",
+    "unidade": "20 unidades",
+    "secao": "Hortifruti",
+    "desenho": "box",
+    "sub": "hortifruti/ovos",
+    "dia": 16.79,
+    "cheio": 19.79,
+    "url": "https://mercado.carrefour.com.br/produto/ovo-branco-grande-mantiqueira-happy-eggs-com-20-unidades-8930069",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/63533045-400-400/ovo-branco-grande-mantiqueira-happy-eggs-com-20-unidades-1.jpg"
+   },
+   {
+    "site": "Água Sanitária Super Candida 2L",
+    "nome": "Água sanitária Super Candida",
+    "unidade": "2 L",
+    "secao": "Limpeza",
+    "desenho": "bottle",
+    "sub": "limpeza-e-lavanderia/limpeza-de-banheiro",
+    "dia": 7.09,
+    "cheio": 8.39,
+    "url": "https://mercado.carrefour.com.br/produto/agua-sanitaria-super-candida-2l-34",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/203138435-400-400/agua-sanitaria-super-candida-2l-1.jpg"
+   },
+   {
+    "site": "Geleia de Frutas Vermelhas Queensberry Classic 320g",
+    "nome": "Geleia de frutas vermelhas Queensberry Classic",
+    "unidade": "320 g",
+    "secao": "Padaria",
+    "desenho": "jar",
+    "sub": "padaria-e-matinais/mel-geleias-e-pates",
+    "dia": 21.9,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/geleia-de-frutas-vermelhas-queensberry-classic-320g-4795",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/194841-400-400/3992853_1.jpg"
+   }
+  ],
+  "11": [
+   {
+    "site": "Leite Fermentado Yakult 80g 6 Unidades",
+    "nome": "Leite fermentado Yakult",
+    "unidade": "6 × 80 g",
+    "secao": "Laticínios",
+    "desenho": "jar",
+    "sub": "frios-e-laticinios/iogurtes",
+    "dia": 11.59,
+    "cheio": 14.49,
+    "url": "https://mercado.carrefour.com.br/produto/leite-fermentado-yakult-80g-6-unidades-3834",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/191431805-400-400/3579506_1.jpg.jpg"
+   },
+   {
+    "site": "Carne Moída Resfriada de Dianteiro Do Chef 500g",
+    "nome": "Carne moída resfriada de dianteiro Do Chef",
+    "unidade": "500 g",
+    "secao": "Açougue",
+    "desenho": "tray",
+    "sub": "acougue-e-peixaria/carnes-bovinas",
+    "dia": 21.29,
+    "cheio": 25.09,
+    "url": "https://mercado.carrefour.com.br/produto/carne-moida-resfriada-de-dianteiro-do-chef-500g-19027",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/205247-400-400/191086_1.jpg"
+   },
+   {
+    "site": "Polpa de Manga Congelada De Marchi 100 g",
+    "nome": "Polpa de manga congelada de Marchi",
+    "unidade": "100 g",
+    "secao": "Congelados",
+    "desenho": "bag",
+    "sub": "congelados/polpas-e-frutas",
+    "dia": 1.79,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/polpa-de-manga-congelada-de-marchi-100-g-7720091",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/13691685-400-400/7896519210046_1_1_1200_72_RGB.jpg"
+   },
+   {
+    "site": "Composto Lácteo Molico Zero Lactose 260g",
+    "nome": "Composto lácteo Molico zero lactose",
+    "unidade": "260 g",
+    "secao": "Bebê",
+    "desenho": "can",
+    "sub": "bebe-e-infantil/alimentacao-infantil",
+    "dia": 39.89,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/composto-lacteo-molico-zero-lactose-260g-16661",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/218307621-400-400/5600049_1.jpg"
+   },
+   {
+    "site": "Presunto Cozido Fatiado Soltíssimo Sadia 200 g",
+    "nome": "Presunto cozido fatiado Soltíssimo Sadia",
+    "unidade": "200 g",
+    "secao": "Frios",
+    "desenho": "tray",
+    "sub": "frios-e-laticinios/frios-e-embutidos",
+    "dia": 15.79,
+    "cheio": 19.79,
+    "url": "https://mercado.carrefour.com.br/produto/presunto-cozido-fatiado-soltissimo-sadia-200-g-6391",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/174591849-400-400/presunto-cozido-fatiado-soltissimo-sadia-200-g-1.jpg"
+   }
+  ],
+  "12": [
+   {
+    "site": "Creme de Leite Piracanjuba 200g",
+    "nome": "Creme de leite Piracanjuba",
+    "unidade": "200 g",
+    "secao": "Doces",
+    "desenho": "can",
+    "sub": "mercearia/doces-e-confeitaria",
+    "dia": 5.18,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/creme-de-leite-piracanjuba-200g-13201",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/11531477-400-400/creme-de-leite-piracanjuba-200g-1.jpg"
+   },
+   {
+    "site": "Sabonete em Barra Leite NIVEA 85g",
+    "nome": "Sabonete em barra leite NIVEA",
+    "unidade": "85 g",
+    "secao": "Higiene",
+    "desenho": "box",
+    "sub": "higiene-e-perfumaria/corpo",
+    "dia": 3.29,
+    "cheio": 4.09,
+    "url": "https://mercado.carrefour.com.br/produto/sabonete-em-barra-leite-nivea-85g-14216",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/194030121-400-400/sabonete-em-barra-leite-nivea-85g-1.jpg"
+   },
+   {
+    "site": "Espumante Salton Brut Branco Chardonnay e Trebbiano 750ml",
+    "nome": "Espumante Salton brut branco Chardonnay e Trebbiano",
+    "unidade": "750 ml",
+    "secao": "Bebidas",
+    "desenho": "bottle",
+    "sub": "bebidas/espumantes",
+    "dia": 45.59,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/espumante-salton-brut-branco-chardonnay-e-trebbiano-750ml-383",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/43293020-400-400/4a3c12b49df841c484f7bf89870d5132.jpg"
+   },
+   {
+    "site": "Camarão Descascado Cozido Congelado Maris 60/75 Pacote 300g",
+    "nome": "Camarão descascado cozido congelado Maris",
+    "unidade": "pacote 300 g",
+    "secao": "Peixaria",
+    "desenho": "tray",
+    "sub": "acougue-e-peixaria/frutos-do-mar",
+    "dia": 40.59,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/camarao-descascado-cozido-congelado-maris-6075-pacote-300g-340594315",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/216996013-400-400/4024290_1.jpg"
+   },
+   {
+    "site": "Areia Campestre Pipicat 4Kg",
+    "nome": "Areia Campestre Pipicat",
+    "unidade": "4 kg",
+    "secao": "Pet",
+    "desenho": "bag",
+    "sub": "pet-care/acessorios-pet",
+    "dia": 24.99,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/areia-campestre-pipicat-4kg-5981",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/196733-400-400/8172293_1.jpg"
+   }
+  ],
+  "13": [
+   {
+    "site": "Filtro Descartável de Café 103 Melitta com 30 Unidades",
+    "nome": "Filtro descartável de café 103 Melitta",
+    "unidade": "30 unidades",
+    "secao": "Utilidades",
+    "desenho": "box",
+    "sub": "utilidades-domesticas/cozinha",
+    "dia": 7.48,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/filtro-descartavel-de-cafe-103-melitta-com-30-unidades-6217",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/15589329-400-400/filtro-descartavel-de-cafe-103-melitta-com-30-unidades-1.jpg"
+   },
+   {
+    "site": "Damasco Seco Sunny Fruit 150g",
+    "nome": "Damasco seco Sunny Fruit",
+    "unidade": "150 g",
+    "secao": "Mercearia",
+    "desenho": "bag",
+    "sub": "hortifruti/emporio",
+    "dia": 31.39,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/damasco-seco-sunny-fruit-150g-337996268",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/206826606-400-400/3534022.png"
+   },
+   {
+    "site": "Detergente Líquido com Glicerina Neutro Limpol Squeeze 500ml",
+    "nome": "Detergente líquido com glicerina neutro Limpol",
+    "unidade": "squeeze 500 ml",
+    "secao": "Limpeza",
+    "desenho": "bottle",
+    "sub": "limpeza-e-lavanderia/limpeza-de-cozinha",
+    "dia": 2.19,
+    "cheio": 2.79,
+    "url": "https://mercado.carrefour.com.br/produto/detergente-liquido-com-glicerina-neutro-limpol-squeeze-500ml-3205",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/215689462-400-400/181269_1.jpg"
+   },
+   {
+    "site": "Aveia em Flocos Finos Quaker Caixa 450g Embalagem Econômica",
+    "nome": "Aveia em flocos Finos Quaker",
+    "unidade": "caixa 450 g",
+    "secao": "Padaria",
+    "desenho": "box",
+    "sub": "padaria-e-matinais/cereal-matinal",
+    "dia": 15.39,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/aveia-em-flocos-finos-quaker-caixa-450g-embalagem-economica-19798",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/193862216-400-400/aveia-em-flocos-finos-quaker-caixa-450g-embalagem-economica-1.jpg"
+   },
+   {
+    "site": "Queijo Parmesão Ralado Vigor 100g",
+    "nome": "Queijo parmesão ralado Vigor",
+    "unidade": "100 g",
+    "secao": "Laticínios",
+    "desenho": "tray",
+    "sub": "frios-e-laticinios/queijos",
+    "dia": 15.38,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/queijo-parmesao-ralado-vigor-100g-6412",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/14273750-400-400/queijo-parmesao-ralado-vigor-100g-1.jpg"
+   }
+  ]
+ }
+}

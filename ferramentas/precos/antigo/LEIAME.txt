@@ -1,0 +1,2 @@
+Robô diário antigo (08/12/2026, só um dia no ar): lista fixa de 54 produtos em produtos.json, preços atualizados todo dia.
+Substituído pelo ../semana.py (robô semanal). Não rodar: o atualizar.py grava o bloco no formato velho.
