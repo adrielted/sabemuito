@@ -216,5 +216,141 @@ const Ambiente = (() => {
     return { pausarPlanta, soltarDepois };
   }
 
-  return { superficie };
+  // ----- subsolo (08/12): partículas por camada, uma sumindo enquanto a outra aparece -----
+  // areia caindo → gotas do lençol freático → poeira → brilhos no escuro → brasas subindo.
+  // Cada partícula mora no mundo (px abaixo do chão), então sobe junto com a terra quando a broca desce.
+  // Densidade "bem presente" (pedido do Adriel); para deixar leve, baixar DENSIDADE.
+  const DENSIDADE = 190 / (1920 * 1080);   // partículas por px² de tela
+  // [tipo, começa a entrar, totalmente dentro, começa a sair, saiu] em px abaixo do chão; peso relativo de quantidade
+  const ZONAS = [
+    ["areia", -1, 0, 850, 1300, 1],
+    ["gota", 850, 1300, 2150, 2700, 0.45],
+    ["poeira", 2150, 2700, 4800, 5500, 1],
+    ["brilho", 4800, 5500, 9800, 10600, 0.7],
+    ["brasa", 9800, 10600, 1e9, 1e9, 0.9],
+  ];
+  const suave = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+  const peso = (z, d) => d < z[1] || d > z[4] ? 0 : Math.min(suave((d - z[1]) / (z[2] - z[1] || 1)), 1 - suave((d - z[3]) / (z[4] - z[3] || 1)));
+
+  // halo pré-desenhado (gradiente por partícula a cada quadro sairia caro)
+  function halo(rgb) {
+    const S = 64, c = document.createElement("canvas");
+    c.width = c.height = S;
+    const g = c.getContext("2d"), r = g.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
+    r.addColorStop(0, `rgba(${rgb},1)`); r.addColorStop(0.25, `rgba(${rgb},.45)`); r.addColorStop(1, `rgba(${rgb},0)`);
+    g.fillStyle = r; g.fillRect(0, 0, S, S);
+    return c;
+  }
+
+  function subsolo({ cena, mundo, maquina, ceu, escuroEm }) {
+    if (!cena || !mundo || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const cv = document.createElement("canvas");
+    cv.className = "vento particulas";
+    cena.insertBefore(cv, maquina);   // por cima da terra e do escuro, por baixo da máquina
+    const cx = cv.getContext("2d");
+    let W = 1, H = 1;
+    new ResizeObserver(() => {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      W = cv.clientWidth || 1; H = cv.clientHeight || 1;
+      cv.width = W * dpr; cv.height = H * dpr;
+      cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }).observe(cv);
+
+    const HALOS = { brilho: [halo("120,255,210"), halo("150,190,255"), halo("200,255,140")], brasa: halo("255,130,40") };
+    let ps = [], t = 0, antes = 0, rodando = false;
+
+    function nova(tipo, x, d) {
+      const p = { tipo, x, d, idade: 0, fase: aleat(0, 6.28) };
+      if (tipo === "areia") Object.assign(p, { vida: aleat(3, 6), vx: aleat(-4, 4), vy: aleat(25, 60), r: aleat(0.8, 1.9),
+        cor: Math.random() < 0.7 ? "196,140,80" : "240,210,160" });
+      else if (tipo === "gota") Object.assign(p, { vida: aleat(2.5, 4.5), vx: 0, vy: 0, espera: aleat(0.2, 1.4), r: aleat(1.4, 2.4) });
+      else if (tipo === "poeira") Object.assign(p, { vida: aleat(5, 10), vx: aleat(-6, 6), vy: aleat(-4, 6), r: aleat(1, 2.6) });
+      else if (tipo === "brilho") Object.assign(p, { vida: aleat(5, 11), vx: aleat(-12, 12), vy: aleat(-10, 10), r: aleat(6, 13),
+        img: HALOS.brilho[Math.floor(Math.random() * 3)], pisca: aleat(1.2, 3) });
+      else Object.assign(p, { vida: aleat(2.5, 5), vx: aleat(-8, 8), vy: -aleat(25, 70), r: aleat(5, 10) });
+      return p;
+    }
+
+    function quadro(agora) {
+      if (document.hidden) { rodando = false; return; }
+      const dt = Math.min((agora - antes) / 1000, 0.05);
+      antes = agora; t += dt;
+      // onde o mundo está agora (no meio da transição também): desloc = y na tela do topo do mundo
+      const desloc = new DOMMatrix(getComputedStyle(mundo).transform).m42;
+      const prof = y => y - desloc - ceu;   // y da tela → px abaixo do chão
+      const topo = prof(0), base = prof(H);
+      // luz do farol: centro da máquina em coordenadas do canvas (a câmera escala os dois juntos)
+      const rc = cv.getBoundingClientRect(), rm = maquina.getBoundingClientRect(), esc = rc.height / H || 1;
+      const lx = (rm.left + rm.width / 2 - rc.left) / esc, ly = (rm.top + rm.height / 2 - rc.top) / esc;
+
+      // repõe partículas até a densidade da parte visível do subsolo
+      if (base > 0) {
+        const meio = (Math.max(topo, 0) + base) / 2, visivel = (base - Math.max(topo, 0)) / H;
+        const alvo = DENSIDADE * W * H * visivel * ZONAS.reduce((s, z) => s + peso(z, meio) * z[5], 0);
+        for (let k = 0; k < 14 && ps.length < alvo; k++) {
+          const d = aleat(Math.max(topo, 0), base), pesos = ZONAS.map(z => peso(z, d) * z[5]);
+          let r = Math.random() * pesos.reduce((a, b) => a + b, 0), i = 0;
+          while (i < pesos.length - 1 && (r -= pesos[i]) > 0) i++;
+          if (pesos[i] > 0) ps.push(nova(ZONAS[i][0], aleat(0, W), d));
+        }
+      }
+
+      cx.clearRect(0, 0, W, H);
+      ps = ps.filter(p => {
+        p.idade += dt;
+        if (p.tipo === "gota") {   // fica parada um instante, depois cai acelerando
+          if (p.idade > p.espera) p.vy += 420 * dt;
+        } else if (p.tipo === "poeira" || p.tipo === "brilho") {
+          p.vx += Math.sin(t * 0.8 + p.fase) * 6 * dt; p.vy += Math.cos(t * 0.6 + p.fase) * 6 * dt;
+        }
+        p.x += (p.vx + (p.tipo === "areia" ? Math.sin(t * 2 + p.fase) * 6 : 0) + (p.tipo === "brasa" ? Math.sin(t * 3 + p.fase) * 14 : 0)) * dt;
+        p.d += p.vy * dt;
+        const y = p.d + ceu + desloc;
+        if (p.idade > p.vida || y < -60 || y > H + 60) return false;
+        const z = ZONAS.find(z => z[0] === p.tipo);
+        let a = Math.min(1, p.idade / 0.7) * Math.min(1, (p.vida - p.idade) / 1) * peso(z, p.d);
+        if (a <= 0.01) return true;
+        const luz = Math.max(0, 1 - Math.hypot(p.x - lx, y - ly) / 380);   // perto do farol fica mais claro
+        const sombra = 1 - escuroEm(p.d) * 0.9;                            // o que não brilha some no escuro
+
+        if (p.tipo === "areia") {
+          cx.fillStyle = `rgba(${p.cor},${a * 0.75 * Math.max(sombra, luz)})`;
+          cx.beginPath(); cx.arc(p.x, y, p.r, 0, 6.28); cx.fill();
+        } else if (p.tipo === "gota") {
+          a *= Math.max(sombra, 0.35 + luz);
+          const l = Math.min(14, 2 + p.vy * 0.04);
+          cx.fillStyle = `rgba(175,220,255,${a * 0.8})`;
+          cx.beginPath();
+          cx.moveTo(p.x, y - l - p.r);
+          cx.quadraticCurveTo(p.x + p.r, y - p.r * 0.3, p.x, y + p.r);
+          cx.quadraticCurveTo(p.x - p.r, y - p.r * 0.3, p.x, y - l - p.r);
+          cx.fill();
+          cx.fillStyle = `rgba(255,255,255,${a * 0.7})`;
+          cx.beginPath(); cx.arc(p.x - p.r * 0.3, y - p.r * 0.2, p.r * 0.35, 0, 6.28); cx.fill();
+        } else if (p.tipo === "poeira") {
+          cx.fillStyle = `rgba(235,215,185,${a * Math.min(1, 0.55 + 0.6 * luz) * Math.max(sombra, luz, 0.5)})`;
+          cx.beginPath(); cx.arc(p.x, y, p.r, 0, 6.28); cx.fill();
+        } else if (p.tipo === "brilho") {
+          const pis = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * p.pisca + p.fase));
+          cx.globalAlpha = a * pis;
+          cx.drawImage(p.img, p.x - p.r, y - p.r, p.r * 2, p.r * 2);
+          cx.globalAlpha = 1;
+        } else {
+          const tr = 0.6 + 0.4 * Math.sin(t * 11 + p.fase) * Math.sin(t * 7 + p.fase * 2);
+          cx.globalAlpha = a * tr * 0.8;
+          cx.drawImage(HALOS.brasa, p.x - p.r, y - p.r, p.r * 2, p.r * 2);
+          cx.globalAlpha = 1;
+          cx.fillStyle = `rgba(255,230,150,${a * tr})`;
+          cx.beginPath(); cx.arc(p.x, y, 1.1, 0, 6.28); cx.fill();
+        }
+        return true;
+      });
+      requestAnimationFrame(quadro);
+    }
+    function liga() { if (!document.hidden && !rodando) { rodando = true; antes = performance.now(); requestAnimationFrame(quadro); } }
+    document.addEventListener("visibilitychange", liga);
+    liga();
+  }
+
+  return { superficie, subsolo };
 })();

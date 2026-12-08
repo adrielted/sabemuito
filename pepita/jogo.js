@@ -182,6 +182,8 @@
     html += FRASES.map(([m, t]) => `<span class="marca" style="top:${y(m)}px">${t}</span>`).join("");
     $("camadas").innerHTML = html;
     if (typeof Ambiente !== "undefined") ambiente = Ambiente.superficie(document.querySelector(".superficie .quadro"));   // areia, planta rolando, fogueira (08/12)
+    if (typeof Ambiente !== "undefined" && Ambiente.subsolo)   // partículas por camada no subsolo (08/12)
+      Ambiente.subsolo({ cena: document.querySelector(".cena"), mundo, maquina, ceu: CEU, escuroEm });
 
     // escuro por profundidade, com o buraco do farol
     Object.assign(escuro.style, { top: CEU + "px", height: FUNDO * K + "px",
