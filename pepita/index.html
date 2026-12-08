@@ -12,7 +12,7 @@
 <!-- um link por fonte: pedindo as duas juntas, a API do Fontshare devolve a Satoshi no lugar da Excon (bug deles, 03/12) -->
 <link href="https://api.fontshare.com/v2/css?f[]=tanker@400&display=swap" rel="stylesheet">
 <link href="https://api.fontshare.com/v2/css?f[]=excon@400,500,700,900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=linha1">
+<link rel="stylesheet" href="style.css?v=painel1">
 </head>
 <body class="no-inicio">
 
@@ -43,7 +43,7 @@
 <header class="hud">
   <a href="../" class="icone" aria-label="Sabe Muito">←</a>
   <div class="caixa"><span>PROFUNDIDADE</span><b id="prof">0 m</b></div>
-  <div class="prog" id="prog" aria-label="Progresso"></div>
+  <div class="porta metal" id="porta"><div class="prog" id="prog" aria-label="Progresso"></div></div>
   <div class="caixa pt"><span>PONTOS</span><b id="pts">0</b></div>
   <button class="icone" id="ajuda" aria-label="Como jogar">?</button>
   <button class="icone" id="som" aria-label="Desligar o som">🔊</button>
@@ -94,35 +94,42 @@
     <p class="aviso">Protótipo: só para teste.</p>
   </section>
 
-  <!-- uma categoria -->
-  <section id="jogo" class="tela">
-    <p class="num" id="num"></p>
-    <h2 id="categoria"></h2>
-    <p class="dica" id="dica" hidden>▼ respostas mais raras cavam mais fundo ▼</p>
-    <form id="form" autocomplete="off">
-      <p class="sugestao" id="sugestao" aria-live="polite" hidden></p>
-      <div class="relogio" id="relogio">
-        <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21"/><circle id="arco" cx="24" cy="24" r="21"/></svg>
-        <span id="segundos">25</span>
+  <!-- uma categoria: painel da máquina (07/12) -->
+  <section id="jogo" class="tela metal">
+    <i class="rebite a"></i><i class="rebite b"></i><i class="rebite c"></i><i class="rebite d"></i>
+    <div class="painel-topo"><div class="zebra"></div><p class="num" id="num"></p><div class="zebra"></div></div>
+    <div class="visor">
+      <div id="pergunta">
+        <h2 id="categoria"></h2>
+        <p class="dica" id="dica" hidden>▼ respostas mais raras cavam mais fundo ▼</p>
+        <form id="form" autocomplete="off">
+          <p class="sugestao" id="sugestao" aria-live="polite" hidden></p>
+          <div class="manometro" id="relogio" aria-hidden="true">
+            <svg viewBox="0 0 66 66">
+              <circle cx="33" cy="33" r="31" fill="#3d2b1c"/>
+              <circle cx="33" cy="33" r="27" fill="#f3e9dc"/>
+              <path id="zona" fill="none" stroke="#e0533a" stroke-width="5"/>
+              <g id="riscos" stroke="#3a2a1f" stroke-linecap="round"></g>
+              <path id="agulha" d="M33 33 L31 31 L33 10 L35 31 Z" fill="#c23a22"/>
+              <circle cx="33" cy="33" r="4" fill="#3a2a1f"/>
+            </svg>
+            <span id="segundos">25</span>
+          </div>
+          <input id="campo" type="text" enterkeyhint="go" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="digite uma resposta…">
+          <button class="apertar" type="submit">ENVIAR</button>
+        </form>
+        <p class="msg" id="msg" aria-live="polite"></p>
       </div>
-      <input id="campo" type="text" enterkeyhint="go" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="digite uma resposta…">
-      <button class="botao" type="submit">ENVIAR</button>
-      <div class="barra" aria-hidden="true"><i id="barra"></i></div>
-    </form>
-    <p class="msg" id="msg" aria-live="polite"></p>
-    <p class="descendo" id="descendo" hidden></p>
+      <div class="res" id="res" hidden aria-live="polite"></div>
+    </div>
+    <div class="fenda"></div>
+    <div class="saida">
+      <div class="trilho"><div class="placa" id="placa"></div></div>
+      <button class="botao" id="proxima" hidden>CAVAR ▼</button>
+    </div>
   </section>
 </main>
 
-<!-- revelação da resposta -->
-<div id="revela" class="revela" hidden aria-live="polite">
-  <div class="gema-revela" id="rgema"></div>
-  <div class="nome" id="rnome"></div>
-  <div class="pal" id="rpal"></div>
-  <div class="rpts" id="rpts"></div>
-  <div class="frase" id="rfrase"></div>
-  <button class="botao" id="proxima" hidden>CAVAR ▼</button>
-</div>
 <div id="queda" class="queda" hidden></div>
 
 <!-- fim -->
@@ -190,6 +197,6 @@ window.PEPITA_NDIAS = 7;
 <script src="tatu-rig.js?v=linhas1"></script>
 <script src="rig.js?v=linhas1"></script>
 <script src="maquina.js?v=maquina1"></script>
-<script src="jogo.js?v=dias1"></script>
+<script src="jogo.js?v=painel1"></script>
 </body>
 </html>

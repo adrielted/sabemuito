@@ -55,6 +55,10 @@
     ? `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="none" stroke="#8a7f72" stroke-width="2.5" stroke-dasharray="4 4"/></svg>`
     : `<span class="gm"><img src="img/gemas/${n}.webp" alt="">${n === 6 && faiscas ? FAISCAS : ""}</span>`;
   for (let n = 1; n <= 6; n++) new Image().src = `img/gemas/${n}.webp`;   // carrega antes da 1ª revelação
+  // plaquinha (07/12): carimbo da raridade em palavra (ideia do Adriel), tinta legível no metal; cor do rastro da gema
+  const RARO = [null, "COMUM", "INCOMUM", "RARO", "ÉPICO", "LENDÁRIO", "MÍTICO"];
+  const TINTA = [null, "#6f665c", "#46546c", "#c0592a", "#7a4fb0", "#b8860b", "#e8590c"];
+  [null, "#a39a8e", "#7f8ea6", "#e07a3f", "#d6e6f2", "#f5c542", "#ffb627"].forEach((c, k) => { if (k) NIVEIS[k].cor = c; });
 
   // mascote: cabine e rosto em imagem (ChatGPT, recortados por 04 - Sistema/imagens); broca em código (maquina.js, 03/12)
   const M = "img/mascote/";
@@ -249,7 +253,7 @@
   // contagem antes de abrir a categoria, no lugar da pergunta (03/12): "Começando em 3, 2, 1"
   function contagem(depois) {
     const d = $("categoria"); let n = 3;
-    d.textContent = `Começando em ${n}`;
+    d.classList.add("conta"); d.textContent = `Começando em ${n}`;
     const t = setInterval(() => {
       if (--n) { d.textContent = `Começando em ${n}`; return; }
       clearInterval(t); depois();
@@ -308,9 +312,23 @@
   }
 
   // ---------- painel ----------
+  // manômetro (07/12): riscos a cada 5 s e zona vermelha nos últimos 5; a agulha anda 240° (de -120 a +120)
+  const GIRO = 240;
+  (() => {
+    const ang = t => (-120 + GIRO * t / TEMPO) * Math.PI / 180, p = (a, r) => [33 + r * Math.sin(a), 33 - r * Math.cos(a)];
+    let h = "";
+    for (let t = 0; t <= TEMPO; t += 5) {
+      const [x1, y1] = p(ang(t), 25), [x2, y2] = p(ang(t), t % TEMPO ? 21 : 19);
+      h += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke-width="${t % TEMPO ? 1.5 : 2.5}"/>`;
+    }
+    $("riscos").innerHTML = h;
+    const [ax, ay] = p(ang(TEMPO - 5), 24.5), [bx, by] = p(ang(TEMPO), 24.5);
+    $("zona").setAttribute("d", `M${ax} ${ay} A24.5 24.5 0 0 1 ${bx} ${by}`);
+  })();
+  function agulha(frac) { $("agulha").setAttribute("transform", `rotate(${-120 + GIRO * frac} 33 33)`); }
   function pintaProgresso() {
     $("prog").innerHTML = cats.map((_, k) =>
-      k < jogadas.length ? `<i class="f" title="${NIVEIS[jogadas[k].nivel].nome}">${gema(jogadas[k].nivel)}</i>`
+      k < jogadas.length && jogadas[k].chegou !== false ? `<i class="f" title="${NIVEIS[jogadas[k].nivel].nome}">${gema(jogadas[k].nivel)}</i>`
         : `<i class="${k === i && fase === "jogo" ? "agora" : ""}"></i>`).join("");
   }
   function pintaPontos() {
@@ -321,16 +339,18 @@
 
   // ---------- partida ----------
   function preparaCampo() {
-    // o campo aparece e recebe o foco no mesmo toque, para o teclado do celular abrir
-    $("form").hidden = false; $("proxima").hidden = true;
+    // durante a contagem o campo fica escondido (07/12): só aparece junto com a pergunta, em abrir()
+    $("form").hidden = false; $("form").classList.add("espera"); $("proxima").hidden = true;
     $("msg").textContent = ""; $("msg").className = "msg"; $("sugestao").hidden = true;
     $("categoria").textContent = "";
     $("num").textContent = `Categoria ${i + 1} de ${cats.length}`;
     const c = $("campo");
-    c.value = ""; c.placeholder = "aguarde…"; c.focus({ preventScroll: true });
-    $("segundos").textContent = TEMPO; $("arco").style.strokeDashoffset = 0;
+    c.value = ""; c.blur();
+    $("segundos").textContent = TEMPO; agulha(0);
     $("relogio").classList.remove("urgente");
-    $("barra").style.transform = ""; $("barra").parentNode.classList.remove("urgente");
+    // painel volta à pergunta: some o resultado e a plaquinha
+    $("pergunta").style.visibility = ""; $("res").hidden = true;
+    $("placa").className = "placa"; $("placa").innerHTML = "";
   }
 
   function comecar() {
@@ -352,9 +372,10 @@
     const c = cats[i];
     poeRosto("sorri");
     pintaProgresso();
-    $("categoria").textContent = c.titulo;
+    $("categoria").classList.remove("conta"); $("categoria").textContent = c.titulo;
     Som.pergunta();
     $("dica").hidden = false;
+    $("form").classList.remove("espera");
     $("campo").placeholder = "digite uma resposta…";
     $("campo").value = "";
     $("campo").focus({ preventScroll: true });
@@ -365,12 +386,9 @@
 
   function tique() {
     const resta = Math.max(0, fim - Date.now());
-    $("arco").style.strokeDashoffset = 131.95 * (1 - resta / (TEMPO * 1000));
+    agulha(1 - resta / (TEMPO * 1000));   // manômetro (07/12): substitui o relógio e a barra
     $("segundos").textContent = Math.ceil(resta / 1000);
     $("relogio").classList.toggle("urgente", resta < 5000);
-    // barra do tempo (04/12, como no Krillion): por enquanto junto com o relógio
-    $("barra").style.transform = `scaleX(${resta / (TEMPO * 1000)})`;
-    $("barra").parentNode.classList.toggle("urgente", resta < 5000);
     if (resta === 0) fechar(null);
   }
 
@@ -417,10 +435,10 @@
     const pepita = r && r.resposta.nome === c.pepita;
     const nivel = !r ? 0 : pepita ? 6 : r.resposta.nivel;
     const n = NIVEIS[nivel];
-    jogadas.push({ nivel, pts: n.pts, m: n.m, nome: r ? r.resposta.nome : null });
+    jogadas.push({ nivel, pts: n.pts, m: n.m, nome: r ? r.resposta.nome : null, chegou: false });   // chegou: a gema já encaixou no porta-gemas
 
     const origem = $("campo").getBoundingClientRect();
-    $("form").hidden = true; $("dica").hidden = true; $("msg").textContent = ""; $("sugestao").hidden = true;
+    $("msg").textContent = ""; $("sugestao").hidden = true;
     $("campo").blur();
 
     // avisa quando corrigiu ou valeu por apelido (bergamota -> Tangerina)
@@ -428,13 +446,14 @@
     // a palavra cai, aparece o nível, os pontos sobem e o tatu desce na hora
     const depois = () => {
       revelar(nivel, r ? r.resposta.nome : null, corrigido ? digitado : null);
-      $("jogo").classList.add("some");   // a caixa da pergunta some: fica só o resultado e o botão
+      const t0 = performance.now();
       poeRosto(ROSTO[nivel]);
-      pintaProgresso(); pintaPontos();
       if (nivel >= 3) Som.acerto();
       else if (nivel) Som.quase();
       else Som.erro();
-      const pronto = () => { if (pepita) festa(); mostraBotao(); };
+      // quando a broca para, a gema sai da plaquinha e voa até o porta-gemas (dá tempo de a placa sair e o carimbo bater)
+      const final = () => { if (pepita) festa(); mostraBotao(); };
+      const pronto = () => setTimeout(() => voa(nivel, final), nivel ? Math.max(0, 1700 - (performance.now() - t0)) : 0);
       if (n.m) descer(prof + n.m, pronto, TREMOR[nivel], tracaLinhas(prof, nivel)); else pronto();
     };
     if (r) cair(r.resposta.nome, nivel, origem, depois); else depois();
@@ -464,22 +483,77 @@
     };
   }
 
+  // revelação no painel (07/12): o visor mostra a resposta e a frase; a plaquinha sai pela fenda
+  // com a gema, o nível, pontos e metros, a etiqueta da categoria e o carimbo da raridade
   function revelar(nivel, nome, digitado) {
-    const n = NIVEIS[nivel], el = $("revela");
-    // no PC fica no lugar da caixa da categoria, que some (03/12)
-    el.style.setProperty("--revy", (noPC() ? $("jogo").getBoundingClientRect().top : yt + meiaMaq() + 18) + "px");
-    $("rgema").innerHTML = gema(nivel, true);
-    $("rnome").className = "nome c" + nivel;
-    $("rnome").textContent = n.nome + (nivel === 6 ? "!" : "");
-    $("rpal").className = "pal c" + nivel;
-    $("rpal").innerHTML = !nome ? "não deu tempo" :
-      `"${nome}"` + (digitado ? `<small>você escreveu "${digitado.replace(/</g, "&lt;")}"</small>` : "");
-    $("rpts").textContent = `+${n.pts} pts · ▼ ${fmt(n.m)}`;
+    const n = NIVEIS[nivel], res = $("res"), p = $("placa");
+    $("pergunta").style.visibility = "hidden";   // some, mas guarda a altura do visor
+    res.innerHTML = `<div class="nome c${nivel}"></div>` + (digitado ? "<small></small>" : "") + `<div class="frase"></div>`;
+    // sem resposta (tempo esgotado), a frase vai no lugar dela: "tempo esgotado" já está na plaquinha
+    res.querySelector(".nome").textContent = nome || sorteia(n.frases);
+    if (digitado) res.querySelector("small").textContent = `você escreveu "${digitado}"`;
     // nunca revelar a Pepita nem outras respostas: a curiosidade faz parte do jogo
-    $("rfrase").textContent = sorteia(n.frases);
-    el.hidden = false;
-    el.style.animation = "none"; void el.offsetWidth; el.style.animation = "";
-    $("categoria").textContent = cats[i].titulo;
+    res.querySelector(".frase").textContent = nome ? sorteia(n.frases) : "";
+    res.hidden = false;
+    p.innerHTML = `<i class="furo e"></i><i class="furo d"></i><div class="encaixe">${gema(nivel)}</div>
+      <div class="gravado">${n.nome}</div><div class="linha2">+${n.pts} PTS · ▼ ${fmt(n.m).toUpperCase()}</div>
+      <div class="tag"><span>Nº</span>${i + 1}</div>` + (nivel ? `<div class="carimbo" style="color:${TINTA[nivel]}">${RARO[nivel]}</div>` : "");
+    p.className = "placa";
+    setTimeout(() => p.classList.add("sai"), 250);
+    if (nivel) setTimeout(() => { p.querySelector(".carimbo").classList.add("bate"); balanca($("jogo"), 3); }, 1000);
+  }
+
+  // a gema sai do encaixe da plaquinha e voa em arco até o losango da categoria; lá encaixa, solta terra e soma os pontos
+  function voa(nivel, depois) {
+    const k = jogadas.length - 1;   // a jogada que acabou de fechar
+    const chega = () => { jogadas[k].chegou = true; pintaProgresso(); pintaPontos(); };
+    const origem = $("placa").querySelector(".encaixe .gm");
+    if (!nivel || !origem || calmo()) { chega(); return depois(); }
+    const a = origem.getBoundingClientRect(), b = $("prog").children[k].getBoundingClientRect();
+    const g = document.createElement("img"); g.src = origem.querySelector("img").src; g.className = "voando";
+    g.style.cssText = `left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px;object-fit:contain`;
+    document.body.appendChild(g); origem.classList.add("saiu");
+    const x2 = b.left + b.width / 2 - (a.left + a.width / 2), y2 = b.top + b.height / 2 - (a.top + a.height / 2);
+    const x1 = x2 * .15 + 60, y1 = Math.min(0, y2) - 140;   // ponto de controle: sobe primeiro e faz a curva
+    const s2 = 26 / a.width, dur = 900, t0 = performance.now(), cor = NIVEIS[nivel].cor;
+    let ult = 0;
+    const passo = agora => {
+      const t = Math.min(1, (agora - t0) / dur);
+      const e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2, u = 1 - e;
+      const x = 2 * u * e * x1 + e * e * x2, y = 2 * u * e * y1 + e * e * y2;
+      const s = t < .18 ? 1 + .35 * Math.sin(t / .18 * Math.PI / 2) : 1.35 + (s2 - 1.35) * ((t - .18) / .82);   // quica ao sair e encolhe
+      g.style.transform = `translate(${x}px,${y}px) scale(${s}) rotate(${e * 360}deg)`;
+      if (agora - ult > 28 && t < .95) {   // rastro de brilho
+        ult = agora; const r = document.createElement("i"); r.className = "rastro"; r.style.setProperty("--cor", cor);
+        r.style.left = a.left + a.width / 2 + x - 4 + "px"; r.style.top = a.top + a.height / 2 + y - 4 + "px";
+        document.body.appendChild(r); setTimeout(() => r.remove(), 520);
+      }
+      if (t < 1) return requestAnimationFrame(passo);
+      g.remove(); chega(); Som.toque();
+      const el = $("prog").children[k]; el.style.setProperty("--cor", cor); el.classList.add("encaixa");
+      terra(el); balanca($("porta"), 2);
+      depois();
+    };
+    requestAnimationFrame(passo);
+  }
+  // terrinha que se solta quando a gema encaixa, como se batesse na parede
+  function terra(slot) {
+    const r = slot.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const cores = ["#8a5a3a", "#a86b45", "#6e4630", "#c48a5a"];
+    for (let k = 0; k < 22; k++) {
+      const p = document.createElement("i"), t = 3 + Math.random() * 5;
+      p.className = "terra"; p.style.cssText = `width:${t}px;height:${t}px;left:${cx - t / 2}px;top:${cy - t / 2}px;background:${cores[k % 4]}`;
+      document.body.appendChild(p);
+      const ang = Math.PI * (1.1 + Math.random() * .8), v = 20 + Math.random() * 34;
+      const dx = Math.cos(ang) * v * (Math.random() < .5 ? -1 : 1), dy = Math.sin(ang) * v, cai = 70 + Math.random() * 80;
+      p.animate([{ transform: "translate(0,0)", opacity: 1 },
+        { transform: `translate(${dx * .6}px,${dy * .6}px)`, opacity: 1, offset: .25 },
+        { transform: `translate(${dx}px,${dy + cai}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }],
+        { duration: 650 + Math.random() * 400, easing: "cubic-bezier(.3,.1,.7,1)", fill: "forwards" }).onfinish = () => p.remove();
+    }
+  }
+  function balanca(el, px) {
+    if (!calmo()) el.animate([{ transform: "none" }, { transform: `translateY(${px}px)` }, { transform: "none" }], { duration: 160 });
   }
 
   function mostraBotao() {
@@ -491,8 +565,7 @@
 
   function proxima() {
     Som.toque();
-    $("revela").hidden = true; $("proxima").hidden = true;
-    $("jogo").classList.remove("some");
+    $("proxima").hidden = true;
     apagaLinhas();
     if (++i < cats.length) {
       preparaCampo();
