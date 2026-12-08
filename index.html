@@ -40,9 +40,10 @@ h1 .pilula{display:inline-block;background:var(--sol);color:var(--ink);padding:0
 .pilula::after{right:-24px;bottom:-16px;font-size:22px;animation-delay:1.2s}
 @keyframes pisca{50%{opacity:.25;scale:.7}}
 header p{margin:18px auto 0;max-width:30ch;font:700 18px/1.35 Outfit,sans-serif;background:rgba(11,46,138,.35);padding:8px 16px;border-radius:999px;display:inline-block}
-main{width:min(100% - 32px,780px);margin:6px auto 0;display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+main{width:min(100% - 32px,1060px);margin:6px auto 0;display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
 .jogo{position:relative;display:flex;flex-direction:column;background:#fff;border:4px solid var(--ink);border-radius:24px;box-shadow:0 8px 0 var(--fundo);text-decoration:none;color:var(--ink);overflow:hidden;transition:transform .12s,box-shadow .12s;animation:entra .55s var(--pop) both}
 .jogo:nth-child(2){animation-delay:.12s}
+.jogo:nth-child(3){animation-delay:.24s}
 .jogo:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 12px 0 var(--fundo)}
 .jogo:active{transform:translateY(4px);box-shadow:0 3px 0 var(--fundo)}
 .jogo:focus-visible{outline:4px solid var(--sol);outline-offset:4px}
@@ -65,6 +66,11 @@ main{width:min(100% - 32px,780px);margin:6px auto 0;display:grid;gap:26px;grid-t
 .btn{margin-top:auto;text-align:center;font:900 21px/1 Outfit,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:16px;border-radius:16px;background:var(--verde);color:#fff;border:3px solid var(--ink);box-shadow:0 5px 0 var(--verde2),0 5px 0 3px var(--ink);text-shadow:0 2px 0 var(--verde2)}
 .jogo:hover .btn{filter:brightness(1.06)}
 .dia{position:absolute;top:12px;left:12px;z-index:1;background:var(--rosa);color:#fff;font:800 12px Outfit,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:999px;border:2.5px solid var(--ink);rotate:-4deg}
+.pepita .arte{overflow:hidden;background:linear-gradient(#F2C879 0 34%,#C98A4B 34% 56%,#9A5B32 56% 76%,#5E3A2A 76%)}
+.pepita .arte picture img{position:relative;height:128px;width:auto;filter:drop-shadow(3px 4px 0 rgba(11,31,77,.3));animation:flutua 3s ease-in-out infinite}
+.pepita .arte img.gema{position:absolute;height:34px;width:auto;filter:drop-shadow(0 2px 1px rgba(0,0,0,.4));animation:pisca 2.4s ease-in-out infinite}
+.pepita h2{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100}
+.pepita .pc{position:absolute;top:12px;right:12px;z-index:1;background:var(--sol);color:var(--ink);font:800 12px Outfit,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:999px;border:2.5px solid var(--ink);rotate:3deg}
 footer{text-align:center;color:#fff;font:800 17px Outfit,sans-serif;padding:36px 16px 44px}
 footer span{display:inline-block;background:var(--fundo);padding:8px 18px;border-radius:999px;border:3px dashed rgba(255,255,255,.5)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -89,6 +95,14 @@ footer span{display:inline-block;background:var(--fundo);padding:8px 18px;border
     <div class="corpo">
       <h2>De <span>Onde</span> É?</h2>
       <p>5 pratos típicos do Brasil. Toque no mapa: de que estado é cada um?</p>
+      <span class="btn">Jogar ▶</span>
+    </div>
+  </a>
+  <a class="jogo pepita" href="pepita/">
+    <div class="arte" aria-hidden="true"><span class="dia">Desafio do dia</span><span class="pc">Melhor no PC</span><picture><source srcset="pepita/img/mascote/tatu-acena.webp" type="image/webp"><img src="pepita/img/mascote/tatu-acena.png" alt=""></picture><img class="gema" src="pepita/img/gemas/6.webp" alt="" style="left:16%;top:62%"><img class="gema" src="pepita/img/gemas/4.webp" alt="" style="right:15%;top:74%;height:26px;animation-delay:1.2s"></div>
+    <div class="corpo">
+      <h2>⛏️ Pepita</h2>
+      <p>7 categorias, 25 segundos cada. Quanto mais rara a resposta, mais fundo a máquina do tatu cava.</p>
       <span class="btn">Jogar ▶</span>
     </div>
   </a>
