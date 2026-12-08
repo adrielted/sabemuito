@@ -157,6 +157,7 @@
   }
 
   // ---------- o mundo ----------
+  let ambiente = null;
   function construirMundo() {
     const y = m => CEU + m * K;
 
@@ -180,6 +181,7 @@
     html += `<div class="superficie" style="top:${CEU}px"><div class="quadro"><img src="img/fundo/superficie.webp" alt="">${nuvens}</div></div>`;
     html += FRASES.map(([m, t]) => `<span class="marca" style="top:${y(m)}px">${t}</span>`).join("");
     $("camadas").innerHTML = html;
+    if (typeof Ambiente !== "undefined") ambiente = Ambiente.superficie(document.querySelector(".superficie .quadro"));   // areia, planta rolando, fogueira (08/12)
 
     // escuro por profundidade, com o buraco do farol
     Object.assign(escuro.style, { top: CEU + "px", height: FUNDO * K + "px",
@@ -764,9 +766,9 @@
   const ajuda = $("janela-ajuda");
   $("ajuda-niveis").innerHTML = NIVEIS.slice(1).map((n, k) =>
     `<li>${gema(k + 1)}<span class="c${k + 1}">${n.nome}</span><small>${n.pts} pts</small></li>`).join("");
-  function abrirAjuda() { if (!ajuda.open) { ajuda.showModal(); ajuda.scrollTop = 0; } }
+  function abrirAjuda() { if (!ajuda.open) { ajuda.showModal(); ajuda.scrollTop = 0; if (ambiente) ambiente.pausarPlanta(); } }
   function fecharAjuda() { if (ajuda.open) ajuda.close(); }
-  ajuda.addEventListener("close", () => { try { localStorage.setItem("pepita-ajuda", "1"); } catch (e) {} });
+  ajuda.addEventListener("close", () => { if (ambiente) ambiente.soltarDepois(1500); try { localStorage.setItem("pepita-ajuda", "1"); } catch (e) {} });
   ajuda.addEventListener("click", e => { if (e.target === ajuda) fecharAjuda(); });   // clique fora da janela
   $("ajuda").addEventListener("click", () => { Som.toque(); abrirAjuda(); });
   $("ajuda-ok").addEventListener("click", fecharAjuda);
