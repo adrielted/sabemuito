@@ -6,7 +6,7 @@ on:
   schedule:
     - cron: "0 8 * * *"   # 8h UTC = 5h em Brasília
   workflow_dispatch: {}    # botão "Run workflow" na aba Actions
-  push:                    # roda também quando este arquivo muda (teste)
+  push:                    # roda também quando este arquivo muda
     paths: [".github/workflows/precos.yml"]
 permissions:
   contents: write
