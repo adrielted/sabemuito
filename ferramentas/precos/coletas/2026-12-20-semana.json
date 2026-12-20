@@ -1,0 +1,440 @@
+{
+ "data": "2026-12-20",
+ "cep": "01310-100",
+ "dias": {
+  "21": [
+   {
+    "site": "Lenço Umedecido Huggies Higiene Diária Rendem 2x Mais 88 Un",
+    "nome": "Lenço umedecido Huggies Higiene Diária Rendem 2x Mais",
+    "unidade": "88 unidades",
+    "secao": "Bebê",
+    "desenho": "bag",
+    "sub": "bebe-e-infantil/mundo-bebe",
+    "dia": 10.9,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/lenco-umedecido-huggies-higiene-diaria-rendem-2x-mais-88-un-328831372",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/194084821-400-400/lenco-umedecido-huggies-higiene-diaria-rendem-2x-mais-88-un-1.jpg"
+   },
+   {
+    "site": "Vodka Smirnoff Ice lata 269ml",
+    "nome": "Vodka Smirnoff Ice",
+    "unidade": "lata 269 ml",
+    "secao": "Bebidas",
+    "desenho": "bottle",
+    "sub": "bebidas/destilados",
+    "dia": 4.99,
+    "cheio": 6.56,
+    "url": "https://mercado.carrefour.com.br/produto/vodka-smirnoff-ice-lata-269ml-12796",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/216099275-400-400/5180678_1.jpg"
+   },
+   {
+    "site": "Nuggets de Frango Sadia 700g",
+    "nome": "Nuggets de frango Sadia",
+    "unidade": "700 g",
+    "secao": "Congelados",
+    "desenho": "bag",
+    "sub": "congelados/aves",
+    "dia": 24.09,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/nuggets-de-frango-sadia-700g-12296",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/138226124-400-400/5033098.png"
+   },
+   {
+    "site": "Açúcar Demerara Orgânico Native 1Kg",
+    "nome": "Açúcar demerara orgânico Native",
+    "unidade": "1 kg",
+    "secao": "Mercearia",
+    "desenho": "bag",
+    "sub": "mercearia/acucar-e-adocante",
+    "dia": 6.98,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/acucar-demerara-organico-native-1kg-5332",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/110671123-400-400/acucar-demerara-organico-native-1kg-1.jpg"
+   },
+   {
+    "site": "Lasca Salgada de Bacalhau Bacalanor 500g",
+    "nome": "Lasca salgada de bacalhau Bacalanor",
+    "unidade": "500 g",
+    "secao": "Peixaria",
+    "desenho": "tray",
+    "sub": "acougue-e-peixaria/peixes",
+    "dia": 31.79,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/lasca-salgada-de-bacalhau-bacalanor-500g-324899214",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/108459829-400-400/Lasca-Salgada-de-Bacalhau-Bacalanor-500g.jpg"
+   }
+  ],
+  "22": [
+   {
+    "site": "Chocolate Bis Original Ao Leite 100,8g",
+    "nome": "Chocolate Bis original ao leite",
+    "unidade": "100,8 g",
+    "secao": "Doces",
+    "desenho": "bag",
+    "sub": "mercearia/biscoitos-e-bolachas",
+    "dia": 8.99,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/chocolate-bis-original-ao-leite-1008g-326860383",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/216737882-400-400/3158110_1.jpg"
+   },
+   {
+    "site": "Ovo Codorna Katayama Com 30 Unidades",
+    "nome": "Ovo Codorna Katayama",
+    "unidade": "30 unidades",
+    "secao": "Hortifruti",
+    "desenho": "box",
+    "sub": "hortifruti/ovos",
+    "dia": 7.29,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/ovo-codorna-katayama-com-30-unidades-337996278",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/206831544-400-400/3546942.jpg"
+   },
+   {
+    "site": "Hastes Flexíveis COTONETES® 75 Unidades",
+    "nome": "Hastes Flexíveis COTONETES®",
+    "unidade": "75 unidades",
+    "secao": "Higiene",
+    "desenho": "bag",
+    "sub": "higiene-e-perfumaria/cuidados-pessoais",
+    "dia": 8.2,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/hastes-flexiveis-cotonetes-75-unidades-4585",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/217025798-400-400/204099_1.jpg"
+   },
+   {
+    "site": "Iogurte Integral Danone Natural 160 g",
+    "nome": "Iogurte integral Danone natural",
+    "unidade": "160 g",
+    "secao": "Laticínios",
+    "desenho": "jar",
+    "sub": "frios-e-laticinios/iogurtes",
+    "dia": 3.48,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/iogurte-integral-danone-natural-160-g-6949796",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/13335267-400-400/iog-natural-integral-danone-160g-1.jpg"
+   },
+   {
+    "site": "Peito de Peru Fatiado Sadia 200g",
+    "nome": "Peito de Peru fatiado Sadia",
+    "unidade": "200 g",
+    "secao": "Frios",
+    "desenho": "tray",
+    "sub": "frios-e-laticinios/frios-e-embutidos",
+    "dia": 19.65,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/peito-de-peru-fatiado-sadia-200g-6396",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/181625188-400-400/peito-de-peru-fatiado-sadia-200g-1.jpg"
+   }
+  ],
+  "23": [
+   {
+    "site": "Saponáceo Cremoso CIF Original 450ml",
+    "nome": "Saponáceo cremoso CIF original",
+    "unidade": "450 ml",
+    "secao": "Limpeza",
+    "desenho": "bottle",
+    "sub": "limpeza-e-lavanderia/limpeza-de-cozinha",
+    "dia": 21.39,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/saponaceo-cremoso-cif-original-450ml-16471",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/214019-400-400/5588634_1.jpg"
+   },
+   {
+    "site": "Cereal Sucrilhos Original Kellogg's 690g",
+    "nome": "Cereal Sucrilhos original Kellogg's",
+    "unidade": "690 g",
+    "secao": "Padaria",
+    "desenho": "box",
+    "sub": "padaria-e-matinais/cereal-matinal",
+    "dia": 21.89,
+    "cheio": 30.99,
+    "url": "https://mercado.carrefour.com.br/produto/cereal-sucrilhos-original-kelloggs-690g-310843332",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/167443858-400-400/cereal-sucrilhos-original-kellogg-s-690g-1.jpg"
+   },
+   {
+    "site": "Fraldinha à Vácuo 1,5 Kg",
+    "nome": "Fraldinha à Vácuo",
+    "unidade": "1,5 kg",
+    "secao": "Açougue",
+    "desenho": "tray",
+    "sub": "acougue-e-peixaria/carnes-bovinas",
+    "dia": 91.48,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/fraldinha-a-vacuo-15-kg-4734081",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/36775317-400-400/fraldinha-a-vacuo-11-kg-1.jpg"
+   },
+   {
+    "site": "Composto Lácteo Ninho Fases 3+ 800g",
+    "nome": "Composto lácteo Ninho Fases 3+",
+    "unidade": "800 g",
+    "secao": "Bebê",
+    "desenho": "can",
+    "sub": "bebe-e-infantil/alimentacao-infantil",
+    "dia": 50.99,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/composto-lacteo-ninho-fases-3-800g-18604",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/218307672-400-400/5781612_1.jpg"
+   },
+   {
+    "site": "Concha y Toro Vinho Tinto Chileno Seco Reservado Cabernet Sauvignon - 750 ml",
+    "nome": "Concha y Toro vinho tinto Chileno seco Reservado Cabernet Sauvignon",
+    "unidade": "750 ml",
+    "secao": "Bebidas",
+    "desenho": "bottle",
+    "sub": "bebidas/vinhos",
+    "dia": 38.49,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/concha-y-toro-vinho-tinto-chileno-seco-reservado-cabernet-sauvignon-750-ml-3942",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/215196330-400-400/4883217_7.jpg"
+   }
+  ],
+  "24": [
+   {
+    "site": "Hambúrguer de Fraldinha Maturatta 180g",
+    "nome": "Hambúrguer de fraldinha Maturatta",
+    "unidade": "180 g",
+    "secao": "Congelados",
+    "desenho": "box",
+    "sub": "congelados/hamburguer",
+    "dia": 5.98,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/hamburguer-de-fraldinha-maturatta-180g-326869358",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/123873848-400-400/hamburguer-fraldinha-maturatta-180g-1.jpg"
+   },
+   {
+    "site": "Azeite Andorinha Extra Virgem 500ml",
+    "nome": "Azeite Andorinha extra virgem",
+    "unidade": "500 ml",
+    "secao": "Mercearia",
+    "desenho": "bottle",
+    "sub": "mercearia/azeite-oleo-e-vinagre",
+    "dia": 29.39,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/azeite-andorinha-extra-virgem-500ml-4345",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/7754104-400-400/azeite-de-olivia-andorinha-portugal-extra-virgem-500ml-1.jpg"
+   },
+   {
+    "site": "Pipoca de Camarão Empanado Turma da Mônica Frescatto Congelado Pacote 300g",
+    "nome": "Pipoca de camarão empanado Turma da Mônica Frescatto congelado",
+    "unidade": "pacote 300 g",
+    "secao": "Peixaria",
+    "desenho": "tray",
+    "sub": "acougue-e-peixaria/frutos-do-mar",
+    "dia": 62.98,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/pipoca-de-camarao-empanado-turma-da-monica-frescatto-congelado-pacote-300g-340622391",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/217037861-400-400/5979200_1.jpg"
+   },
+   {
+    "site": "Batata Palha Extrafina Yoki Sachê 100g",
+    "nome": "Batata palha Extrafina Yoki",
+    "unidade": "sachê 100 g",
+    "secao": "Doces",
+    "desenho": "bag",
+    "sub": "mercearia/guloseimas",
+    "dia": 11.39,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/batata-palha-extrafina-yoki-sache-100g-6951399",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/218225461-400-400/6200591_1.jpg"
+   },
+   {
+    "site": "Saco para Freezer Embafreezer Branco com 100 Unidades de 2 Litros",
+    "nome": "Saco para Freezer Embafreezer branco",
+    "unidade": "2 L",
+    "secao": "Utilidades",
+    "desenho": "box",
+    "sub": "utilidades-domesticas/banheiro-e-lavanderia",
+    "dia": 9.99,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/saco-para-freezer-embafreezer-branco-com-100-unidades-de-2-litros-19861",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/219709-400-400/5943965_1.jpg"
+   }
+  ],
+  "25": [
+   {
+    "site": "Sabonete em Barra Erva Doce & Óleos NIVEA 85g",
+    "nome": "Sabonete em barra Erva doce & Óleos NIVEA",
+    "unidade": "85 g",
+    "secao": "Higiene",
+    "desenho": "box",
+    "sub": "higiene-e-perfumaria/corpo",
+    "dia": 3.8,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/sabonete-em-barra-erva-doce-oleos-nivea-85g-14306",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/194030113-400-400/sabonete-em-barra-erva-doce---oleos-nivea-85g-1.jpg"
+   },
+   {
+    "site": "Queijo Prato Fatiado President 150g",
+    "nome": "Queijo Prato fatiado President",
+    "unidade": "150 g",
+    "secao": "Laticínios",
+    "desenho": "tray",
+    "sub": "frios-e-laticinios/queijos",
+    "dia": 11.01,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/queijo-prato-fatiado-president-150g-6796",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/173322138-400-400/queijo-prato-fatiado-president-150g-1.jpg"
+   },
+   {
+    "site": "Ração Úmida Pedigree Sachê Carne ao Molho para Cães Adultos de Raças Pequenas 100 g",
+    "nome": "Ração úmida Pedigree carne ao molho para cães adultos de Raças Pequenas",
+    "unidade": "sachê 100 g",
+    "secao": "Pet",
+    "desenho": "bag",
+    "sub": "pet-care/alimentos-pet",
+    "dia": 3.98,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/racao-umida-pedigree-sache-carne-ao-molho-para-caes-adultos-de-racas-pequenas-100-g-5872",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/130126196-400-400/racao-umida-pedigree-sache-carne-ao-molho-para-caes-adultos-de-racas-pequenas-100-g-1.jpg"
+   },
+   {
+    "site": "Limpador Multiuso Veja Gold Original 750ml Embalagem Econômica",
+    "nome": "Limpador multiuso Veja Gold original",
+    "unidade": "750 ml",
+    "secao": "Limpeza",
+    "desenho": "bottle",
+    "sub": "limpeza-e-lavanderia/limpeza-geral",
+    "dia": 8.49,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/limpador-multiuso-veja-gold-original-750ml-embalagem-economica-3048",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/207568893-400-400/7838166_1.jpg"
+   },
+   {
+    "site": "Bolo de Laranja Panco 300g",
+    "nome": "Bolo de laranja Panco",
+    "unidade": "300 g",
+    "secao": "Padaria",
+    "desenho": "bag",
+    "sub": "padaria-e-matinais/bolos",
+    "dia": 13.29,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/bolo-de-laranja-panco-300g-1711",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/190301-400-400/8971870_1.jpg"
+   }
+  ],
+  "26": [
+   {
+    "site": "Frango Desfiado Temperado Sadia Congelado 400 g",
+    "nome": "Frango Desfiado temperado Sadia congelado",
+    "unidade": "400 g",
+    "secao": "Açougue",
+    "desenho": "tray",
+    "sub": "acougue-e-peixaria/aves",
+    "dia": 27.29,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/frango-desfiado-temperado-sadia-congelado-400-g-6963802",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/138226000-400-400/6186181.png"
+   },
+   {
+    "site": "Energético à Base de Taurina e Cafeína Zero Açúcar Monster 473ml",
+    "nome": "Energético à Base de Taurina e Cafeína zero açúcar Monster",
+    "unidade": "473 ml",
+    "secao": "Bebidas",
+    "desenho": "can",
+    "sub": "bebidas/energeticos-e-isotonicos",
+    "dia": 10.59,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/energetico-a-base-de-taurina-e-cafeina-zero-acucar-monster-473ml-330561761",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/167446032-400-400/energetico-a-base-de-taurina-e-cafeina-zero-acucar-monster-lata-473ml-1.jpg"
+   },
+   {
+    "site": "Brócolis Congelado Sadia Veg & Tal Pacote 300g",
+    "nome": "Brócolis congelado Sadia Veg & Tal",
+    "unidade": "pacote 300 g",
+    "secao": "Congelados",
+    "desenho": "bag",
+    "sub": "congelados/legumes-e-vegetais",
+    "dia": 7.98,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/brocolis-congelado-sadia-veg-tal-pacote-300g-6951379",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/138225992-400-400/6147798.png"
+   },
+   {
+    "site": "Sal Refinado Iodado Branco Lebre 1Kg",
+    "nome": "Sal refinado Iodado branco Lebre",
+    "unidade": "1 kg",
+    "secao": "Mercearia",
+    "desenho": "jar",
+    "sub": "mercearia/temperos-e-condimentos",
+    "dia": 2.88,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/sal-refinado-iodado-branco-lebre-1kg-5674",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/196264-400-400/300268_1.jpg"
+   },
+   {
+    "site": "Leite Condensado Moça Tradicional Lata Abre Fácil 395g",
+    "nome": "Leite condensado Moça tradicional Abre Fácil",
+    "unidade": "lata 395 g",
+    "secao": "Doces",
+    "desenho": "can",
+    "sub": "mercearia/doces-e-confeitaria",
+    "dia": 8.99,
+    "cheio": 13.55,
+    "url": "https://mercado.carrefour.com.br/produto/leite-condensado-moca-tradicional-lata-abre-facil-395g-4698",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/206426855-400-400/leite-condensado-moca-tradicional-lata-abre-facil-395g-1.jpg"
+   }
+  ],
+  "27": [
+   {
+    "site": "Filtro de Papel Número 103 3 Corações Caixa com 30 Unidades",
+    "nome": "Filtro de papel Número 103 3 Corações",
+    "unidade": "caixa 30 unidades",
+    "secao": "Utilidades",
+    "desenho": "box",
+    "sub": "utilidades-domesticas/cozinha",
+    "dia": 4.99,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/filtro-de-papel-numero-103-3-coracoes-caixa-com-30-unidades-6099",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/196922-400-400/9432914_1.jpg"
+   },
+   {
+    "site": "Shampoo Seda Chá Verde e Cítricos 325ml",
+    "nome": "Shampoo Seda chá verde e Cítricos",
+    "unidade": "325 ml",
+    "secao": "Higiene",
+    "desenho": "bottle",
+    "sub": "higiene-e-perfumaria/cabelo",
+    "dia": 16.79,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/shampoo-seda-cha-verde-e-citricos-325ml-2899",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/207925817-400-400/9761489_1.jpg"
+   },
+   {
+    "site": "Leite Integral UHT Ninho Forti+ Vitaminado 1 L",
+    "nome": "Leite integral UHT Ninho Forti+ Vitaminado",
+    "unidade": "1 L",
+    "secao": "Laticínios",
+    "desenho": "box",
+    "sub": "padaria-e-matinais/leites",
+    "dia": 5.98,
+    "cheio": 6.64,
+    "url": "https://mercado.carrefour.com.br/produto/leite-integral-uht-ninho-forti-vitaminado-1-l-6257825",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/63408368-400-400/leite-integral-uht-ninho-forti--vitaminado-1-l-1.jpg"
+   },
+   {
+    "site": "Sabão em Barra Ypê Neutro 800g",
+    "nome": "Sabão em barra Ypê neutro",
+    "unidade": "800 g",
+    "secao": "Limpeza",
+    "desenho": "box",
+    "sub": "limpeza-e-lavanderia/limpeza-de-roupas",
+    "dia": 15.59,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/sabao-em-barra-ype-neutro-800g-313962076",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/193974697-400-400/sabao-em-barra-ype-neutro-800g-1.jpg"
+   },
+   {
+    "site": "Pão de Forma Seven Boys 450g",
+    "nome": "Pão de forma Seven Boys",
+    "unidade": "450 g",
+    "secao": "Padaria",
+    "desenho": "bag",
+    "sub": "padaria-e-matinais/paes-e-torradas",
+    "dia": 6.98,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/pao-de-forma-seven-boys-450g-8435",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/215007991-400-400/1109740_1.png"
+   }
+  ]
+ }
+}
