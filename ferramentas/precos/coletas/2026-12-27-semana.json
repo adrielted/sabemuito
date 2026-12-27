@@ -1,0 +1,440 @@
+{
+ "data": "2026-12-27",
+ "cep": "01310-100",
+ "dias": {
+  "28": [
+   {
+    "site": "Creme de Ricota Light Ipanema 180 g",
+    "nome": "Creme de Ricota light Ipanema",
+    "unidade": "180 g",
+    "secao": "Laticínios",
+    "desenho": "tray",
+    "sub": "frios-e-laticinios/queijos-especiais",
+    "dia": 10.39,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/creme-de-ricota-light-ipanema-180-g-312936651",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/42653432-400-400/creme-de-ricota-light-ipanema-180-g-1.jpg"
+   },
+   {
+    "site": "Shampoo para Bebê Johnson's Baby Glicerina 400ml",
+    "nome": "Shampoo para Bebê Johnson's Baby glicerina",
+    "unidade": "400 ml",
+    "secao": "Bebê",
+    "desenho": "bag",
+    "sub": "bebe-e-infantil/mundo-bebe",
+    "dia": 23.99,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/shampoo-para-bebe-johnsons-baby-glicerina-400ml-1884",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/213537441-400-400/8080976_2.jpg"
+   },
+   {
+    "site": "Desinfetante Ypê Bak Lavanda 2L",
+    "nome": "Desinfetante Ypê Bak lavanda",
+    "unidade": "2 L",
+    "secao": "Limpeza",
+    "desenho": "bottle",
+    "sub": "limpeza-e-lavanderia/limpeza-de-banheiro",
+    "dia": 11.09,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/desinfetante-ype-bak-lavanda-2l-3097",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/202691290-400-400/desinfetante-ype-bak-lavanda-2l-1.jpg"
+   },
+   {
+    "site": "Salame Italiano Fatiado Sadia 100g",
+    "nome": "Salame Italiano fatiado Sadia",
+    "unidade": "100 g",
+    "secao": "Frios",
+    "desenho": "tray",
+    "sub": "frios-e-laticinios/frios-e-embutidos",
+    "dia": 14.9,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/salame-italiano-fatiado-sadia-100g-11861",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/181625140-400-400/salame-italiano-fatiado-sadia-100g-1.jpg"
+   },
+   {
+    "site": "Lombo Fatiado Sadia 800 g",
+    "nome": "Lombo fatiado Sadia",
+    "unidade": "800 g",
+    "secao": "Açougue",
+    "desenho": "tray",
+    "sub": "acougue-e-peixaria/carne-suina",
+    "dia": 24.09,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/lombo-fatiado-sadia-800-g-310362650",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/181625173-400-400/lombo-fatiado-sadia-800-g-1.jpg"
+   }
+  ],
+  "29": [
+   {
+    "site": "Ovos Caipira Ito Country com 10 Unidades",
+    "nome": "Ovos Caipira Ito Country",
+    "unidade": "10 unidades",
+    "secao": "Hortifruti",
+    "desenho": "box",
+    "sub": "hortifruti/ovos",
+    "dia": 12.59,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/ovos-caipira-ito-country-com-10-unidades-321970526",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/70129084-400-400/ovo-country-ito-c10-1.jpg"
+   },
+   {
+    "site": "Refrigerante Guaraná Antarctica Sem Açúcar Garrafa 2L",
+    "nome": "Guaraná Antarctica sem açúcar",
+    "unidade": "garrafa 2 L",
+    "secao": "Bebidas",
+    "desenho": "bottle",
+    "sub": "bebidas/refrigerantes",
+    "dia": 8.99,
+    "cheio": 9.99,
+    "url": "https://mercado.carrefour.com.br/produto/refrigerante-guarana-antarctica-sem-acucar-garrafa-2l-4159",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/168227553-400-400/refrigerante-guarana-antarctica-sem-acucar-garrafa-2l-1.jpg"
+   },
+   {
+    "site": "Biscoito de Maisena Vitarella 350g",
+    "nome": "Biscoito de maisena Vitarella",
+    "unidade": "350 g",
+    "secao": "Doces",
+    "desenho": "bag",
+    "sub": "mercearia/biscoitos-e-bolachas",
+    "dia": 6.89,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/biscoito-de-maisena-vitarella-350g-318954171",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/63163684-400-400/biscoito-maizena-vitarella-350-g-1.jpg"
+   },
+   {
+    "site": "NIVEA Creme Facial Nutritivo Ultraleve 7 em 1 100g",
+    "nome": "NIVEA creme facial Nutritivo Ultraleve 7 em 1",
+    "unidade": "100 g",
+    "secao": "Higiene",
+    "desenho": "jar",
+    "sub": "higiene-e-perfumaria/rosto",
+    "dia": 31.9,
+    "cheio": 39.9,
+    "url": "https://mercado.carrefour.com.br/produto/nivea-creme-facial-nutritivo-ultraleve-7-em-1-100g-16443",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/215423665-400-400/5588251_1.jpg"
+   },
+   {
+    "site": "Geleia Diet de Morango Queensberry Diet 280g",
+    "nome": "Geleia diet de morango Queensberry diet",
+    "unidade": "280 g",
+    "secao": "Padaria",
+    "desenho": "jar",
+    "sub": "padaria-e-matinais/mel-geleias-e-pates",
+    "dia": 31.09,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/geleia-diet-de-morango-queensberry-diet-280g-4796",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/194844-400-400/4440030_1.jpg"
+   }
+  ],
+  "30": [
+   {
+    "site": "Milho Verde em Conserva Predilecta 170g",
+    "nome": "Milho verde em conserva Predilecta",
+    "unidade": "170 g",
+    "secao": "Mercearia",
+    "desenho": "can",
+    "sub": "mercearia/conservas-e-enlatados",
+    "dia": 3.19,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/milho-verde-em-conserva-predilecta-170g-4209521",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/5706572-400-400/5846455_Milho-Verde-em-Conserva-Predilecta-170g_1_Zoom.jpg"
+   },
+   {
+    "site": "Filé de Polaca do Alasca Congelado Oceani 500g",
+    "nome": "Filé de Polaca do Alasca congelado Oceani",
+    "unidade": "500 g",
+    "secao": "Peixaria",
+    "desenho": "tray",
+    "sub": "acougue-e-peixaria/peixes",
+    "dia": 19.99,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/file-de-polaca-do-alasca-congelado-oceani-500g-328831006",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/217029680-400-400/3359450_1.jpg"
+   },
+   {
+    "site": "Requeijão Cremoso Light Danone Pote 200g",
+    "nome": "Requeijão cremoso light Danone",
+    "unidade": "pote 200 g",
+    "secao": "Laticínios",
+    "desenho": "jar",
+    "sub": "frios-e-laticinios/manteiga-e-margarina",
+    "dia": 9.29,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/requeijao-cremoso-light-danone-pote-200g-18336",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/14233230-400-400/requeijao-cremoso-light-danone-pote-200g-1.jpg"
+   },
+   {
+    "site": "Fórmula Infantil Aptamil Profutura 2 800 g",
+    "nome": "Fórmula infantil Aptamil Profutura 2",
+    "unidade": "800 g",
+    "secao": "Bebê",
+    "desenho": "can",
+    "sub": "bebe-e-infantil/alimentacao-infantil",
+    "dia": 117.2,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/formula-infantil-aptamil-profutura-2-800-g-15149",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/208227710-400-400/5302773_1.jpg"
+   },
+   {
+    "site": "Detergente Ypê Coco 500ml",
+    "nome": "Detergente Ypê coco",
+    "unidade": "500 ml",
+    "secao": "Limpeza",
+    "desenho": "bottle",
+    "sub": "limpeza-e-lavanderia/limpeza-de-cozinha",
+    "dia": 2.29,
+    "cheio": 2.62,
+    "url": "https://mercado.carrefour.com.br/produto/detergente-ype-coco-500ml-336",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/193970442-400-400/detergente-ype-coco-500ml-1.jpg"
+   }
+  ],
+  "31": [
+   {
+    "site": "Linguiça Paio Perdigão 370 g",
+    "nome": "Linguiça Paio Perdigão",
+    "unidade": "370 g",
+    "secao": "Açougue",
+    "desenho": "tray",
+    "sub": "acougue-e-peixaria/linguica",
+    "dia": 22.29,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/linguica-paio-perdigao-370-g-6447",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/23654482-400-400/4715810_1.jpg"
+   },
+   {
+    "site": "Água Mineral com Gás Crystal 500 ml",
+    "nome": "Água mineral com gás Crystal",
+    "unidade": "500 ml",
+    "secao": "Bebidas",
+    "desenho": "bottle",
+    "sub": "bebidas/aguas",
+    "dia": 5.49,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/agua-mineral-com-gas-crystal-500-ml-1032",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/18904682-400-400/agua-mineral-com-gas-crystal-500ml-1.jpg"
+   },
+   {
+    "site": "Salgadinho de Milho Queijo Nacho Doritos 75g",
+    "nome": "Salgadinho de milho queijo Nacho Doritos",
+    "unidade": "75 g",
+    "secao": "Doces",
+    "desenho": "bag",
+    "sub": "mercearia/guloseimas",
+    "dia": 10.79,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/salgadinho-de-milho-queijo-nacho-doritos-75g-328911089",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/215422469-400-400/3427439_1.jpg"
+   },
+   {
+    "site": "Enxaguante Antisséptico Bucal Listerine Cool Mint Zero Álcool Hortelã 500ml",
+    "nome": "Enxaguante Antisséptico bucal Listerine Cool Mint zero álcool Hortelã",
+    "unidade": "500 ml",
+    "secao": "Higiene",
+    "desenho": "box",
+    "sub": "higiene-e-perfumaria/higiene-bucal",
+    "dia": 22.9,
+    "cheio": 26.9,
+    "url": "https://mercado.carrefour.com.br/produto/enxaguante-antisseptico-bucal-listerine-cool-mint-zero-alcool-hortela-500ml-15271",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/215549939-400-400/9007989_1.jpg"
+   },
+   {
+    "site": "Aveia em Flocos Finos Nestlé 170g",
+    "nome": "Aveia em flocos Finos Nestlé",
+    "unidade": "170 g",
+    "secao": "Padaria",
+    "desenho": "box",
+    "sub": "padaria-e-matinais/cereal-matinal",
+    "dia": 5.92,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/aveia-em-flocos-finos-nestle-170g-9103",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/206426951-400-400/aveia-em-flocos-finos-nestle-170g-1.jpg"
+   }
+  ],
+  "32": [
+   {
+    "site": "Saco de Lixo Bulnez Super Econômico Preto 100L 10 Unidades",
+    "nome": "Saco de lixo Bulnez Super Econômico preto",
+    "unidade": "10 × 100 L",
+    "secao": "Utilidades",
+    "desenho": "box",
+    "sub": "utilidades-domesticas/banheiro-e-lavanderia",
+    "dia": 7.99,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/saco-de-lixo-bulnez-super-economico-preto-100l-10-unidades-340495627",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/216585132-400-400/4411013_1.jpg"
+   },
+   {
+    "site": "Tapioca da Terrinha 500g",
+    "nome": "Tapioca da Terrinha",
+    "unidade": "500 g",
+    "secao": "Mercearia",
+    "desenho": "bag",
+    "sub": "mercearia/alimentos-basicos",
+    "dia": 4.99,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/tapioca-da-terrinha-500g-6623",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/208002974-400-400/9423494.jpg"
+   },
+   {
+    "site": "Ração Úmida Whiskas Sachê Carne ao Molho para Gatos Adultos Castrados 85 g",
+    "nome": "Ração úmida Whiskas carne ao molho para gatos adultos Castrados",
+    "unidade": "sachê 85 g",
+    "secao": "Pet",
+    "desenho": "bag",
+    "sub": "pet-care/alimentos-pet",
+    "dia": 3.88,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/racao-umida-whiskas-sache-carne-ao-molho-para-gatos-adultos-castrados-85-g-8761157",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/130116389-400-400/racao-umida-whiskas-sache-carne-ao-molho-para-gatos-adultos-castrados-85-g-1.jpg"
+   },
+   {
+    "site": "Sorvete Napolitano Flocos Nestlé 1,5 Litros",
+    "nome": "Sorvete Napolitano flocos Nestlé",
+    "unidade": "1,5 L",
+    "secao": "Congelados",
+    "desenho": "jar",
+    "sub": "congelados/sorvetes-e-sobremesas",
+    "dia": 19.99,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/sorvete-napolitano-flocos-nestle-15-litros-14193",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/35052547-400-400/sorvete-napolitano-flocos-nestle-15-litros-1.jpg"
+   },
+   {
+    "site": "Camarão Sem Cabeça Cozido Congelado IE Pescados 36/52 Pacote 180g",
+    "nome": "Camarão sem Cabeça cozido congelado IE Pescados",
+    "unidade": "pacote 180 g",
+    "secao": "Peixaria",
+    "desenho": "tray",
+    "sub": "acougue-e-peixaria/frutos-do-mar",
+    "dia": 22.99,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/camarao-sem-cabeca-cozido-congelado-ie-pescados-3652-pacote-180g-340594553",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/216997124-400-400/3907546_1.jpg"
+   }
+  ],
+  "33": [
+   {
+    "site": "Iogurte Integral Nestlé Tradicional 170g",
+    "nome": "Iogurte integral Nestlé tradicional",
+    "unidade": "170 g",
+    "secao": "Laticínios",
+    "desenho": "jar",
+    "sub": "frios-e-laticinios/iogurtes",
+    "dia": 4.49,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/iogurte-integral-nestle-tradicional-170g-3776",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/185653010-400-400/iogurte-integral-nestle-tradicional-170g-1.jpg"
+   },
+   {
+    "site": "Limpador Multiuso Ypê Desengordurante 500ml",
+    "nome": "Limpador multiuso Ypê Desengordurante",
+    "unidade": "500 ml",
+    "secao": "Limpeza",
+    "desenho": "bottle",
+    "sub": "limpeza-e-lavanderia/limpeza-geral",
+    "dia": 4.49,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/limpador-multiuso-ype-desengordurante-500ml-1695",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/215412228-400-400/7896098900802--1-.jpg"
+   },
+   {
+    "site": "Carne Seca Bovina Jerked Beef Friboi Traseiro Pacote 400g",
+    "nome": "Carne seca bovina Jerked Beef Friboi traseiro",
+    "unidade": "pacote 400 g",
+    "secao": "Açougue",
+    "desenho": "tray",
+    "sub": "acougue-e-peixaria/carnes-bovinas",
+    "dia": 41.89,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/carne-seca-bovina-jerked-beef-friboi-traseiro-pacote-400g-325271422",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/109356504-400-400/Carne-Seca-Bovina-Jerked-Beef-Friboi-Traseiro-Pacote-400g.jpg"
+   },
+   {
+    "site": "Cerveja Corona Extra Pilsen 330ml Long Neck",
+    "nome": "Cerveja Corona extra pilsen Long Neck",
+    "unidade": "330 ml",
+    "secao": "Bebidas",
+    "desenho": "can",
+    "sub": "bebidas/cervejas",
+    "dia": 6.65,
+    "cheio": 7.99,
+    "url": "https://mercado.carrefour.com.br/produto/cerveja-corona-extra-pilsen-330ml-long-neck-18487",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/106441678-400-400/cerveja-corona-extra-pilsen-330ml-long-neck-1.jpg"
+   },
+   {
+    "site": "Leite Condensado Itambé 395g",
+    "nome": "Leite condensado Itambé",
+    "unidade": "395 g",
+    "secao": "Doces",
+    "desenho": "can",
+    "sub": "mercearia/doces-e-confeitaria",
+    "dia": 8.09,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/leite-condensado-itambe-395g-4680",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/52516835-400-400/1086065_1.jpg"
+   }
+  ],
+  "34": [
+   {
+    "site": "Papel Higiênico Bulnez Folha Dupla 30 Metros 12 Rolos",
+    "nome": "Papel higiênico Bulnez folha dupla",
+    "unidade": "12 × 30 m",
+    "secao": "Higiene",
+    "desenho": "bag",
+    "sub": "higiene-e-perfumaria/cuidados-pessoais",
+    "dia": 19.89,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/papel-higienico-bulnez-folha-dupla-30-metros-12-rolos-340459309",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/216423329-400-400/4333012_1.jpg"
+   },
+   {
+    "site": "Bolinho Duplo Chocolate Bauducco 40g",
+    "nome": "Bolinho Duplo chocolate Bauducco",
+    "unidade": "40 g",
+    "secao": "Padaria",
+    "desenho": "bag",
+    "sub": "padaria-e-matinais/bolos",
+    "dia": 2.89,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/bolinho-duplo-chocolate-bauducco-40g-324898414",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/167657695-400-400/bolinho-duplo-chocolate-bauducco-40g-1.jpg"
+   },
+   {
+    "site": "Guardanapo Scott Grand Hotel 24x24 - 50 unidades",
+    "nome": "Guardanapo Scott Grand Hotel 24x24",
+    "unidade": "50 unidades",
+    "secao": "Utilidades",
+    "desenho": "box",
+    "sub": "utilidades-domesticas/cozinha",
+    "dia": 3.98,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/guardanapo-scott-grand-hotel-24x24-50-unidades-6129",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/63217770-400-400/guardanapo-scott-grand-hotel-24x24---50-unidades-1.jpg"
+   },
+   {
+    "site": "Sopa MAGGI Cebola 68g",
+    "nome": "Sopa MAGGI cebola",
+    "unidade": "68 g",
+    "secao": "Mercearia",
+    "desenho": "bag",
+    "sub": "mercearia/sopas-e-cremes",
+    "dia": 8.79,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/sopa-maggi-cebola-68g-5599",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/193950624-400-400/sopa-maggi-cebola-68g-1.jpg"
+   },
+   {
+    "site": "Pão de Queijo Coquetel Serra Mineira Pacote 300g",
+    "nome": "Pão de queijo Coquetel Serra Mineira",
+    "unidade": "pacote 300 g",
+    "secao": "Congelados",
+    "desenho": "bag",
+    "sub": "congelados/pao-de-queijo",
+    "dia": 9.69,
+    "cheio": null,
+    "url": "https://mercado.carrefour.com.br/produto/pao-de-queijo-coquetel-serra-mineira-pacote-300g-326120247",
+    "foto": "https://carrefourbrfood.vtexassets.com/arquivos/ids/131883981-400-400/pao-de-queijo-coquetel-serra-mineira-pacote-300g-1.jpg"
+   }
+  ]
+ }
+}
